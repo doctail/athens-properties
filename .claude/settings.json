@@ -1,11 +1,28 @@
 {
   "extraKnownMarketplaces": {
-    "ecc": { "source": { "source": "github", "repo": "affaan-m/ECC" } },
-    "raea": { "source": { "source": "github", "repo": "shinyobjectz/raea" } }
+    "ecc": {
+      "source": {
+        "source": "github",
+        "repo": "affaan-m/ECC"
+      }
+    },
+    "raea": {
+      "source": {
+        "source": "github",
+        "repo": "shinyobjectz/raea"
+      }
+    },
+    "rea-video": {
+      "source": {
+        "source": "github",
+        "repo": "JuneYaooo/rea-video"
+      }
+    }
   },
   "enabledPlugins": {
     "ecc@ecc": true,
-    "raea@raea": true
+    "raea@raea": true,
+    "rea-video@rea-video": true
   },
   "env": {
     "ECC_HOOK_PROFILE": "minimal",
