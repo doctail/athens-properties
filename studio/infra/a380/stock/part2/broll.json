@@ -1,0 +1,211 @@
+{
+ "S05": {
+  "query": "Airbus A380 upper deck cabin",
+  "candidates": [
+   {
+    "title": "File:A380 - Upper Deck Cabin (3776703987).jpg",
+    "license": "CC BY 2.0",
+    "share_alike": false,
+    "author": "DearEdward from New York, NY, USA",
+    "desc": "A380 - Upper Deck Cabin",
+    "page": "https://commons.wikimedia.org/wiki/File:A380_-_Upper_Deck_Cabin_(3776703987).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/A380_-_Upper_Deck_Cabin_%283776703987%29.jpg/1920px-A380_-_Upper_Deck_Cabin_%283776703987%29.jpg",
+    "orig_size": [
+     2816,
+     2112
+    ],
+    "file": "S05_1.jpg"
+   },
+   {
+    "title": "File:9V-SKC - A380-841 - Singapore Airlines - Upper Deck (7524423992).jpg",
+    "license": "CC BY-SA 2.0",
+    "share_alike": true,
+    "author": "Edwin Leong",
+    "desc": "9V-SKC | A380-841 | Singapore Airlines | Upper Deck",
+    "page": "https://commons.wikimedia.org/wiki/File:9V-SKC_-_A380-841_-_Singapore_Airlines_-_Upper_Deck_(7524423992).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/9V-SKC_-_A380-841_-_Singapore_Airlines_-_Upper_Deck_%287524423992%29.jpg/1920px-9V-SKC_-_A380-841_-_Singapore_Airlines_-_Upper_Deck_%287524423992%29.jpg",
+    "orig_size": [
+     4560,
+     3420
+    ],
+    "file": "S05_2.jpg"
+   }
+  ]
+ },
+ "S06": {
+  "query": "aircraft galley trolley catering",
+  "candidates": []
+ },
+ "S07": {
+  "query": "airplane cabin night passengers",
+  "candidates": []
+ },
+ "S08": {
+  "query": "airplane cockpit flight deck in flight",
+  "candidates": [
+   {
+    "title": "File:NC8407 Ford 4-AT Tri-Motor MD1.jpg",
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "author": "Acroterion",
+    "desc": "Ford 4-AT Tri-Motor NC8407 at Frederick Airport, Maryland, USA. (The spots on the windshield are insects that the airplane caught up with)",
+    "page": "https://commons.wikimedia.org/wiki/File:NC8407_Ford_4-AT_Tri-Motor_MD1.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/NC8407_Ford_4-AT_Tri-Motor_MD1.jpg/1920px-NC8407_Ford_4-AT_Tri-Motor_MD1.jpg",
+    "orig_size": [
+     5148,
+     3648
+    ],
+    "file": "S08_1.jpg"
+   },
+   {
+    "title": "File:Eesti Lennundusmuuseum. Hävitaja F-4C Phantom II kabiin.jpg",
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "author": "Lauri Veerde",
+    "desc": "Estonian Aviation Museum. Cockpit of a McDonnell Douglas F-4 Phantom II.",
+    "page": "https://commons.wikimedia.org/wiki/File:Eesti_Lennundusmuuseum._H%C3%A4vitaja_F-4C_Phantom_II_kabiin.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Eesti_Lennundusmuuseum._H%C3%A4vitaja_F-4C_Phantom_II_kabiin.jpg/1920px-Eesti_Lennundusmuuseum._H%C3%A4vitaja_F-4C_Phantom_II_kabiin.jpg",
+    "orig_size": [
+     16996,
+     8498
+    ],
+    "file": "S08_2.jpg"
+   }
+  ]
+ },
+ "S09": {
+  "query": "airplane window sunrise clouds",
+  "candidates": [
+   {
+    "title": "File:2015-11-03 06 45 26 View south across the tops of a stratocumulus cloud deck near Pyramid Lake from an airplane traveling from Reno, Nevada to Salt Lake City, Utah.jpg",
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "author": "Famartin",
+    "desc": "View south across the tops of a stratocumulus cloud deck near Pyramid Lake from an airplane traveling from Reno, Nevada to Salt Lake City, Utah",
+    "page": "https://commons.wikimedia.org/wiki/File:2015-11-03_06_45_26_View_south_across_the_tops_of_a_stratocumulus_cloud_deck_near_Pyramid_Lake_from_an_airplane_traveling_from_Reno,_Nevada_to_Salt_Lake_City,_Utah.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/2015-11-03_06_45_26_View_south_across_the_tops_of_a_stratocumulus_cloud_deck_near_Pyramid_Lake_from_an_airplane_traveling_from_Reno%2C_Nevada_to_Salt_Lake_City%2C_Utah.jpg/1920px-thumbnail.jpg",
+    "orig_size": [
+     3264,
+     2448
+    ],
+    "file": "S09_1.jpg"
+   },
+   {
+    "title": "File:2015-11-03 06 45 01 View south across the tops of a stratocumulus cloud deck near Pyramid Lake from an airplane traveling from Reno, Nevada to Salt Lake City, Utah.jpg",
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "author": "Famartin",
+    "desc": "View south across the tops of a stratocumulus cloud deck near Pyramid Lake from an airplane traveling from Reno, Nevada to Salt Lake City, Utah",
+    "page": "https://commons.wikimedia.org/wiki/File:2015-11-03_06_45_01_View_south_across_the_tops_of_a_stratocumulus_cloud_deck_near_Pyramid_Lake_from_an_airplane_traveling_from_Reno,_Nevada_to_Salt_Lake_City,_Utah.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/2015-11-03_06_45_01_View_south_across_the_tops_of_a_stratocumulus_cloud_deck_near_Pyramid_Lake_from_an_airplane_traveling_from_Reno%2C_Nevada_to_Salt_Lake_City%2C_Utah.jpg/1920px-thumbnail.jpg",
+    "orig_size": [
+     3264,
+     2448
+    ],
+    "file": "S09_2.jpg"
+   }
+  ]
+ },
+ "S10": {
+  "query": "Airbus A380 landing",
+  "candidates": [
+   {
+    "title": "File:Emirates Airbus A380-861 A6-EER MUC 2015 04.jpg",
+    "license": "CC BY 4.0",
+    "share_alike": false,
+    "author": "Julian Herzog (Website)",
+    "desc": "Emirates Airbus A380-861 (reg. A6-EER, msn 139) at Munich Airport (IATA: MUC; ICAO: EDDM) departing 26L.\nSee also :\n\nFile:Emirates Airbus A380-861 A6-EER MUC 2015 01.jpg\nFile:Emirates Airbus A380-861 ",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg/1920px-Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg",
+    "orig_size": [
+     4096,
+     2304
+    ],
+    "file": "S10_1.jpg"
+   },
+   {
+    "title": "File:Airbus A380.jpg",
+    "license": "Public domain",
+    "share_alike": false,
+    "author": "Dmitry A. Mottl",
+    "desc": "Airbus A380 during a landing Paris Air Show 2007",
+    "page": "https://commons.wikimedia.org/wiki/File:Airbus_A380.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Airbus_A380.jpg/1920px-Airbus_A380.jpg",
+    "orig_size": [
+     3008,
+     2000
+    ],
+    "file": null,
+    "error": "troppi tentativi: https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Airbus_A380.jpg/1920px-Airbus_A380.jpg"
+   }
+  ]
+ },
+ "S11": {
+  "query": "Airbus A380 front view",
+  "candidates": [
+   {
+    "title": "File:Emirates Airbus A380-861 A6-EER MUC 2015 04.jpg",
+    "license": "CC BY 4.0",
+    "share_alike": false,
+    "author": "Julian Herzog (Website)",
+    "desc": "Emirates Airbus A380-861 (reg. A6-EER, msn 139) at Munich Airport (IATA: MUC; ICAO: EDDM) departing 26L.\nSee also :\n\nFile:Emirates Airbus A380-861 A6-EER MUC 2015 01.jpg\nFile:Emirates Airbus A380-861 ",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg/1920px-Emirates_Airbus_A380-861_A6-EER_MUC_2015_04.jpg",
+    "orig_size": [
+     4096,
+     2304
+    ],
+    "file": "S11_1.jpg"
+   },
+   {
+    "title": "File:Emirates Airbus A380-861 A6-EER MUC 2015 01.jpg",
+    "license": "CC BY 4.0",
+    "share_alike": false,
+    "author": "Julian Herzog (Website)",
+    "desc": "Emirates Airbus A380-861 (reg. A6-EER, msn 139) at Munich Airport (IATA: MUC; ICAO: EDDM) departing 26L.\nSee also :\n\nFile:Emirates Airbus A380-861 A6-EER MUC 2015 02.jpg\nFile:Emirates Airbus A380-861 ",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg/1920px-Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg",
+    "orig_size": [
+     4096,
+     2181
+    ],
+    "file": null,
+    "error": "troppi tentativi: https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg/1920px-Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg"
+   }
+  ]
+ },
+ "S12": {
+  "query": "flight attendants cabin crew",
+  "candidates": [
+   {
+    "title": "File:Emirates employees at the inaugural flight to Brussels.jpg",
+    "license": "CC BY-SA 2.0",
+    "share_alike": true,
+    "author": "Brussels Airport/Aéroport de Bruxelles/Luchthaven Brussel",
+    "desc": "Emirates employees at the inaugural flight to Brussels",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_employees_at_the_inaugural_flight_to_Brussels.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Emirates_employees_at_the_inaugural_flight_to_Brussels.jpg/1920px-Emirates_employees_at_the_inaugural_flight_to_Brussels.jpg",
+    "orig_size": [
+     3426,
+     2333
+    ],
+    "file": "S12_1.jpg"
+   },
+   {
+    "title": "File:Emirates flight attendants at ZBAA T3 GTC (20240512165343).jpg",
+    "license": "CC BY-SA 4.0",
+    "share_alike": true,
+    "author": "N509FZ",
+    "desc": "To their crew bus.",
+    "page": "https://commons.wikimedia.org/wiki/File:Emirates_flight_attendants_at_ZBAA_T3_GTC_(20240512165343).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Emirates_flight_attendants_at_ZBAA_T3_GTC_%2820240512165343%29.jpg/1920px-Emirates_flight_attendants_at_ZBAA_T3_GTC_%2820240512165343%29.jpg",
+    "orig_size": [
+     4032,
+     2688
+    ],
+    "file": null,
+    "error": "troppi tentativi: https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Emirates_flight_attendants_at_ZBAA_T3_GTC_%2820240512165343%29.jpg/1920px-Emirates_flight_attendants_at_ZBAA_T3_GTC_%2820240512165343%29.jpg"
+   }
+  ]
+ }
+}

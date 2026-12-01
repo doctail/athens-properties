@@ -1,0 +1,619 @@
+{
+ "episode": "a380-01",
+ "render": "NOT READY: needs audio (voice not generated), images/A01-A10 (Flow), stock/ clips with logged licences, diagram specs; tools/episode_render.py is image-only and needs a stock-video + diagram extension",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "slot_types": "stock=clip/photo from stock/ (licence in stock/stock-log.md), ai=images/Axx.jpg, diagram=renderer-built chart",
+ "ai_images": [
+  "A01",
+  "A02",
+  "A03",
+  "A04",
+  "A05",
+  "A06",
+  "A07",
+  "A08",
+  "A09",
+  "A10"
+ ],
+ "sections": [
+  {
+   "id": "s00",
+   "title": "COLD OPEN",
+   "audio": "s00.mp3",
+   "words": 73,
+   "est_start_s": 0,
+   "slots": [
+    {
+     "n": 1,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 2,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 3,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 4,
+     "type": "diagram",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s01",
+   "title": "HOUR ZERO",
+   "audio": "s01.mp3",
+   "words": 217,
+   "est_start_s": 28,
+   "slots": [
+    {
+     "n": 5,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 6,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 7,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 8,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 9,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 10,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 11,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 12,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 13,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 14,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 15,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 16,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 17,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 18,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 19,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 20,
+     "type": "diagram",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s02",
+   "title": "HOURS ONE TO FOUR: THE SERVICE",
+   "audio": "s02.mp3",
+   "words": 130,
+   "est_start_s": 112,
+   "slots": [
+    {
+     "n": 21,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 22,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 23,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 24,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 25,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 26,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 27,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 28,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 29,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 30,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 31,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 32,
+     "type": "ai",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s03",
+   "title": "THE REST SHIFTS",
+   "audio": "s03.mp3",
+   "words": 206,
+   "est_start_s": 163,
+   "slots": [
+    {
+     "n": 33,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 34,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 35,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 36,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 37,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 38,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 39,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 40,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 41,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 42,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 43,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 44,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 45,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 46,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 47,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 48,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 49,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 50,
+     "type": "stock",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s04",
+   "title": "THE PILOTS",
+   "audio": "s04.mp3",
+   "words": 232,
+   "est_start_s": 242,
+   "slots": [
+    {
+     "n": 51,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 52,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 53,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 54,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 55,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 56,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 57,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 58,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 59,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 60,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 61,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 62,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 63,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 64,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 65,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 66,
+     "type": "stock",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s05",
+   "title": "THE MIDDLE OF THE FLIGHT",
+   "audio": "s05.mp3",
+   "words": 81,
+   "est_start_s": 332,
+   "slots": [
+    {
+     "n": 67,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 68,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 69,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 70,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 71,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 72,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 73,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 74,
+     "type": "ai",
+     "file": null
+    },
+    {
+     "n": 75,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 76,
+     "type": "stock",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s06",
+   "title": "WHAT WE DON'T KNOW",
+   "audio": "s06.mp3",
+   "words": 119,
+   "est_start_s": 363,
+   "slots": [
+    {
+     "n": 77,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 78,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 79,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 80,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 81,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 82,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 83,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 84,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 85,
+     "type": "stock",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s07",
+   "title": "THE LAST HOUR",
+   "audio": "s07.mp3",
+   "words": 101,
+   "est_start_s": 410,
+   "slots": [
+    {
+     "n": 86,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 87,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 88,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 89,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 90,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 91,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 92,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 93,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 94,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 95,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 96,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 97,
+     "type": "stock",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  },
+  {
+   "id": "s08",
+   "title": "OUTRO",
+   "audio": "s08.mp3",
+   "words": 100,
+   "est_start_s": 449,
+   "slots": [
+    {
+     "n": 98,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 99,
+     "type": "stock",
+     "file": null
+    },
+    {
+     "n": 100,
+     "type": "diagram",
+     "file": null
+    },
+    {
+     "n": 101,
+     "type": "diagram",
+     "file": null
+    }
+   ],
+   "status": "audio pending"
+  }
+ ]
+}
