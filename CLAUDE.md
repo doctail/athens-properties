@@ -39,6 +39,10 @@ Errori di regia visti solo guardando il video: dal secondo 20 al 40 non succedev
 - Non rispiegare le decisioni già prese; le decisioni piccole le prende la chat e le registra in Nodum, il proprietario le cambia se vuole.
 - A ogni consegna di file: invia i file con `SendUserFile`, senza ricopiarne il contenuto nel messaggio.
 
+## Canali attivi (ordine del proprietario, 30/11/2026)
+- Si lavora e si analizza SOLO **Ledger of Cities** e **Dave vs History**. Year Built è inattivo (strike): non usarlo, non analizzarlo.
+- Diagnosi distribuzione e piano: `report/DIAGNOSI_DISTRIBUZIONE_LEDGER_DAVE_2026-11-30.md` e Nodum `00 HQ/DIAGNOSI distribuzione Ledger e Dave 2026-11-30`. Niente crediti vidIQ per analisi.
+
 ## Stato corrente (19/11/2026)
 - Nuovo canale: **Ledger of Cities** (`@ledgerofcities`, del proprietario). Pacchetto grafico e metadata in `canale/ledger-of-cities/`; confronto concorrenti in `report/CONFRONTO_CANALI.md`.
 - **Pittsburgh: GO dato il 26/11, pod con `cities/pittsburgh/delivery/GO_POD.md` (city3d main); poi montaggio con years.json e musiche del proprietario. Marsiglia e le altre citta': da rifare con colori nuovi, una per volta, un agente alla volta.** Ripresa: Nodum `CH Year Built/HANDOFF 2026-11-26 Pittsburgh GO`.
