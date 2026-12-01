@@ -23,7 +23,7 @@ Tags: [Certain] seen in a primary-source snippet and consistent; [Likely] snippe
 | 14 | EASA special condition D-04 (A380 crew rest): in flight occupancy capped at installed bunks/seats; restricted at taxi, takeoff, landing | easa.europa.eu/sites/default/files/dfu/certification-docs-special-condition-Special-Condition-D-04.pdf | [Likely] snippet; PDF not opened |
 | 15 | Augmented crew = more than minimum so each member can leave post and be replaced by another qualified member | EASA ORO.FTL / CS FTL.1.205 (regulatorylibrary.caa.co.uk/965-2012/...CS FTL 1 205 Flight duty period.htm) | [Likely] |
 | 16 | Class 1 rest facility = bunk or surface allowing flat/near-flat sleeping position | same EASA text | [Likely] |
-| 17 | Max FDP with class 1 rest: 3 pilots (1 extra) 16 h; 4 pilots (2 extra) 17 h; class 3: 14 h / 15 h | same CS FTL.1.205 fragment; snippet also gave class 2: 15 h / 16 h | [Likely] fragment, **verify against current ORO.FTL.205 table**; script says "with lesser seats ... fifteen or fourteen" (class 2/3 mixed, loosely) — **reword after check** |
+| 17 | Max FDP with class 1 rest: 3 pilots (1 extra) 16 h; 4 pilots (2 extra) 17 h; class 3: 14 h / 15 h | same CS FTL.1.205 fragment; snippet also gave class 2: 15 h / 16 h | [Likely] fragment, **verify against current ORO.FTL.205 table**; loose class 2/3 sentence replaced in script by "With a lesser rest facility, the limits are lower." (2026-12-01) |
 | 18 | FDP = whole duty period, not time in the air | EASA FTL definitions | [Likely] general |
 | 19 | EASA FAQ: extended augmented limits apply regardless of circadian low when crew augmented and facilities meet standard | EASA FAQ index 17-2 (search summary) | [Likely] |
 | 20 | Other countries have their own rules | general | [Certain] |
@@ -36,3 +36,6 @@ Tags: [Certain] seen in a primary-source snippet and consistent; [Likely] snippe
 1. Open items 2, 14, 15-19 on the primary pages and compare wording. Needs airbus.com and easa.europa.eu in the session's allowed network, or the owner checks them.
 2. Item 17: fix the sentence about "lesser seats" to the exact class 2/class 3 figures.
 3. General framing sentences in the script (galleys loaded before departure, crew briefed before boarding, safety duties continue in the cruise) are common-knowledge [Likely], no single source; keep or cut on the owner's call.
+
+## Check attempt 2026-12-01 (second pass)
+airbus.com and easa.europa.eu now resolve by curl, but both return bot-protection pages (Incapsula / client challenge), not content; WebFetch still cannot resolve them. No content was read, no workaround attempted. Items 2 and 14-19 stay [Likely]. Voice NOT generated, LEDGER not written (no spend).

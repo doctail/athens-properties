@@ -69,7 +69,7 @@ NARRATOR: The pilots have their own plan. Sources describe a separate rest area 
 
 [V 057–062] DIAGRAM: legal limit table, 3 pilots vs 4 pilots, with a flat bunk. DIAGRAM: bar from 0 to 17 hours.
 
-NARRATOR: And there is a legal limit. Under European rules, the maximum flight duty period depends on how good the rest facility is. A class one facility means a bunk with a flat or nearly flat sleeping position. With one extra pilot, three in total, the limit with a class one bunk is sixteen hours. With two extra pilots, four in total, it is seventeen hours. With lesser seats, the limits drop to fifteen or fourteen. That is the whole duty period, not only the time in the air. Other countries have their own rules, so this is the European version.
+NARRATOR: And there is a legal limit. Under European rules, the maximum flight duty period depends on how good the rest facility is. A class one facility means a bunk with a flat or nearly flat sleeping position. With one extra pilot, three in total, the limit with a class one bunk is sixteen hours. With two extra pilots, four in total, it is seventeen hours. With a lesser rest facility, the limits are lower. That is the whole duty period, not only the time in the air. Other countries have their own rules, so this is the European version.
 
 [V 063–066] DIAGRAM: 24-hour clock with the night hours shaded. STOCK: dark cabin, window with first light.
 
@@ -122,4 +122,4 @@ NARRATOR: So that is life inside an A380 on a very long flight. A giant airplane
 ---
 
 ### Computed length (NARRATOR words / 155 per minute)
-Narrated words: 1259 · characters: 6883 · computed duration: 8.12 min · media slots: 101
+Narrated words: 1258 · characters: 6875 · computed duration: 8.12 min · media slots: 101
