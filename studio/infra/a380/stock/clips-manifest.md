@@ -20,3 +20,9 @@ Reviewed on 3 frames each. Page link per clip: https://www.pexels.com/video/<id>
 | 30534602 | 7.3 s | busy departures hall, luggage | airport: OK |
 
 Gaps: no real cabin-crew service, no real galley, no night cockpit, no real takeoff roll. Galley and cockpit covered by AI images A02, A08, A10.
+
+## Added 2026-12-02
+| id | length | content | use |
+|---|---|---|---|
+| 33676368 | 40 s | daylight regional jet takeoff roll, small in frame, other planes at gate | takeoff, wide shot only: OK (airline tail small) |
+| 26923715 | 40 s | 737 climbing out in grey dusk, "Southwest" name and livery clearly visible | takeoff: limited use (visible brand; not a wide-body, do not tie to A380 narration) |
