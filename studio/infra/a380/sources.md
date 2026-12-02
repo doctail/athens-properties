@@ -8,9 +8,9 @@ Tags: [Certain] seen in a primary-source snippet and consistent; [Likely] snippe
 | # | Fact (as narrated) | Source / URL | Tag |
 |---|---|---|---|
 | 1 | A380 has three decks | Airbus story "The unique A380 experience: cabin crew perspectives" airbus.com/en/newsroom/stories/2019-04-the-unique-a380-experience-cabin-crew-perspectives | [Certain] |
-| 2 | On the lowest deck there is a resting area for cabin crew with bunk beds and a private restroom | same Airbus story (snippet quote) | [Likely] snippet-only; airline-specific |
-| 3 | Airlines could choose crew-rest location; most common = 12-berth module under the main deck, space otherwise cargo | simpleflying.com/spacious-sleeping-quarters-airbus-a380-crew-members-escape-long-haul-flights/ ; executivetraveller.com/pilot-cabin-crew-rest-areas-a350-a380-777-787 | [Likely] secondary |
-| 4 | Qantas: block of 12 bunks below the main deck | same two pages (search summary) | [Likely] |
+| 2 | Airbus story: lowest-deck bunks + private restroom | Airbus story URL returned 404 for the owner | [Guessing] UNCONFIRMED, REMOVED from script |
+| 3 | Airlines choose rest-area location; common layout = module in lower deck, space otherwise cargo | simpleflying.com (secondary) + EASA D-04 (c): a CRC may be a removable module in part of a cargo compartment | [Likely] (cargo-module allowance [Certain]) |
+| 4 | (Qantas 12 bunks) | secondary | not in script anymore |
 | 5 | Other airlines place rest areas on other decks; sources disagree (Emirates) | simpleflying.com/crew-rest-sleep-long-haul-emirates-airbus-a380-flights/ vs other Simple Flying page | [Certain that sources disagree]; Emirates location NOT stated in script |
 | 6 | Pilots: separate rest area, often near the cockpit | Simple Flying / Executive Traveller summaries; behind-the-cockpit location varies by airline | [Likely]; script says "often" |
 | 7 | Certified max 853 passengers | airbus.com/en/products-services/commercial-aircraft/passenger-aircraft/a380 | [Certain] |
@@ -20,12 +20,12 @@ Tags: [Certain] seen in a primary-source snippet and consistent; [Likely] snippe
 | 11 | Dubai–Auckland: longest A380 nonstop, 14,193 km | aviationweek.com/air-transport/airports-networks/top-ten-farthest-a380-flights-world | [Likely] snippet |
 | 12 | Auckland–Dubai scheduled about 17 h 15 min | fortune.com/2016/03/02/emirates-longest-flight/ (and others in results) | [Likely]; 2016 schedule, may have changed |
 | 13 | Qantas Sydney–Dallas about 16 h 50 min–16 h 55 min | traveller.com.au / businesstraveller.com ten-world's-longest-flights (search summary) | [Likely]; script says "close to seventeen hours" |
-| 14 | EASA special condition D-04 (A380 crew rest): in flight occupancy capped at installed bunks/seats; restricted at taxi, takeoff, landing | easa.europa.eu/sites/default/files/dfu/certification-docs-special-condition-Special-Condition-D-04.pdf | [Likely] snippet; PDF not opened |
-| 15 | Augmented crew = more than minimum so each member can leave post and be replaced by another qualified member | EASA ORO.FTL / CS FTL.1.205 (regulatorylibrary.caa.co.uk/965-2012/...CS FTL 1 205 Flight duty period.htm) | [Likely] |
-| 16 | Class 1 rest facility = bunk or surface allowing flat/near-flat sleeping position | same EASA text | [Likely] |
-| 17 | Max FDP with class 1 rest: 3 pilots (1 extra) 16 h; 4 pilots (2 extra) 17 h; class 3: 14 h / 15 h | same CS FTL.1.205 fragment; snippet also gave class 2: 15 h / 16 h | [Likely] fragment, **verify against current ORO.FTL.205 table**; loose class 2/3 sentence replaced in script by "With a lesser rest facility, the limits are lower." (2026-12-01) |
-| 18 | FDP = whole duty period, not time in the air | EASA FTL definitions | [Likely] general |
-| 19 | EASA FAQ: extended augmented limits apply regardless of circadian low when crew augmented and facilities meet standard | EASA FAQ index 17-2 (search summary) | [Likely] |
+| 14 | EASA SC D-04 (A380-800, CRI D4 Issue 4, pp.1-8), read by the owner: CRC not occupied during taxi/takeoff/landing (flight crew rest per SC 20); note: "Cabin Crew Rest Compartments shall not be occupied for Taxi, Take off and Landing"; in flight occupancy limited to total bunks/seats installed; approved seat/berth each; >=2 emergency evacuation routes to passenger decks; may be removable module in cargo compartment (exit must not need cargo entry); two-way voice comms with flight deck and FA stations; filtered PA; emergency alarm; smoke/fire detection; supplemental oxygen >=2 masks per seat/berth + warning before cabin altitude exceeds 15,000 ft; berth belts with placard; extinguisher, breathing equipment, flashlight; FCRC in TT&L only in approved seats, flight crew the captain judges able to evacuate quickly | EASA CRI D4 Issue 4 | [Certain] |
+| 15 | (FDP numbers / augmented crew / class 1 definition / circadian FAQ) | EASA FTL, snippet only | [Likely]; numbers (16 h/17 h) and circadian claim REMOVED from script; script only says extra pilots exist and that a legal maximum duty period depends on extra crew and rest facility quality |
+| 16 | (FDP numbers / augmented crew / class 1 definition / circadian FAQ) | EASA FTL, snippet only | [Likely]; numbers (16 h/17 h) and circadian claim REMOVED from script; script only says extra pilots exist and that a legal maximum duty period depends on extra crew and rest facility quality |
+| 17 | (FDP numbers / augmented crew / class 1 definition / circadian FAQ) | EASA FTL, snippet only | [Likely]; numbers (16 h/17 h) and circadian claim REMOVED from script; script only says extra pilots exist and that a legal maximum duty period depends on extra crew and rest facility quality |
+| 18 | (FDP numbers / augmented crew / class 1 definition / circadian FAQ) | EASA FTL, snippet only | [Likely]; numbers (16 h/17 h) and circadian claim REMOVED from script; script only says extra pilots exist and that a legal maximum duty period depends on extra crew and rest facility quality |
+| 19 | (FDP numbers / augmented crew / class 1 definition / circadian FAQ) | EASA FTL, snippet only | [Likely]; numbers (16 h/17 h) and circadian claim REMOVED from script; script only says extra pilots exist and that a legal maximum duty period depends on extra crew and rest facility quality |
 | 20 | Other countries have their own rules | general | [Certain] |
 
 ## Statements deliberately NOT in the script ([Guessing], unverified)
@@ -39,3 +39,7 @@ Tags: [Certain] seen in a primary-source snippet and consistent; [Likely] snippe
 
 ## Check attempt 2026-12-01 (second pass)
 airbus.com and easa.europa.eu now resolve by curl, but both return bot-protection pages (Incapsula / client challenge), not content; WebFetch still cannot resolve them. No content was read, no workaround attempted. Items 2 and 14-19 stay [Likely]. Voice NOT generated, LEDGER not written (no spend).
+
+
+## Update 2026-12-02
+D-04 text confirmed by the owner (item 14, [Certain]). Script patched: Airbus-story and Qantas claims removed; FDP numbers removed; new content from D-04. Remaining [Likely] in script: Airbus product-page numbers (853 seats, 545 typical, 8,000 nm, 320,000 L; read as snippets), route times (Aviation Week, Fortune 2016 schedule, Qantas ~17 h), "extra pilots on long flights" (general), "pilot rest often near cockpit" removed (now says depends on airline).

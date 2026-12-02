@@ -1,6 +1,6 @@
 # A380-01 — upload metadata (DRAFT, not uploaded)
 
-Status: v1 (2026-12-01). Chapter times are ESTIMATES from word counts (155 wpm); recompute from edit.json after the voice. Sources must be verified (sources.md "Before the voice") before upload.
+Status: v1 (2026-12-01). Chapter times computed from the real audio durations (total 521 s, 0.4 s gap per section); recompute if the render adds intro/outro padding. D-04 confirmed; remaining [Likely] items in sources.md must be checked before upload.
 
 ## Title (EN-US)
 What Happens Inside an A380 During a 17-Hour Flight
@@ -8,26 +8,24 @@ What Happens Inside an A380 During a 17-Hour Flight
 
 ## Description
 ```
-Life inside the world's biggest passenger plane on its longest routes: how the crew works, rests, and stays alert when a flight lasts up to about 17 hours. We follow one flight hour by hour: boarding, the service, the rest shifts, the pilots' legal limits, and the last hour before landing.
+Life inside the world's biggest passenger plane on its longest routes: how the crew works, rests, and stays alert when a flight lasts up to about 17 hours. We follow one flight hour by hour: boarding, the service, the rest shifts, the takeoff and landing rule, and the last hour before landing.
 
-What is documented, and what is not: we show where the rest areas are, what the European rules require, and how the work is shared. We say plainly what we could not confirm.
+What is documented, and what is not: we show what the European safety rules require of the crew rest areas, and how the work is shared. We say plainly what we could not confirm.
 
 CHAPTERS
 0:00 17 hours inside an A380
-0:28 Hour zero: the crew before boarding
-1:52 Hours 1 to 4: the service
-2:42 Where the crew sleeps
-4:02 The pilots and the legal limit
-5:32 The long middle of the flight
-6:03 What we could not find
-6:49 The last hour
-7:28 Next
+0:30 Hour zero and the numbers
+2:01 Hours 1 to 4: the service
+2:53 Where the crew sleeps
+4:52 The pilots and the takeoff rule
+6:06 The long middle of the flight
+6:39 What we could not find
+7:25 The last hour
+8:04 Next
 
 SOURCES (full list in the pinned comment)
-- Airbus, "The unique A380 experience: cabin crew perspectives" (2019)
 - Airbus A380 product page and Facts and Figures
 - EASA Special Condition D-04 (A380 crew rest compartments)
-- EASA ORO.FTL / CS FTL.1.205 flight duty period rules
 - Aviation Week, "The top ten farthest A380 flights in the world"
 
 Images: stock footage and photos credited in the pinned comment; some interior images are AI-generated illustrations.
