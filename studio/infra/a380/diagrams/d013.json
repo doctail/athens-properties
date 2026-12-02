@@ -1,0 +1,18 @@
+{
+ "type": "big_numbers",
+ "items": [
+  {
+   "value": "8,000",
+   "unit": "nautical miles",
+   "label": "range with passengers",
+   "sub": "about 15,000 km"
+  },
+  {
+   "value": "320,000",
+   "unit": "liters of fuel",
+   "label": "maximum fuel",
+   "sub": "about 84,000 gallons",
+   "color": "#4fc3f7"
+  }
+ ]
+}

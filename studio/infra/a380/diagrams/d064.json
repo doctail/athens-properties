@@ -1,0 +1,14 @@
+{
+ "type": "rule_card",
+ "phases": [
+  {
+   "label": "Cruise",
+   "sub": "rest allowed"
+  },
+  {
+   "label": "Takeoff and landing",
+   "blocked": true,
+   "sub": "cabin crew rest closed"
+  }
+ ]
+}

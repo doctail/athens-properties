@@ -1,0 +1,9 @@
+{
+ "type": "questions",
+ "show": 3,
+ "questions": [
+  "Is an hour-by-hour cabin crew rest schedule published?",
+  "How many cabin crew work a given flight?",
+  "Who rests first, and for how long?"
+ ]
+}

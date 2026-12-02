@@ -1,0 +1,18 @@
+{
+ "type": "rule_card",
+ "phases": [
+  {
+   "label": "Taxi",
+   "blocked": true
+  },
+  {
+   "label": "Takeoff",
+   "blocked": true
+  },
+  {
+   "label": "Landing",
+   "blocked": true
+  }
+ ],
+ "note": "Cabin crew rest compartments cannot be occupied"
+}

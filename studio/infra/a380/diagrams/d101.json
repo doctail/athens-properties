@@ -1,0 +1,24 @@
+{
+ "type": "big_numbers",
+ "items": [
+  {
+   "value": "853",
+   "unit": "seats",
+   "label": "certified maximum"
+  },
+  {
+   "value": "17 h",
+   "unit": "",
+   "label": "longest scheduled flights",
+   "color": "#4fc3f7"
+  },
+  {
+   "value": "Bunks",
+   "unit": "",
+   "label": "often in the lower deck",
+   "sub": "set by each airline",
+   "color": "#5fcf8a"
+  }
+ ],
+ "show": 3
+}

@@ -1,0 +1,18 @@
+{
+ "type": "big_numbers",
+ "items": [
+  {
+   "value": "14,000",
+   "unit": "kilometers",
+   "label": "Dubai to Auckland",
+   "sub": "longest A380 nonstop"
+  },
+  {
+   "value": "17 h 15 min",
+   "unit": "",
+   "label": "scheduled, other direction",
+   "sub": "Sydney to Dallas: close to 17 h",
+   "color": "#4fc3f7"
+  }
+ ]
+}

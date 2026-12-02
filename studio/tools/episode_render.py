@@ -7,6 +7,16 @@ spec = {"out","size","fps","step_fps","gap":0.25,"lufs":-14,"seed",
         "pages":[{"id","audio","image":path|null,"cut":path|null,"push":0.05,"fgpush":0.035,"focus":[0.5,0.5],
                   "board":{"els":[...]}}]}
 Durata pagina = durata audio + gap. L'audio e' la voce concatenata e normalizzata a -14 LUFS. Solo ffmpeg/OpenCV/Pillow/numpy.
+
+MODO SLOT (video a slot [V nnn], es. studio/infra/a380): spec con "mode":"slots".
+  episode_render.py spec.json [--dry]       # --dry = stampa solo il piano degli slot, non renderizza
+  episode_render.py --refine <episode_dir>  # riscrive at_s di edit.json da audio/align.json (frasi) al posto degli split uniformi
+spec = {"mode":"slots","episode_dir":".","edit":"edit.json","out":"out/test.mp4","size":[640,360],"fps":30,"lufs":-14,
+        "placeholder":true,"zoom":0.06}   # percorsi relativi alla cartella dello spec
+Ogni slot di edit.json ha "file" (relativo a episode_dir): immagine jpg/png (Ken Burns lento), clip mp4/webm/mov (ritaglio 16:9,
+tagliata/ripetuta alla durata dello slot, MUTA, "ss" = secondi di partenza), diagramma png/svg (statico; se "file" e' un .json di
+spec viene generato con diagram_render.py). Senza file: card segnaposto colorata con id slot (solo se placeholder=true).
+Audio = mp3 delle sezioni, ciascuna riempita fino a end_s-start_s, normalizzato a lufs.
 """
 import json, os, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -211,7 +221,13 @@ class Page:
 
 
 def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__); return
+    if sys.argv[1] == "--refine":
+        return refine_edit(sys.argv[2])
     spec = json.load(open(sys.argv[1], encoding="utf-8"))
+    if spec.get("mode") == "slots":
+        return slots_main(spec, os.path.dirname(os.path.abspath(sys.argv[1])), "--dry" in sys.argv)
     W, H = spec.get("size", [1920, 1080])
     fps, step, seed = spec.get("fps", 30), spec.get("step_fps", 12), spec.get("seed", 7)
     paper = C.paper_bg(W, H, seed)
@@ -254,6 +270,168 @@ def main():
         gt += p.dur
     ff.stdin.close(); ff.wait()
     print("ok", spec["out"], round(gt, 1), "s")
+
+# ---------------------------------------------------------------------------------------------------------------------
+# MODO SLOT
+# ---------------------------------------------------------------------------------------------------------------------
+VIDEO_EXT, IMAGE_EXT, DIAGRAM_EXT = (".mp4", ".webm", ".mov", ".mkv"), (".jpg", ".jpeg", ".png", ".webp"), (".svg", ".json")
+PH_COLORS = {"stock": (34, 62, 92), "ai": (84, 48, 104), "diagram": (24, 92, 84)}
+
+
+def refine_edit(ep):
+    """Sposta at_s degli slot sui confini di frase reali (audio/align.json: [[char, sec], ...]); interpolazione per caratteri."""
+    p = os.path.join(ep, "edit.json"); ed = json.load(open(p, encoding="utf-8"))
+    al = json.load(open(os.path.join(ep, "audio", "align.json")))
+    for sec in ed["sections"]:
+        pts = al[sec["audio"]]; txt = open(os.path.join(ep, "audio", "narration", sec["id"] + ".txt"), encoding="utf-8").read()
+        n, L, a_end = len(sec["slots"]), len(txt), pts[-1][1]
+        cs, ts = [q[0] for q in pts], [q[1] for q in pts]
+        if cs[-1] < L:
+            cs.append(L); ts.append(sec["audio_s"])
+        sents = [t for c_, t in pts[1:-1]]
+        lo, prev = sec["start_s"], sec["start_s"]
+        minlen = min(1.5, 0.6 * sec["audio_s"] / n)
+        for k, sl in enumerate(sec["slots"]):
+            if k == 0:
+                sl["at_s"] = round(lo, 2); continue
+            ideal = sec["start_s"] + float(np.interp(k / n * L, cs, ts))
+            cand = [sec["start_s"] + t for t in sents]
+            best = min(cand, key=lambda t: abs(t - ideal)) if cand else ideal
+            t = best if abs(best - ideal) <= 0.45 * sec["audio_s"] / n else ideal
+            t = max(t, prev + minlen)
+            sl["at_s"] = round(t, 2); prev = t
+        assert sec["slots"][-1]["at_s"] < sec["end_s"] - 0.5, sec["id"]
+    ed["render"] = "slot at_s aligned to sentence starts from audio/align.json (episode_render.py --refine). Media: see slot file fields; missing = placeholder in test render"
+    json.dump(ed, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    print("refined", p)
+
+
+def slot_plan(ed, fps):
+    """Lista piatta di slot con frame di inizio/fine consistenti (nessuna deriva)."""
+    plan = []
+    for sec in ed["sections"]:
+        for i, sl in enumerate(sec["slots"]):
+            t1 = sec["slots"][i + 1]["at_s"] if i + 1 < len(sec["slots"]) else sec["end_s"]
+            plan.append({**sl, "t0": sl["at_s"], "t1": t1, "sec": sec["id"], "f0": round(sl["at_s"] * fps), "f1": round(t1 * fps)})
+    return plan
+
+
+def placeholder_card(sl, W, H):
+    from PIL import Image, ImageDraw, ImageFont
+    col = PH_COLORS.get(sl["type"], (60, 60, 60))
+    im = Image.new("RGB", (W, H), col); d = ImageDraw.Draw(im)
+    for x in range(-H, W, max(W // 16, 12)):  # strisce diagonali: chiaramente un segnaposto
+        d.line([(x, H), (x + H, 0)], fill=tuple(min(255, c_ + 14) for c_ in col), width=max(W // 80, 2))
+    try:
+        fb = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", H // 4)
+        fs = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf", H // 12)
+    except OSError:
+        fb = fs = ImageFont.load_default()
+    d.text((W / 2, H * 0.40), "V %03d" % sl["n"], font=fb, fill=(255, 255, 255), anchor="mm")
+    d.text((W / 2, H * 0.66), "PLACEHOLDER  %s" % sl["type"].upper(), font=fs, fill=(255, 214, 90), anchor="mm")
+    d.text((W / 2, H * 0.80), "%.1f s - %.1f s  (%.1f s)" % (sl["t0"], sl["t1"], sl["t1"] - sl["t0"]), font=fs, fill=(220, 220, 220), anchor="mm")
+    return np.array(im)
+
+
+def load_still(path, W, H, base, sl):
+    """Immagine -> ndarray RGB; svg/json (diagramma) -> png via diagram_render."""
+    ext = os.path.splitext(path)[1].lower()
+    if ext == ".json":
+        import diagram_render as D
+        png = os.path.join(tempfile.mkdtemp(prefix="dg_"), "d.png")
+        D.render(json.load(open(path, encoding="utf-8")), png, (1920, 1080)); path = png
+    elif ext == ".svg":
+        png = os.path.join(tempfile.mkdtemp(prefix="dg_"), "d.png")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-vf", "scale=1920:1080", png], check=True); path = png
+    im = cv2.imread(path)
+    if im is None:
+        raise RuntimeError("cannot read image %s (slot %d)" % (path, sl["n"]))
+    return cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+
+
+def write_still_segment(img, W, H, fps, nfr, out, zoom, seed, static):
+    """Segmento mp4 da un'immagine: cover 16:9 + Ken Burns lento (zoom 1 -> 1+zoom, pan alternato)."""
+    margin = 1.0 if static else 1.0 + zoom + 0.02
+    big, _ = cover(img, W, H, margin) if not static else (cv2.resize(img, (W, H), interpolation=cv2.INTER_AREA if img.shape[1] > W else cv2.INTER_CUBIC), None)
+    bh, bw = big.shape[:2]
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(fps), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(fps), out], stdin=subprocess.PIPE)
+    for f in range(nfr):
+        if static:
+            fr = big
+        else:
+            u = f / max(nfr - 1, 1); z = 1.0 + zoom * (u if seed % 2 == 0 else 1 - u)
+            cw, ch = min(W * margin / z, bw), min(H * margin / z, bh)
+            px = (0.5 + (0.5 - u) * 0.6 * (1 if seed % 3 else -1)) * (bw - cw); py = 0.5 * (bh - ch)
+            M = np.array([[W / cw, 0, -px * W / cw], [0, H / ch, -py * H / ch]], np.float64)
+            fr = cv2.warpAffine(big, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        ff.stdin.write(np.ascontiguousarray(fr).tobytes())
+    ff.stdin.close()
+    if ff.wait():
+        raise RuntimeError("ffmpeg failed on " + out)
+
+
+def write_video_segment(src, W, H, fps, nfr, out, ss=0.0):
+    """Clip -> segmento: ritaglio centrale 16:9 (cover), ripetuto se piu' corto, muto, esattamente nfr fotogrammi."""
+    vf = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={fps}"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-ss", str(ss), "-i", src, "-an", "-vf", vf, "-frames:v", str(nfr),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", out], check=True)
+
+
+def normalize_voice(raw, out, tgt):
+    m = subprocess.run(["ffmpeg", "-i", raw, "-af", f"loudnorm=I={tgt}:TP=-1.5:LRA=7:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(m[m.rindex("{"):m.rindex("}") + 1])
+    af = (f"loudnorm=I={tgt}:TP=-1.5:LRA=7:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-af", af, "-ar", "44100", out], check=True)
+
+
+def slots_main(spec, base, dry=False):
+    R = lambda p: p if os.path.isabs(p) else os.path.normpath(os.path.join(base, p))
+    ep = R(spec.get("episode_dir", ".")); ed = json.load(open(os.path.join(ep, spec.get("edit", "edit.json")), encoding="utf-8"))
+    W, H = spec.get("size", ed.get("size", [1920, 1080])); fps = spec.get("fps", ed.get("fps", 30))
+    out = R(spec["out"]); os.makedirs(os.path.dirname(out), exist_ok=True)
+    plan = slot_plan(ed, fps); zoom = spec.get("zoom", 0.06); ph = spec.get("placeholder", False)
+    tmp = tempfile.mkdtemp(prefix="slots_"); segs, kinds = [], {}
+    for sl in plan:
+        f = sl.get("file"); path = os.path.join(ep, f) if f else None
+        if path and not os.path.exists(path):
+            print("MISSING file", f, "slot", sl["n"]); path = None
+        ext = os.path.splitext(path)[1].lower() if path else ""
+        kind = "video" if ext in VIDEO_EXT else "diagram" if ext in DIAGRAM_EXT else "image" if ext in IMAGE_EXT else "placeholder"
+        if kind == "placeholder" and not ph:
+            raise SystemExit("slot %d (%s) has no media and placeholder=false" % (sl["n"], sl["type"]))
+        kinds[kind] = kinds.get(kind, 0) + 1; sl["kind"] = kind; sl["path"] = path
+    print("slots", len(plan), "frames", plan[-1]["f1"], "kinds", kinds, flush=True)
+    if dry:
+        for sl in plan:
+            print("V%03d %-8s %-11s %7.2f-%7.2f f%d-%d %s" % (sl["n"], sl["type"], sl["kind"], sl["t0"], sl["t1"], sl["f0"], sl["f1"], sl["path"] or ""))
+        return
+    for sl in plan:
+        nfr = sl["f1"] - sl["f0"]; seg = os.path.join(tmp, "s%03d.mp4" % sl["n"])
+        if sl["kind"] == "video":
+            write_video_segment(sl["path"], W, H, fps, nfr, seg, sl.get("ss", 0.0))
+        elif sl["kind"] == "placeholder":
+            write_still_segment(placeholder_card(sl, W, H), W, H, fps, nfr, seg, 0, sl["n"], True)
+        else:
+            img = load_still(sl["path"], W, H, base, sl)
+            write_still_segment(img, W, H, fps, nfr, seg, zoom, sl["n"], sl["kind"] == "diagram")
+        segs.append(seg)
+    open(os.path.join(tmp, "v.txt"), "w").write("\n".join("file '%s'" % s for s in segs))
+    vid = os.path.join(tmp, "video.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "v.txt"), "-c", "copy", vid], check=True)
+    lst = []
+    for i, sec in enumerate(ed["sections"]):
+        wav = os.path.join(tmp, "a%02d.wav" % i); d = sec["end_s"] - sec["start_s"]
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(ep, "audio", sec["audio"]), "-af", f"apad=whole_dur={d:.3f}", "-t", f"{d:.3f}",
+                        "-ar", "44100", "-ac", "1", wav], check=True)
+        lst.append("file '%s'" % wav)
+    open(os.path.join(tmp, "a.txt"), "w").write("\n".join(lst))
+    raw, voice = os.path.join(tmp, "raw.wav"), os.path.join(tmp, "voice.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(tmp, "a.txt"), "-ar", "44100", raw], check=True)
+    normalize_voice(raw, voice, spec.get("lufs", -14))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", vid, "-i", voice, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", out], check=True)
+    print("ok", out, "video", round(probe(vid), 2), "s audio", round(probe(voice), 2), "s final", round(probe(out), 2), "s")
 
 
 if __name__ == "__main__":

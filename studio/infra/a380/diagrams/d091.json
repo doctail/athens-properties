@@ -1,0 +1,8 @@
+{
+ "type": "countdown",
+ "from": 16,
+ "to": 17,
+ "progress": 1.0,
+ "big": "Hour 17",
+ "stage": "Touchdown"
+}

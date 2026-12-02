@@ -1,0 +1,27 @@
+{
+ "type": "checklist",
+ "items": [
+  {
+   "big": "2",
+   "label": "Emergency evacuation routes",
+   "sub": "from the rest area to the passenger decks"
+  },
+  {
+   "big": "O2",
+   "label": "Supplemental oxygen",
+   "sub": "at least two masks per seat or berth"
+  },
+  {
+   "big": "!",
+   "label": "Alarm, smoke and fire detection",
+   "sub": "plus extinguisher and breathing equipment"
+  },
+  {
+   "big": ")))",
+   "label": "Two-way voice link",
+   "sub": "to the flight deck and the flight attendant stations"
+  }
+ ],
+ "show": 3,
+ "note": "EASA special condition for A380 crew rest compartments"
+}

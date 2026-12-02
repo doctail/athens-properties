@@ -1,0 +1,11 @@
+{
+ "type": "decks",
+ "big": "3",
+ "big_label": "decks",
+ "labels": [
+  "Upper deck",
+  "Main deck",
+  "Lower deck"
+ ],
+ "highlight": -1
+}

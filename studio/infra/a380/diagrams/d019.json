@@ -1,0 +1,17 @@
+{
+ "type": "bars",
+ "max": 17,
+ "bars": [
+  {
+   "label": "Typical flight",
+   "value": 8,
+   "display": "8 h",
+   "color": "#4fc3f7"
+  },
+  {
+   "label": "Longest A380 flights",
+   "value": 17,
+   "display": "up to 17 h"
+  }
+ ]
+}

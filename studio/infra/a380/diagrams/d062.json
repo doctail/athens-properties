@@ -1,0 +1,7 @@
+{
+ "type": "bunk_cap",
+ "bunks": 6,
+ "occupied": 6,
+ "caption": "occupants never exceed bunks",
+ "note": "Illustration. Bunk count differs by airline."
+}

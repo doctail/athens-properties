@@ -1,0 +1,11 @@
+{
+ "type": "steps",
+ "steps": [
+  "Check and board",
+  "Serve",
+  "Rotate rest",
+  "Stay alert",
+  "Descend"
+ ],
+ "show": 5
+}

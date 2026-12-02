@@ -1,6 +1,6 @@
 {
  "episode": "a380-01",
- "render": "NOT READY: images/A01-A10 (Flow), stock clips with logged licences and diagram specs missing; slot at_s are even splits, refine with audio/align.json",
+ "render": "slot at_s aligned to sentence starts from audio/align.json (episode_render.py --refine). Media: see slot file fields; missing = placeholder in test render",
  "fps": 30,
  "size": [
   1920,
@@ -30,25 +30,25 @@
      "n": 1,
      "type": "stock",
      "file": null,
-     "at_s": 0.0
+     "at_s": 0
     },
     {
      "n": 2,
      "type": "stock",
      "file": null,
-     "at_s": 7.64
+     "at_s": 8.14
     },
     {
      "n": 3,
      "type": "diagram",
-     "file": null,
-     "at_s": 15.27
+     "file": "diagrams/d003.png",
+     "at_s": 15.39
     },
     {
      "n": 4,
      "type": "diagram",
-     "file": null,
-     "at_s": 22.91
+     "file": "diagrams/d004.png",
+     "at_s": 20.55
     }
    ],
    "status": "audio done",
@@ -72,91 +72,91 @@
      "n": 6,
      "type": "stock",
      "file": null,
-     "at_s": 36.26
+     "at_s": 34.21
     },
     {
      "n": 7,
      "type": "stock",
      "file": null,
-     "at_s": 41.97
+     "at_s": 39.55
     },
     {
      "n": 8,
      "type": "ai",
      "file": null,
-     "at_s": 47.67
+     "at_s": 47.49
     },
     {
      "n": 9,
      "type": "ai",
      "file": null,
-     "at_s": 53.38
+     "at_s": 53.45
     },
     {
      "n": 10,
      "type": "ai",
      "file": null,
-     "at_s": 59.09
+     "at_s": 60.53
     },
     {
      "n": 11,
      "type": "diagram",
-     "file": null,
-     "at_s": 64.8
+     "file": "diagrams/d011.png",
+     "at_s": 65.53
     },
     {
      "n": 12,
      "type": "diagram",
-     "file": null,
-     "at_s": 70.51
+     "file": "diagrams/d012.png",
+     "at_s": 68.83
     },
     {
      "n": 13,
      "type": "diagram",
-     "file": null,
-     "at_s": 76.22
+     "file": "diagrams/d013.png",
+     "at_s": 74.64
     },
     {
      "n": 14,
      "type": "stock",
      "file": null,
-     "at_s": 81.93
+     "at_s": 81.41
     },
     {
      "n": 15,
      "type": "stock",
      "file": null,
-     "at_s": 87.64
+     "at_s": 88.2
     },
     {
      "n": 16,
      "type": "stock",
      "file": null,
-     "at_s": 93.35
+     "at_s": 90.8
     },
     {
      "n": 17,
      "type": "stock",
      "file": null,
-     "at_s": 99.06
+     "at_s": 99.93
     },
     {
      "n": 18,
      "type": "stock",
      "file": null,
-     "at_s": 104.77
+     "at_s": 106.01
     },
     {
      "n": 19,
      "type": "diagram",
-     "file": null,
-     "at_s": 110.48
+     "file": "diagrams/d019.png",
+     "at_s": 110.19
     },
     {
      "n": 20,
      "type": "diagram",
-     "file": null,
-     "at_s": 116.19
+     "file": "diagrams/d020.png",
+     "at_s": 114.44
     }
    ],
    "status": "audio done",
@@ -180,67 +180,67 @@
      "n": 22,
      "type": "stock",
      "file": null,
-     "at_s": 126.19
+     "at_s": 126.1
     },
     {
      "n": 23,
      "type": "stock",
      "file": null,
-     "at_s": 130.49
+     "at_s": 130.03
     },
     {
      "n": 24,
      "type": "stock",
      "file": null,
-     "at_s": 134.78
+     "at_s": 133.7
     },
     {
      "n": 25,
      "type": "ai",
      "file": null,
-     "at_s": 139.07
+     "at_s": 137.46
     },
     {
      "n": 26,
      "type": "ai",
      "file": null,
-     "at_s": 143.36
+     "at_s": 141.34
     },
     {
      "n": 27,
      "type": "ai",
      "file": null,
-     "at_s": 147.65
+     "at_s": 146.52
     },
     {
      "n": 28,
      "type": "stock",
      "file": null,
-     "at_s": 151.94
+     "at_s": 150.16
     },
     {
      "n": 29,
      "type": "stock",
      "file": null,
-     "at_s": 156.23
+     "at_s": 154.43
     },
     {
      "n": 30,
      "type": "ai",
      "file": null,
-     "at_s": 160.53
+     "at_s": 160.16
     },
     {
      "n": 31,
      "type": "ai",
      "file": null,
-     "at_s": 164.82
+     "at_s": 165.16
     },
     {
      "n": 32,
      "type": "ai",
      "file": null,
-     "at_s": 169.11
+     "at_s": 168.66
     }
    ],
    "status": "audio done",
@@ -264,103 +264,103 @@
      "n": 34,
      "type": "ai",
      "file": null,
-     "at_s": 180.01
+     "at_s": 178.47
     },
     {
      "n": 35,
      "type": "diagram",
-     "file": null,
-     "at_s": 186.63
+     "file": "diagrams/d035.png",
+     "at_s": 184.19
     },
     {
      "n": 36,
      "type": "diagram",
-     "file": null,
-     "at_s": 193.24
+     "file": "diagrams/d036.png",
+     "at_s": 193.76
     },
     {
      "n": 37,
      "type": "stock",
      "file": null,
-     "at_s": 199.86
+     "at_s": 199.36
     },
     {
      "n": 38,
      "type": "stock",
      "file": null,
-     "at_s": 206.48
+     "at_s": 206.25
     },
     {
      "n": 39,
      "type": "stock",
      "file": null,
-     "at_s": 213.09
+     "at_s": 213.31
     },
     {
      "n": 40,
      "type": "ai",
      "file": null,
-     "at_s": 219.71
+     "at_s": 217.92
     },
     {
      "n": 41,
      "type": "ai",
      "file": null,
-     "at_s": 226.32
+     "at_s": 227.35
     },
     {
      "n": 42,
      "type": "ai",
      "file": null,
-     "at_s": 232.94
+     "at_s": 234.48
     },
     {
      "n": 43,
      "type": "ai",
      "file": null,
-     "at_s": 239.55
+     "at_s": 239.41
     },
     {
      "n": 44,
      "type": "ai",
      "file": null,
-     "at_s": 246.17
+     "at_s": 245.0
     },
     {
      "n": 45,
      "type": "ai",
      "file": null,
-     "at_s": 252.78
+     "at_s": 252.51
     },
     {
      "n": 46,
      "type": "diagram",
-     "file": null,
-     "at_s": 259.4
+     "file": "diagrams/d046.png",
+     "at_s": 258.5
     },
     {
      "n": 47,
      "type": "diagram",
-     "file": null,
-     "at_s": 266.01
+     "file": "diagrams/d047.png",
+     "at_s": 263.35
     },
     {
      "n": 48,
      "type": "stock",
      "file": null,
-     "at_s": 272.63
+     "at_s": 273.3
     },
     {
      "n": 49,
      "type": "stock",
      "file": null,
-     "at_s": 279.24
+     "at_s": 279.89
     },
     {
      "n": 50,
      "type": "stock",
      "file": null,
-     "at_s": 285.86
+     "at_s": 286.05
     }
    ],
    "status": "audio done",
@@ -384,91 +384,91 @@
      "n": 52,
      "type": "stock",
      "file": null,
-     "at_s": 297.08
+     "at_s": 295.14
     },
     {
      "n": 53,
      "type": "stock",
      "file": null,
-     "at_s": 301.68
+     "at_s": 300.91
     },
     {
      "n": 54,
      "type": "ai",
      "file": null,
-     "at_s": 306.28
+     "at_s": 306.65
     },
     {
      "n": 55,
      "type": "ai",
      "file": null,
-     "at_s": 310.89
+     "at_s": 309.51
     },
     {
      "n": 56,
      "type": "ai",
      "file": null,
-     "at_s": 315.49
+     "at_s": 314.11
     },
     {
      "n": 57,
      "type": "diagram",
-     "file": null,
-     "at_s": 320.09
+     "file": "diagrams/d057.png",
+     "at_s": 318.89
     },
     {
      "n": 58,
      "type": "diagram",
-     "file": null,
-     "at_s": 324.69
+     "file": "diagrams/d058.png",
+     "at_s": 323.89
     },
     {
      "n": 59,
      "type": "diagram",
-     "file": null,
-     "at_s": 329.3
+     "file": "diagrams/d059.png",
+     "at_s": 327.66
     },
     {
      "n": 60,
      "type": "diagram",
-     "file": null,
-     "at_s": 333.9
+     "file": "diagrams/d060.png",
+     "at_s": 333.72
     },
     {
      "n": 61,
      "type": "diagram",
-     "file": null,
-     "at_s": 338.5
+     "file": "diagrams/d061.png",
+     "at_s": 338.21
     },
     {
      "n": 62,
      "type": "diagram",
-     "file": null,
-     "at_s": 343.11
+     "file": "diagrams/d062.png",
+     "at_s": 344.41
     },
     {
      "n": 63,
      "type": "diagram",
-     "file": null,
-     "at_s": 347.71
+     "file": "diagrams/d063.png",
+     "at_s": 348.2
     },
     {
      "n": 64,
      "type": "diagram",
-     "file": null,
-     "at_s": 352.31
+     "file": "diagrams/d064.png",
+     "at_s": 352.91
     },
     {
      "n": 65,
      "type": "stock",
      "file": null,
-     "at_s": 356.91
+     "at_s": 357.29
     },
     {
      "n": 66,
      "type": "stock",
      "file": null,
-     "at_s": 361.52
+     "at_s": 363.0
     }
    ],
    "status": "audio done",
@@ -492,55 +492,55 @@
      "n": 68,
      "type": "stock",
      "file": null,
-     "at_s": 369.43
+     "at_s": 369.15
     },
     {
      "n": 69,
      "type": "stock",
      "file": null,
-     "at_s": 372.74
+     "at_s": 371.15
     },
     {
      "n": 70,
      "type": "diagram",
-     "file": null,
-     "at_s": 376.05
+     "file": "diagrams/d070.png",
+     "at_s": 376.3
     },
     {
      "n": 71,
      "type": "diagram",
-     "file": null,
-     "at_s": 379.36
+     "file": "diagrams/d071.png",
+     "at_s": 379.71
     },
     {
      "n": 72,
      "type": "diagram",
-     "file": null,
-     "at_s": 382.67
+     "file": "diagrams/d072.png",
+     "at_s": 383.12
     },
     {
      "n": 73,
      "type": "ai",
      "file": null,
-     "at_s": 385.98
+     "at_s": 385.33
     },
     {
      "n": 74,
      "type": "ai",
      "file": null,
-     "at_s": 389.29
+     "at_s": 388.56
     },
     {
      "n": 75,
      "type": "stock",
      "file": null,
-     "at_s": 392.61
+     "at_s": 392.75
     },
     {
      "n": 76,
      "type": "stock",
      "file": null,
-     "at_s": 395.92
+     "at_s": 395.6
     }
    ],
    "status": "audio done",
@@ -557,56 +557,56 @@
     {
      "n": 77,
      "type": "diagram",
-     "file": null,
+     "file": "diagrams/d077.png",
      "at_s": 399.23
     },
     {
      "n": 78,
      "type": "diagram",
-     "file": null,
-     "at_s": 404.39
+     "file": "diagrams/d078.png",
+     "at_s": 404.21
     },
     {
      "n": 79,
      "type": "stock",
      "file": null,
-     "at_s": 409.56
+     "at_s": 411.28
     },
     {
      "n": 80,
      "type": "stock",
      "file": null,
-     "at_s": 414.72
+     "at_s": 413.96
     },
     {
      "n": 81,
      "type": "stock",
      "file": null,
-     "at_s": 419.88
+     "at_s": 418.5
     },
     {
      "n": 82,
      "type": "diagram",
-     "file": null,
-     "at_s": 425.05
+     "file": "diagrams/d082.png",
+     "at_s": 421.62
     },
     {
      "n": 83,
      "type": "diagram",
-     "file": null,
-     "at_s": 430.21
+     "file": "diagrams/d083.png",
+     "at_s": 427.23
     },
     {
      "n": 84,
      "type": "stock",
      "file": null,
-     "at_s": 435.38
+     "at_s": 435.91
     },
     {
      "n": 85,
      "type": "stock",
      "file": null,
-     "at_s": 440.54
+     "at_s": 440.75
     }
    ],
    "status": "audio done",
@@ -630,67 +630,67 @@
      "n": 87,
      "type": "stock",
      "file": null,
-     "at_s": 448.93
+     "at_s": 448.32
     },
     {
      "n": 88,
      "type": "stock",
      "file": null,
-     "at_s": 452.15
+     "at_s": 452.43
     },
     {
      "n": 89,
      "type": "diagram",
-     "file": null,
-     "at_s": 455.37
+     "file": "diagrams/d089.png",
+     "at_s": 455.21
     },
     {
      "n": 90,
      "type": "diagram",
-     "file": null,
-     "at_s": 458.59
+     "file": "diagrams/d090.png",
+     "at_s": 458.33
     },
     {
      "n": 91,
      "type": "diagram",
-     "file": null,
-     "at_s": 461.81
+     "file": "diagrams/d091.png",
+     "at_s": 461.27
     },
     {
      "n": 92,
      "type": "stock",
      "file": null,
-     "at_s": 465.03
+     "at_s": 465.33
     },
     {
      "n": 93,
      "type": "stock",
      "file": null,
-     "at_s": 468.25
+     "at_s": 469.27
     },
     {
      "n": 94,
      "type": "stock",
      "file": null,
-     "at_s": 471.47
+     "at_s": 471.4
     },
     {
      "n": 95,
      "type": "stock",
      "file": null,
-     "at_s": 474.69
+     "at_s": 474.75
     },
     {
      "n": 96,
      "type": "stock",
      "file": null,
-     "at_s": 477.91
+     "at_s": 477.82
     },
     {
      "n": 97,
      "type": "stock",
      "file": null,
-     "at_s": 481.13
+     "at_s": 480.68
     }
    ],
    "status": "audio done",
@@ -714,19 +714,19 @@
      "n": 99,
      "type": "stock",
      "file": null,
-     "at_s": 493.57
+     "at_s": 495.49
     },
     {
      "n": 100,
      "type": "diagram",
-     "file": null,
-     "at_s": 502.78
+     "file": "diagrams/d100.png",
+     "at_s": 503.41
     },
     {
      "n": 101,
      "type": "diagram",
-     "file": null,
-     "at_s": 512.0
+     "file": "diagrams/d101.png",
+     "at_s": 513.56
     }
    ],
    "status": "audio done",

@@ -1,0 +1,16 @@
+{
+ "type": "big_numbers",
+ "items": [
+  {
+   "value": "853",
+   "unit": "seats",
+   "label": "certified maximum"
+  },
+  {
+   "value": "545",
+   "unit": "seats",
+   "label": "typical four-class layout (Airbus)",
+   "color": "#4fc3f7"
+  }
+ ]
+}
