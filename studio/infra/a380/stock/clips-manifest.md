@@ -26,3 +26,5 @@ Gaps: no real cabin-crew service, no real galley, no night cockpit, no real take
 |---|---|---|---|
 | 33676368 | 40 s | daylight regional jet takeoff roll, small in frame, other planes at gate | takeoff, wide shot only: OK (airline tail small) |
 | 26923715 | 40 s | 737 climbing out in grey dusk, "Southwest" name and livery clearly visible | takeoff: limited use (visible brand; not a wide-body, do not tie to A380 narration) |
+| 35626329 | 10.6 s | night flight: wing silhouette over a lit city grid | NIGHT FLIGHT: OK, best fit for the night/cruise section |
+| 10675969 | 22.9 s | wing over dark clouds, orange dawn horizon, tiny red wing light | last hour / dawn: OK |
