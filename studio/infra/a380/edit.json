@@ -29,14 +29,18 @@
     {
      "n": 1,
      "type": "stock",
-     "file": null,
-     "at_s": 0
+     "file": "stock/clips/33676368.mp4",
+     "at_s": 0,
+     "why": "takeoff roll for the opening line",
+     "ss": 3
     },
     {
      "n": 2,
      "type": "stock",
-     "file": null,
-     "at_s": 8.14
+     "file": "stock/clips/11521800.mp4",
+     "at_s": 8.14,
+     "why": "passengers in the cabin: \"hundreds of passengers\"",
+     "ss": 5
     },
     {
      "n": 3,
@@ -49,6 +53,13 @@
      "type": "diagram",
      "file": "diagrams/d004.png",
      "at_s": 20.55
+    },
+    {
+     "n": 1004,
+     "type": "stock",
+     "file": "stock/clips/5927637.mp4",
+     "at_s": 26.0,
+     "why": "cabin window light: \"walk through one flight, hour by hour\" (breaks a 10 s diagram)"
     }
    ],
    "status": "audio done",
@@ -65,38 +76,45 @@
     {
      "n": 5,
      "type": "stock",
-     "file": null,
-     "at_s": 30.55
+     "file": "stock/S04_1.jpg",
+     "at_s": 30.55,
+     "why": "A380 at the gate: \"does not start at the gate\""
     },
     {
      "n": 6,
      "type": "stock",
-     "file": null,
-     "at_s": 34.21
+     "file": "stock/clips/37177672.mp4",
+     "at_s": 34.21,
+     "why": "jet at gate with bridge: \"walks down the jet bridge\"",
+     "ss": 4
     },
     {
      "n": 7,
      "type": "stock",
-     "file": null,
-     "at_s": 39.55
+     "file": "stock/clips/5139201.mp4",
+     "at_s": 39.55,
+     "why": "cockpit switches: \"aircraft is checked\""
     },
     {
      "n": 8,
      "type": "ai",
-     "file": null,
-     "at_s": 47.49
+     "file": "stock/clips/6472912.mp4",
+     "at_s": 47.49,
+     "why": "jet taxiing: \"routes where all of this has to hold up\""
     },
     {
      "n": 9,
      "type": "ai",
-     "file": null,
-     "at_s": 53.45
+     "file": "images/A01.jpg",
+     "at_s": 57.1,
+     "why": "A01 once, 3.6 s only: \"three-deck aircraft\""
     },
     {
      "n": 10,
      "type": "ai",
-     "file": null,
-     "at_s": 60.53
+     "file": "stock/part2/S05_1.jpg",
+     "at_s": 60.53,
+     "why": "real A380 upper deck cabin (CC BY 2.0): \"853 passengers\""
     },
     {
      "n": 11,
@@ -119,32 +137,38 @@
     {
      "n": 14,
      "type": "stock",
-     "file": null,
-     "at_s": 81.41
+     "file": "stock/clips/1587355.mp4",
+     "at_s": 81.41,
+     "why": "wing on takeoff: fuel load / departure"
     },
     {
      "n": 15,
      "type": "stock",
-     "file": null,
-     "at_s": 88.2
+     "file": "stock/clips/26923715.mp4",
+     "at_s": 88.2,
+     "why": "only use of 26923715, 2.6 s, narration does not name the A380",
+     "ss": 12
     },
     {
      "n": 16,
      "type": "stock",
-     "file": null,
-     "at_s": 90.8
+     "file": "stock/part2/S10_1.jpg",
+     "at_s": 90.8,
+     "why": "Emirates A380 (CC BY 4.0): Dubai to Auckland"
     },
     {
      "n": 17,
      "type": "stock",
-     "file": null,
-     "at_s": 99.93
+     "file": "stock/S01_1.jpg",
+     "at_s": 99.93,
+     "why": "A380 taking off (see credits): other direction, 17 h 15"
     },
     {
      "n": 18,
      "type": "stock",
-     "file": null,
-     "at_s": 106.01
+     "file": "stock/S01_2.jpg",
+     "at_s": 106.01,
+     "why": "Qantas A380 (see credits): Qantas Sydney-Dallas"
     },
     {
      "n": 19,
@@ -173,74 +197,66 @@
     {
      "n": 21,
      "type": "stock",
-     "file": null,
-     "at_s": 121.9
-    },
-    {
-     "n": 22,
-     "type": "stock",
-     "file": null,
-     "at_s": 126.1
+     "file": "stock/clips/11521800.mp4",
+     "at_s": 121.9,
+     "why": "cabin: seatbelt sign off, service; merged with V22",
+     "ss": 10
     },
     {
      "n": 23,
      "type": "stock",
-     "file": null,
-     "at_s": 130.03
-    },
-    {
-     "n": 24,
-     "type": "stock",
-     "file": null,
-     "at_s": 133.7
+     "file": "stock/clips/36236655.mp4",
+     "at_s": 130.03,
+     "why": "wide-body in flight: \"35,000 feet, no stopping for supplies\"; merged with V24"
     },
     {
      "n": 25,
      "type": "ai",
-     "file": null,
-     "at_s": 137.46
+     "file": "images/A02.jpg",
+     "at_s": 137.46,
+     "why": "galley: \"small restaurant kitchen\""
     },
     {
      "n": 26,
      "type": "ai",
-     "file": null,
-     "at_s": 141.34
+     "file": "stock/clips/5927637.mp4",
+     "at_s": 143.7,
+     "why": "cabin with window light: \"the part passengers see\" (at_s 143.7)"
     },
     {
      "n": 27,
      "type": "ai",
-     "file": null,
-     "at_s": 146.52
+     "file": "images/A08.jpg",
+     "at_s": 146.52,
+     "why": "dim galley: \"the part they do not see\""
     },
     {
      "n": 28,
      "type": "stock",
-     "file": null,
-     "at_s": 150.16
+     "file": "stock/clips/15478624.mp4",
+     "at_s": 150.16,
+     "why": "dark cabin aisle: cabin lights go down"
     },
     {
      "n": 29,
      "type": "stock",
-     "file": null,
-     "at_s": 154.43
+     "file": "images/A03.jpg",
+     "at_s": 154.43,
+     "why": "passengers asleep, no faces: \"crew job does not stop\""
     },
     {
      "n": 30,
      "type": "ai",
-     "file": null,
-     "at_s": 160.16
+     "file": "stock/part2/S05_2.jpg",
+     "at_s": 160.16,
+     "why": "A380 cabin (CC BY-SA 2.0): someone watches the cabin"
     },
     {
      "n": 31,
      "type": "ai",
-     "file": null,
-     "at_s": 165.16
-    },
-    {
-     "n": 32,
-     "type": "ai",
-     "file": null,
-     "at_s": 168.66
+     "file": "images/A09.jpg",
+     "at_s": 165.16,
+     "why": "rest module entrance: \"second hidden world\"; merged with V32"
     }
    ],
    "status": "audio done",
@@ -257,14 +273,16 @@
     {
      "n": 33,
      "type": "ai",
-     "file": null,
-     "at_s": 173.4
+     "file": "images/A05.jpg",
+     "at_s": 173.4,
+     "why": "bunk: \"where does the crew sleep?\""
     },
     {
      "n": 34,
      "type": "ai",
-     "file": null,
-     "at_s": 178.47
+     "file": "images/A04.jpg",
+     "at_s": 178.47,
+     "why": "lower-deck cutaway: \"airlines choose where the rest area goes\""
     },
     {
      "n": 35,
@@ -281,56 +299,67 @@
     {
      "n": 37,
      "type": "stock",
-     "file": null,
-     "at_s": 199.36
+     "file": "stock/clips/11521800.mp4",
+     "at_s": 199.36,
+     "why": "cabin: removable module / cargo rule (weak match)",
+     "ss": 2
     },
     {
      "n": 38,
      "type": "stock",
-     "file": null,
-     "at_s": 206.25
+     "file": "images/A07.jpg",
+     "at_s": 206.25,
+     "why": "stacked bunks: \"rest areas are tightly regulated\""
     },
     {
      "n": 39,
      "type": "stock",
-     "file": null,
-     "at_s": 213.31
+     "file": "stock/S04_1.jpg",
+     "at_s": 213.31,
+     "why": "A380 at gate: \"special condition just for A380\""
     },
     {
      "n": 40,
      "type": "ai",
-     "file": null,
-     "at_s": 217.92
+     "file": "stock/clips/15478624.mp4",
+     "at_s": 217.92,
+     "why": "dark cabin: occupants limited to berths",
+     "ss": 3
     },
     {
      "n": 41,
      "type": "ai",
-     "file": null,
-     "at_s": 227.35
+     "file": "images/A06.jpg",
+     "at_s": 227.35,
+     "why": "hatch and ladder: \"two evacuation routes\""
     },
     {
      "n": 42,
      "type": "ai",
-     "file": null,
-     "at_s": 234.48
+     "file": "images/A09.jpg",
+     "at_s": 234.48,
+     "why": "rest module inside: \"checklist\""
     },
     {
      "n": 43,
      "type": "ai",
-     "file": null,
-     "at_s": 239.41
+     "file": "images/A05.jpg",
+     "at_s": 239.41,
+     "why": "bunk: voice communication / berth equipment"
     },
     {
      "n": 44,
      "type": "ai",
-     "file": null,
-     "at_s": 245.0
+     "file": "images/A03.jpg",
+     "at_s": 245.0,
+     "why": "sleeping cabin: filtered PA announcements for sleepers"
     },
     {
      "n": 45,
      "type": "ai",
-     "file": null,
-     "at_s": 252.51
+     "file": "stock/part2/S05_1.jpg",
+     "at_s": 252.51,
+     "why": "A380 cabin (CC BY 2.0): smoke detection, seat belts"
     },
     {
      "n": 46,
@@ -345,22 +374,34 @@
      "at_s": 263.35
     },
     {
+     "n": 1047,
+     "type": "stock",
+     "file": "stock/part2/S09_2.jpg",
+     "at_s": 268.3,
+     "why": "clouds at altitude (CC BY-SA 4.0): \"cabin altitude 15,000 ft\" (breaks a 10 s diagram)"
+    },
+    {
      "n": 48,
      "type": "stock",
-     "file": null,
-     "at_s": 273.3
+     "file": "stock/clips/11521800.mp4",
+     "at_s": 273.3,
+     "why": "cabin: who rests first (generic)",
+     "ss": 20
     },
     {
      "n": 49,
      "type": "stock",
-     "file": null,
-     "at_s": 279.89
+     "file": "stock/clips/5927637.mp4",
+     "at_s": 279.89,
+     "why": "cabin window light: no published schedule (generic)",
+     "ss": 5
     },
     {
      "n": 50,
      "type": "stock",
-     "file": null,
-     "at_s": 286.05
+     "file": "images/A08.jpg",
+     "at_s": 286.05,
+     "why": "galley night, one light: someone stays on duty"
     }
    ],
    "status": "audio done",
@@ -377,38 +418,31 @@
     {
      "n": 51,
      "type": "stock",
-     "file": null,
-     "at_s": 292.47
-    },
-    {
-     "n": 52,
-     "type": "stock",
-     "file": null,
-     "at_s": 295.14
+     "file": "stock/clips/38132855.mp4",
+     "at_s": 292.47,
+     "why": "cockpit: \"pilots have their own arrangement\"; merged with V52"
     },
     {
      "n": 53,
      "type": "stock",
-     "file": null,
-     "at_s": 300.91
+     "file": "stock/clips/5139201.mp4",
+     "at_s": 300.91,
+     "why": "cockpit: another qualified pilot replaces",
+     "ss": 20
     },
     {
      "n": 54,
      "type": "ai",
-     "file": null,
-     "at_s": 306.65
+     "file": "images/A07.jpg",
+     "at_s": 306.65,
+     "why": "bunks: flight crew rest compartment"
     },
     {
      "n": 55,
      "type": "ai",
-     "file": null,
-     "at_s": 309.51
-    },
-    {
-     "n": 56,
-     "type": "ai",
-     "file": null,
-     "at_s": 314.11
+     "file": "images/A10.jpg",
+     "at_s": 309.51,
+     "why": "cockpit from the rear; merged with V56"
     },
     {
      "n": 57,
@@ -461,14 +495,18 @@
     {
      "n": 65,
      "type": "stock",
-     "file": null,
-     "at_s": 357.29
+     "file": "stock/clips/5927637.mp4",
+     "at_s": 357.29,
+     "why": "first light in the cabin: \"bunk is not a perk\"",
+     "ss": 8
     },
     {
      "n": 66,
      "type": "stock",
-     "file": null,
-     "at_s": 363.0
+     "file": "stock/clips/15478624.mp4",
+     "at_s": 363.0,
+     "why": "dark cabin: \"makes the schedule legal\"",
+     "ss": 9
     }
    ],
    "status": "audio done",
@@ -485,20 +523,9 @@
     {
      "n": 67,
      "type": "stock",
-     "file": null,
-     "at_s": 366.12
-    },
-    {
-     "n": 68,
-     "type": "stock",
-     "file": null,
-     "at_s": 369.15
-    },
-    {
-     "n": 69,
-     "type": "stock",
-     "file": null,
-     "at_s": 371.15
+     "file": "stock/clips/35626329.mp4",
+     "at_s": 366.12,
+     "why": "night flight wing over city: middle of the flight; merged with V68, V69"
     },
     {
      "n": 70,
@@ -521,26 +548,31 @@
     {
      "n": 73,
      "type": "ai",
-     "file": null,
-     "at_s": 385.33
+     "file": "images/A08.jpg",
+     "at_s": 385.33,
+     "why": "galley night: \"human cost\""
     },
     {
      "n": 74,
      "type": "ai",
-     "file": null,
-     "at_s": 388.56
+     "file": "images/A03.jpg",
+     "at_s": 388.56,
+     "why": "sleeping cabin: \"rarely one dramatic moment\""
     },
     {
      "n": 75,
      "type": "stock",
-     "file": null,
-     "at_s": 392.75
+     "file": "stock/clips/38132855.mp4",
+     "at_s": 392.75,
+     "why": "cockpit: \"someone has to stay alert\"",
+     "ss": 15
     },
     {
      "n": 76,
      "type": "stock",
-     "file": null,
-     "at_s": 395.6
+     "file": "stock/part2/S09_1.jpg",
+     "at_s": 395.6,
+     "why": "clouds at dawn (CC BY-SA 4.0): ordinary hours"
     }
    ],
    "status": "audio done",
@@ -569,20 +601,24 @@
     {
      "n": 79,
      "type": "stock",
-     "file": null,
-     "at_s": 411.28
+     "file": "stock/clips/11521800.mp4",
+     "at_s": 411.28,
+     "why": "cabin: crew numbers unknown (generic)",
+     "ss": 30
     },
     {
      "n": 80,
      "type": "stock",
-     "file": null,
-     "at_s": 413.96
+     "file": "stock/part2/S05_1.jpg",
+     "at_s": 413.96,
+     "why": "A380 cabin (CC BY 2.0): depends on layout"
     },
     {
      "n": 81,
      "type": "stock",
-     "file": null,
-     "at_s": 418.5
+     "file": "images/A04.jpg",
+     "at_s": 418.5,
+     "why": "lower-deck cutaway: \"what is documented\""
     },
     {
      "n": 82,
@@ -599,14 +635,16 @@
     {
      "n": 84,
      "type": "stock",
-     "file": null,
-     "at_s": 435.91
+     "file": "stock/S04_1.jpg",
+     "at_s": 435.91,
+     "why": "A380 at gate: \"check and board\""
     },
     {
      "n": 85,
      "type": "stock",
-     "file": null,
-     "at_s": 440.75
+     "file": "stock/clips/5927637.mp4",
+     "at_s": 440.75,
+     "why": "sun flare in cabin: \"stay alert\", leading to dawn"
     }
    ],
    "status": "audio done",
@@ -623,20 +661,17 @@
     {
      "n": 86,
      "type": "stock",
-     "file": null,
-     "at_s": 445.71
-    },
-    {
-     "n": 87,
-     "type": "stock",
-     "file": null,
-     "at_s": 448.32
+     "file": "stock/clips/10675969.mp4",
+     "at_s": 445.71,
+     "why": "dawn wing: \"the last hour\"; merged with V87"
     },
     {
      "n": 88,
      "type": "stock",
-     "file": null,
-     "at_s": 452.43
+     "file": "stock/clips/5139201.mp4",
+     "at_s": 452.43,
+     "why": "cockpit: pilots work through the approach",
+     "ss": 10
     },
     {
      "n": 89,
@@ -659,38 +694,40 @@
     {
      "n": 92,
      "type": "stock",
-     "file": null,
-     "at_s": 465.33
+     "file": "stock/clips/3678380.mp4",
+     "at_s": 463.3,
+     "why": "wide-body landing (at_s 463.3: \"touches down\")",
+     "ss": 2
     },
     {
      "n": 93,
      "type": "stock",
-     "file": null,
-     "at_s": 469.27
+     "file": "stock/clips/37177672.mp4",
+     "at_s": 469.27,
+     "why": "jet at gate: crew walks out",
+     "ss": 20
     },
     {
      "n": 94,
      "type": "stock",
-     "file": null,
-     "at_s": 471.4
+     "file": "stock/clips/30534602.mp4",
+     "at_s": 471.4,
+     "why": "terminal hall: after a long duty period"
     },
     {
      "n": 95,
      "type": "stock",
-     "file": null,
-     "at_s": 474.75
+     "file": "stock/clips/32649236.mp4",
+     "at_s": 474.75,
+     "why": "airport corridor: end of the day",
+     "ss": 3
     },
     {
      "n": 96,
      "type": "stock",
-     "file": null,
-     "at_s": 477.82
-    },
-    {
-     "n": 97,
-     "type": "stock",
-     "file": null,
-     "at_s": 480.68
+     "file": "stock/clips/15478624.mp4",
+     "at_s": 477.82,
+     "why": "dark cabin, one walker: end of one long shift; merged with V97"
     }
    ],
    "status": "audio done",
@@ -707,20 +744,29 @@
     {
      "n": 98,
      "type": "stock",
-     "file": null,
-     "at_s": 484.35
+     "file": "stock/clips/36236655.mp4",
+     "at_s": 484.35,
+     "why": "wide-body approach: outro (not tied to dusk)"
     },
     {
      "n": 99,
      "type": "stock",
-     "file": null,
-     "at_s": 495.49
+     "file": "stock/clips/35626329.mp4",
+     "at_s": 495.49,
+     "why": "night flight: \"middle of the night\""
     },
     {
      "n": 100,
      "type": "diagram",
      "file": "diagrams/d100.png",
      "at_s": 503.41
+    },
+    {
+     "n": 1100,
+     "type": "ai",
+     "file": "images/A05.jpg",
+     "at_s": 508.4,
+     "why": "bunk: \"a rest area built into the aircraft\" (breaks a 10 s diagram)"
     },
     {
      "n": 101,
