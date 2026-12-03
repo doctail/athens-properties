@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#cfe6f5"><div id="st" style="position:relative;width:2400px;height:900px">
+<script src="rig2meta.js"></script><script src="rig2.js"></script><script>
+const st=document.getElementById('st');
+const IMG=n=>`rig2/${n}.png`;
+const heads={head:'rig2/head.png'};
+const base={dx:0,spine:0,sq:0,headRot:0,uL:8,fL:12,uR:-8,fR:-12,tL:3,sL:3,tR:-3,sR:-3,front:0,air:0};
+const POSES=[
+ ['stand',{}],
+ ['hug',{uL:12,fL:-132,uR:-12,fR:132,front:1}],
+ ['plie',{tL:48,sL:-18,tR:-48,sR:18,spine:0,sq:.04}],
+ ['crouch grab',{tL:62,sL:-30,tR:-62,sR:30,spine:14,uL:30,fL:34,uR:-30,fR:-34,headRot:4,sq:.06}],
+ ['jump up',{tL:6,sL:4,tR:-6,sR:-4,uL:150,fL:158,uR:-150,fR:-158,air:90}],
+ ['shrug',{uL:50,fL:10,uR:-50,fR:-10,tL:5,sL:5,tR:-5,sR:-5}]];
+POSES.forEach(([n,pp],i)=>{const p=Object.assign({},base,pp);const o={scale:.42,x:200+i*390,ground:820};const r=R2.layout(p,o);
+ let h=`<div style="position:absolute;left:${i*390+20}px;top:10px;font:bold 20px sans-serif">${n}</div><div style="position:absolute;left:${i*390}px;top:822px;width:380px;height:3px;background:#345"></div>`;
+ for(const q of r.L){const im=q.face?'rig2/head.png':`rig2/${q.img}.png`;h+=`<img src="${im}" style="position:absolute;left:0;top:0;transform-origin:0 0;transform:matrix(${q.M.map(v=>v.toFixed(4)).join(',')});z-index:${q.z}">`}
+ st.insertAdjacentHTML('beforeend',h)});
+</script></div></body></html>
