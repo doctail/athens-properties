@@ -5,20 +5,28 @@ const wf=lt=>{const u=cl(lt/TW);return 1-Math.pow(1-u,1.8)};
 window.XD=lt=>X0+DX*wf(lt);
 const cyc=lt=>NC*wf(lt);
 const fire=lt=>cl((lt-2.9)/.55);
-const eo=u=>1-Math.pow(1-u,2.2);
-const legPose=(ph,sd)=>{ph=((ph%1)+1)%1;let t,b;
- if(ph<.5){const u=ph/.5;t=-11+20*u;b=3+11*Math.sin(Math.PI*Math.min(1,u*1.6))*(u<.625?1:0)} // appoggio: coscia indietro, ginocchio morbido al carico
- else{const u=(ph-.5)/.5;t=9-20*eo(u);b=3+62*Math.pow(Math.sin(Math.PI*Math.pow(u,.62)),1.2)} // slancio: la coscia precede, lo stinco segue
- return {t,k:t+b,up:ph>.42&&ph<.6?1:0,arm:20*Math.cos(2*Math.PI*ph)}};
-const L=lt=>{const w=cl((lt-2.45)/.5),wk=1-w;const c=cyc(lt),n=legPose(c,'N'),f=legPose(c+.5,'F');
- const P={tN:n.t*wk,kN:n.k*wk,uN:wk>.5?n.up:0,tF:f.t*wk,kF:f.k*wk,uF:wk>.5?f.up:0,
+const eo=u=>1-Math.pow(1-u,2.2),sm=u=>u*u*(3-2*u);
+// camminata a piedi PIANTATI: traiettoria della caviglia nel sistema del bacino + IK a due ossa (coscia, stinco)
+const LSTEP=338,HH=612;   // lunghezza passo e altezza anca-caviglia, in unita' pezzo
+const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
+const getL=()=>{const M=R3.M;return [dist(M.thigh.top,M.thigh.bot),dist(M.shinNf.top,M.shinNf.bot)]};
+const ang=(x,y)=>Math.atan2(-x,y)*180/Math.PI,uv=p=>[-Math.sin(p*Math.PI/180),Math.cos(p*Math.PI/180)];
+const ik=(ax,ay)=>{const [L1,L2]=getL();let D=Math.hypot(ax,ay);D=Math.min(D,L1+L2-1);const fd=ang(ax,ay);
+ const be=Math.acos(Math.max(-1,Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D))))*180/Math.PI;const f1=fd-be;
+ const u=uv(f1),kx=u[0]*L1,ky=u[1]*L1;const f2=ang(ax-kx,ay-ky);return {t:f1,k:f2}};
+const legPose=(ph,sd,cbob)=>{ph=((ph%1)+1)%1;let x,lift=0,up=0,f=0;
+ if(ph<.5){const u=ph/.5;x=LSTEP/2-LSTEP*u;f=ph<.07?-14*(1-ph/.07):(ph>.38?38*sm((ph-.38)/.12):0);lift=105*Math.sin(Math.max(0,f)*Math.PI/180)}
+ else{const u=(ph-.5)/.5;x=-LSTEP/2+LSTEP*(u<.5?.5*Math.pow(2*u,1.35):1-.5*Math.pow(2-2*u,1.35));f=38*(1-sm(Math.min(1,u*1.6)))-14*sm(Math.max(0,(u-.7)/.3));lift=105*Math.sin(Math.max(0,f)*Math.PI/180)*(1-sm(Math.min(1,u*2)))+110*Math.pow(Math.sin(Math.PI*Math.pow(u,.85)),1.2)}
+ const g=ik(x,HH-cbob-lift);return {t:g.t,k:g.k,up,f,arm:20*Math.cos(2*Math.PI*ph)}};
+const L=lt=>{const w=cl((lt-2.45)/.5),wk=1-w;const c=cyc(lt),cb=16*(.5-.5*Math.cos(4*Math.PI*c)),n=legPose(c,'N',cb),f=legPose(c+.5,'F',cb);
+ const P={tN:n.t*wk,kN:n.k*wk,fN:n.f*wk,tF:f.t*wk,kF:f.k*wk,fF:f.f*wk,
   aN:n.arm*wk,eN:(n.arm-24)*wk,aF:-n.arm*wk*.9,eF:(-n.arm*.9-24)*wk,spine:(4+2.5*Math.sin(2*Math.PI*c))*wk,pelRot:3*Math.sin(2*Math.PI*c)*wk,sq:0,headRot:0,hdx:0,hdy:0};
  const cr=track([[2.95,0,'io'],[3.45,1,'out'],[6,1]],lt);
  const rub=lt>3.85&&lt<4.7?Math.sin((lt-3.85)*2*Math.PI*3.4)*cl((lt-3.85)*6)*cl((4.7-lt)*6):0;
  const happy=track([[4.6,0,'io'],[4.9,1,'out'],[5.8,.2,'io']],lt);
  const arms=track([[3.2,0,'io'],[3.75,1,'out'],[6,1]],lt);
  const C={tN:-70,kN:30,tF:-66,kF:26,spine:26,hdy:0};
- P.tN=lerp(P.tN,C.tN,cr);P.kN=lerp(P.kN,C.kN,cr);P.tF=lerp(P.tF,C.tF,cr);P.kF=lerp(P.kF,C.kF,cr);P.uN=0;P.uF=0;
+ P.tN=lerp(P.tN,C.tN,cr);P.kN=lerp(P.kN,C.kN,cr);P.tF=lerp(P.tF,C.tF,cr);P.kF=lerp(P.kF,C.kF,cr);P.fN=lerp(P.fN,0,cr);P.fF=lerp(P.fF,0,cr);
  P.spine=lerp(P.spine,C.spine,cr)+track([[3.4,0,'io'],[3.5,5,'out'],[3.8,0,'io']],lt)-happy*10;
  P.aN=lerp(P.aN,-52,arms);P.eN=lerp(P.eN,-86+rub*10,arms);P.aF=lerp(P.aF,-44,arms);P.eF=lerp(P.eF,-82-rub*10,arms);
  // alla fine delle mani al fuoco: braccia giu' e spallucce

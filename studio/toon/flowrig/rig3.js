@@ -22,12 +22,15 @@ function layout(p,o){const s=o.scale;
    const WU=joint(WC,CHE.sh,'upper'+sd,ua,near?34:8);
    const ub=M['upper'+sd].bot,fk='fore'+sd;
    const WF=mul(WU,mul(T(ub[0],ub[1]),mul(Rot((fa-restAng(fk))-(ua-restAng('upper'+sd))),T(-M[fk].top[0],-M[fk].top[1]))));L.push({img:fk,M:WF,z:near?36:9});
-   // gamba: coscia (stesso pezzo, la lontana scurita) + stinco (piatto o punta in su)
-   const ta=p['t'+sd]??0,ka=p['k'+sd]??ta,up=p['u'+sd]?'u':'f',sk='shin'+sd+up;
+   // gamba: coscia -> stinco (senza scarpa) -> scarpa con caviglia propria (angolo piede f, libero)
+   const ta=p['t'+sd]??0,ka=p['k'+sd]??ta,sk='legS'+sd,shoe='shoe'+sd,ftA=p['f'+sd]??0;
    const WT=joint(WP,PEL.hip,'thigh',ta,near?24:12);L[L.length-1].far=!near;
-   const kb=M.thigh.bot;
+   const kb=M.thigh.bot,hp=PEL.hip,L1=Math.hypot(M.thigh.bot[0]-M.thigh.top[0],M.thigh.bot[1]-M.thigh.top[1]),L2=Math.hypot(M[sk].bot[0]-M[sk].top[0],M[sk].bot[1]-M[sk].top[1]);
+   const uvv=a=>[-Math.sin(a*Math.PI/180),Math.cos(a*Math.PI/180)];
    const WS=mul(WT,mul(T(kb[0],kb[1]),mul(Rot((ka-restAng(sk))-(ta-restAng('thigh'))),T(-M[sk].top[0],-M[sk].top[1]))));L.push({img:sk,M:WS,z:near?26:13});
-   res['sole'+sd]=pt(WS,[M[sk].w*.55,M[sk].h-8]);
+   const k1=uvv(ta),a1=uvv(ka),ank=[hp[0]+k1[0]*L1+a1[0]*L2,hp[1]+k1[1]*L1+a1[1]*L2];
+   const WSh=mul(WP,mul(T(ank[0],ank[1]),mul(Rot(ftA),T(-M[shoe].top[0],-M[shoe].top[1]))));L.push({img:shoe,M:WSh,z:near?27:14});
+   res['sole'+sd]=pt(WSh,[M[shoe].w*.55,M[shoe].h-8]);
   }
   return {L,res}};
  let r=build(0);const low=Math.max(r.res.soleN[1],r.res.soleF[1]);const dy=o.ground-low-(p.air||0);r=build(dy);r.L.sort((a,b)=>a.z-b.z);r.dy=dy;return r}
