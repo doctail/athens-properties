@@ -1,6 +1,6 @@
 (()=>{const {track,step}=FA;
 // Scena 1 sul pupazzo rig2: brivido stretto -> si guarda intorno -> pestoni -> si affloscia -> si accovaccia a prendere l'osso -> salta -> torna a stringersi
-const HUG={uL:12,fL:-132,uR:-12,fR:132},HANG={uL:8,fL:12,uR:-8,fR:-12},UP={uL:150,fL:158,uR:-150,fR:-158},REACH={uL:34,fL:38,uR:-34,fR:-38};
+const HUG={uL:16,fL:-124,uR:-16,fR:124},HANG={uL:8,fL:12,uR:-8,fR:-12},UP={uL:150,fL:158,uR:-150,fR:-158},REACH={uL:34,fL:38,uR:-34,fR:-38};
 const noise=t=>Math.sin(t*50)*.6+Math.sin(t*34+1.3)*.4;
 const K={
  shiv:[[0,1,'hold'],[1.0,1,'io'],[1.3,.25,'io'],[2.0,.25,'io'],[2.6,.5,'io'],[3.1,1,'io'],[3.4,0],[6,0]],
@@ -24,7 +24,7 @@ const K={
 const FACE=[[0,'face_shiver'],[1.0,'head'],[1.05,'face_smile'],[2.05,'face_closed'],[2.12,'face_smile'],[2.3,'face_shiver'],[3.3,'face_sad'],[4.3,'face_shock'],[5.15,'face_smile'],[5.9,'face_closed'],[6,'face_closed']];
 window.poseAt=function(t){const g=n=>track(K[n],t),sh=g('shiv'),nz=noise(t),cr=g('cr'),sL=g('stL'),sR=g('stR');
  const tuck=Math.min(1,g('air')/150)*.55;
- return {dx:sh*nz*2.4,spine:g('spine')+sh*nz*.5,sq:g('sq')+.004*Math.sin(t*2.6),headRot:g('headRot')+sh*nz*.8,hdx:g('hdx')+sh*nz*1.5,hdy:g('hdy')+sh*Math.sin(t*44)*1,face:step(FACE,t),
+ return {dx:sh*nz*2.4,spine:g('spine')+sh*nz*.5,sq:g('sq')+.004*Math.sin(t*2.6),headRot:g('headRot')+sh*nz*.8,hdx:g('hdx')+sh*nz*1.5,hdy:g('hdy')+12+sh*Math.sin(t*44)*1,face:step(FACE,t),
   uL:g('uL'),fL:g('fL'),uR:g('uR'),fR:g('fR'),front:step(K.front,t),air:g('air'),
   tL:3+cr*50+tuck*28+sL*16+sh*Math.sin(t*44)*.8,sL:3-cr*22-tuck*28-sL*38,tR:-3-cr*50-tuck*28-sR*16-sh*Math.sin(t*44)*.8,sR:-3+cr*22+tuck*28+sR*38}};
 })();

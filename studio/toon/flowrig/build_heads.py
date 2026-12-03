@@ -9,7 +9,9 @@ def bbox_x(a,y0,y1):
 wid=RA.sum(axis=1); mx=wid.max(); ymax=int(np.argmax(wid)); neck_y=next(y for y in range(ymax,RH) if wid[y]<mx*.55)
 chin_y=neck_y  # il mento finisce dove inizia il collo
 rx0,rx1=bbox_x(RA,int(RH*.2),int(RH*.5)); rcx=(rx0+rx1)/2; rw=rx1-rx0
-neck=ref.crop((0,neck_y-6,RW,RH))
+NY=290
+neck=Image.new('RGBA',(RW,RH-(NY-60)),(0,0,0,0))
+strip=ref.crop((0,NY+2,RW,NY+3)).resize((RW,62)); neck.alpha_composite(strip,(0,0)); neck.alpha_composite(ref.crop((0,NY,RW,RH)),(0,60))
 names={0:'smile',2:'closed',3:'shock',4:'sad',5:'shiver',8:'laugh'}
 meta={}
 for i,nm in names.items():
@@ -45,7 +47,7 @@ for i,nm in names.items():
     a[...,3][outside&(yy>cut*.74)]=0
     im=Image.fromarray(a,'RGBA'); s=rw/(x1-x0)
     im2=im.crop((0,0,W,cut+1)).resize((int(W*s),int((cut+1)*s)),Image.LANCZOS); cx2=(x0+x1)/2*s
-    out=Image.new('RGBA',(RW,RH),(0,0,0,0)); out.alpha_composite(neck,(0,neck_y-6))
-    out.alpha_composite(im2,(int(round(rcx-cx2)),int(round(neck_y+18-im2.height))))
+    out=Image.new('RGBA',(RW,RH),(0,0,0,0)); out.alpha_composite(neck,(0,NY-60))
+    out.alpha_composite(im2,(int(round(rcx-cx2)),int(round(NY+8-im2.height))))
     out.save(f'rig2/face_{nm}.png'); meta['face_'+nm]=dict(w=RW,h=RH,neck=[135,325])
 json.dump(meta,open('faces.json','w'),indent=1); print('chin',chin_y,'neck_y',neck_y)
