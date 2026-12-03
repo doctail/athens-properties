@@ -1,26 +1,31 @@
 (()=>{const {track,bez,EZ}=FA;const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,t)=>a+(b-a)*t;
 // Scena 2 (profilo): cammina 5 passi verso il fuoco, si ferma, si accovaccia, strofina le mani, esulta
-const X0=-356,DX=616,NC=2.5,TW=2.8;
+const NC=2.25,TW=2.8,SC3=.52;
 const wf=lt=>bez([.32,0,.5,1],cl(lt/TW));
 const WA=lt=>track([[0,.4,'io'],[.3,1,'hold'],[2.6,1,'io'],[2.95,0]],lt);
-window.XD=lt=>X0+DX*wf(lt);
 const cyc=lt=>NC*wf(lt);
 const fire=lt=>cl((lt-2.9)/.55);
 const eo=u=>1-Math.pow(1-u,2.2),sm=u=>u*u*(3-2*u);
-// camminata a piedi PIANTATI: traiettoria della caviglia nel sistema del bacino + IK a due ossa (coscia, stinco)
-const LSTEP=237,HH=660;   // lunghezza passo e altezza anca-caviglia, in unita' pezzo
+// camminata da DATI di andatura umana (angoli sagittali medi su un ciclo, anca/ginocchio/caviglia, ogni 10% del ciclo)
+const HIP=[30,28,20,10,0,-8,-7,6,24,33,30],KNE=[4,16,14,8,6,14,36,60,50,18,4],PIT=[18,4,0,0,-2,-14,-42,-24,-4,10,18];
+const HS_=.85;
+const cr3=(A,ph)=>{ph=((ph%1)+1)%1;const x=ph*10,i=Math.floor(x),t=x-i,g=k=>A[((i+k)%10+10)%10];const p0=g(-1),p1=g(0),p2=g(1),p3=g(2);
+ return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t)};
+const LEGL=332.5,rad=Math.PI/180;
+const ankle=ph=>{const h=cr3(HIP,ph)*HS_*rad,k=cr3(KNE,ph)*rad;let ay=LEGL*(Math.cos(h)+Math.cos(h-k))*.985,ax=LEGL*(Math.sin(h)+Math.sin(h-k));
+ if(ph%1>.6){const u=(ph%1-.6)/.4;ay-=20*Math.sin(Math.PI*u)}return [ax,ay]};
+const STRIDE=(ankle(0)[0]-ankle(.6)[0])/.6;
+const X1=260,DX=NC*STRIDE*SC3,X0=X1-DX;
+window.XD=lt=>X0+DX*wf(lt);
 const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 const getL=()=>{const M=R3.M;return [dist(M.thigh.top,M.thigh.bot),dist(M.shinNf.top,M.shinNf.bot)]};
 const ang=(x,y)=>Math.atan2(-x,y)*180/Math.PI,uv=p=>[-Math.sin(p*Math.PI/180),Math.cos(p*Math.PI/180)];
 const ik=(ax,ay)=>{const [L1,L2]=getL();let D=Math.hypot(ax,ay);D=Math.min(D,L1+L2-1);const fd=ang(ax,ay);
  const be=Math.acos(Math.max(-1,Math.min(1,(L1*L1+D*D-L2*L2)/(2*L1*D))))*180/Math.PI;const f1=fd-be;
  const u=uv(f1),kx=u[0]*L1,ky=u[1]*L1;const f2=ang(ax-kx,ay-ky);return {t:f1,k:f2}};
-const K1=1;
-const legPose=(ph,sd,cbob,wa)=>{ph=((ph%1)+1)%1;let x,lift=0,up=0,f=0;
- if(ph<.5){const u=ph/.5;x=LSTEP/2-LSTEP*u;f=ph<.07?-14*(1-ph/.07):(ph>.38?38*sm((ph-.38)/.12):0);lift=105*Math.sin(Math.max(0,f)*Math.PI/180)}
- else{const u=(ph-.5)/.5;x=-LSTEP/2+LSTEP*(3*u*u-2*u*u*u)-LSTEP*u*(2*u-1)*(u-1)*K1;f=38*(1-sm(Math.min(1,u*1.6)))-14*sm(Math.max(0,(u-.7)/.3));lift=105*Math.sin(Math.max(0,f)*Math.PI/180)*(1-sm(Math.min(1,u*2)))+110*Math.pow(Math.sin(Math.PI*Math.pow(u,.85)),1.2)}
- f*=wa;lift*=wa;const g=ik(x,HH-cbob-lift);return {t:g.t,k:g.k,up,f,arm:(sd=='N'?24:20)*Math.cos(2*Math.PI*ph),arm2:(sd=='N'?24:20)*Math.cos(2*Math.PI*(ph-.11))}};
-const L=lt=>{const w=cl((lt-2.45)/.5),wk=1-w;const c=cyc(lt),wa=WA(lt),cb=14*wa*(.5+.5*Math.cos(4*Math.PI*(c-.07))),n=legPose(c,'N',cb,wa),f=legPose(c+.5,'F',cb,wa);
+const legPose=(ph,sd)=>{ph=((ph%1)+1)%1;const [x,y]=ankle(ph),g=ik(x,y);
+ return {t:g.t,k:g.k,f:-.8*cr3(PIT,ph),arm:(sd=='N'?22:19)*Math.cos(2*Math.PI*ph),arm2:(sd=='N'?22:19)*Math.cos(2*Math.PI*(ph-.11))}};
+const L=lt=>{const w=cl((lt-2.45)/.5),wk=1-w;const c=cyc(lt),wa=WA(lt),n=legPose(c,'N'),f=legPose(c+.5,'F');
  const P={tN:n.t*wk,kN:n.k*wk,fN:n.f*wk,tF:f.t*wk,kF:f.k*wk,fF:f.f*wk,
   aN:n.arm*wk*wa,eN:(n.arm2*wa*1.25-12)*wk,aF:-n.arm*wk*wa*.85,eF:(-n.arm2*wa*1.1-12)*wk,spine:(6+1.5*Math.sin(4*Math.PI*c))*wk*wa,pelRot:3*Math.sin(2*Math.PI*c)*wk*wa,sq:0,headRot:0,hdx:0,hdy:-6.5*Math.cos(4*Math.PI*c)*wa*wk};
  const cr=track([[2.95,0,'io'],[3.45,1,'out'],[6,1]],lt);
