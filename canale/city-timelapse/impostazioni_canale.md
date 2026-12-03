@@ -1,8 +1,8 @@
 # Canale City Timelapse: impostazioni complete (tutto in inglese americano su YouTube)
 
 ## Identita'
-- **Name**: City Timelapse Atlas  (alternative: Timelapse Cities / Cities in 3D Timelapse)
-- **Handle** (in ordine, usa il primo libero): @citytimelapseatlas, @citytimelapse3d, @3dcitytimelapse
+- **Name**: Timelapse Cities (scelto dal proprietario)
+- **Handle**: @citytimelapseatlas (scelto dal proprietario)
 - **Country**: paese reale del proprietario. **Email**: solo nel campo contatti.
 
 ## Description (incolla)
