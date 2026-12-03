@@ -48,7 +48,7 @@ function poseAt(t){const g=n=>track(K[n],t),sh=g('shiv'),nz=noise(t);
   uL:g('uL'),fL:g('fL'),uR:g('uR'),fR:g('fR'),hipL:g('hipL'),hipR:g('hipR'),front:step(K.front,t)}}
 window.poseAt=poseAt;
 window.setT=function(t){t=Math.max(0,Math.min(DUR-1e-3,t));const p=poseAt(t);
- const L=RIG.layout(p,{scale:.78,x:340,y:400});
+ const L=RIG.layout(p,{scale:.78,x:340,y:470});
  L.sort((a,b)=>a.z-b.z);ch.innerHTML='';
  for(const o of L){const e=img(o.img);e.style.transform=`matrix(${o.M.map(v=>v.toFixed(4)).join(',')})`;e.style.zIndex=o.z;ch.appendChild(e)}
  cap.innerHTML=WORDS.map((w,k)=>{const a=cl((t-.2-k*.5)/.3);return `<span style="opacity:${cl((t-.2-k*.5)/.1)};transform:scale(${.6+.4*Math.min(1.12,a*1.0)})">${w}</span>`}).join('')};
