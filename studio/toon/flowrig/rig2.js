@@ -16,7 +16,7 @@ function layout(p,o){ // p: pose; o:{scale,x,ground}
   L.push({img:'pelvis',M:WP,z:5});
   // torace attorno alla vita (colonna): rotazione + schiacciamento
   const WC=mul(WP,mul(T(PEL.waist[0],PEL.waist[1]),mul(Rot(p.spine||0),mul(S(1+(p.sq||0)*-.35,1+(p.sq||0)),T(-CHE.waist[0],-CHE.waist[1])))));
-  L.push({img:'chest',M:WC,z:32});
+  L.push({img:'chest',M:WC,z:32});L.push({img:'chestcollar',M:WC,z:40});
   L.push({img:p.face||'head',M:mul(WC,mul(T(CHE.neck[0]+(p.hdx||0),CHE.neck[1]+(p.hdy||0)),mul(Rot(p.headRot||0),T(-HEAD.neck[0],-HEAD.neck[1])))),z:36,face:1});
   const limb=(parentW,att,key,ang,z,parentAbs)=>{const m=M[key],ra=restAng(key);const W=mul(parentW,mul(T(att[0],att[1]),mul(Rot(ang-ra-(parentAbs?parentAbs.ang-parentAbs.ra:0)),T(-m.top[0],-m.top[1]))));L.push({img:key,M:W,z});return W};
   const pt=(W,pt)=>[W[0]*pt[0]+W[2]*pt[1]+W[4],W[1]*pt[0]+W[3]*pt[1]+W[5]];
@@ -27,7 +27,11 @@ function layout(p,o){ // p: pose; o:{scale,x,ground}
    const uk='upper'+sd,fk='fore'+sd,au=p['u'+sd]??8,af=p['f'+sd]??10;
    const WU=limb(WC,shS,uk,au,22);
    const ep=M[uk].bot; const WF=mul(WU,mul(T(ep[0],ep[1]),mul(Rot((af-restAng(fk))-(au-restAng(uk))),T(-M[fk].top[0],-M[fk].top[1]))));
-   L.push({img:fk,M:WF,z:front?48:16});
+   const dh=p.dh!==0,sk2=dh?'sleeve'+sd+'c':'sleeve'+sd,hk=dh?(sd=='R'?'handRb3':'handRb2'):'hand'+sd,zf=front?48:16;
+   L.push({img:sk2,M:WF,z:zf});
+   const wr=M[sk2].wrist,hr=p['h'+sd]||0;
+   const WH=mul(WF,mul(T(wr[0],wr[1]),mul(Rot(hr),T(-M[hk].top[0],-M[hk].top[1]))));
+   L.push({img:hk,M:WH,z:dh?zf+1:zf-1});
    // gamba: coscia -> stinco (angoli assoluti nel sistema del bacino)
    const hp=sd=='L'?PEL.hipL:PEL.hipR,tk='thigh'+(sd=='L'?'R':'L'),sk='shin'+(sd=='L'?'R':'L'),at=p['t'+sd]??3,as=p['s'+sd]??3;
    const WT=limb(WP,hp,tk,at,10);

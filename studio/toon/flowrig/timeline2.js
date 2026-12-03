@@ -16,6 +16,7 @@ const K={
  fL:[[0,HUG.fL,'io'],[3.3,HUG.fL,'io'],[3.9,HANG.fL,'io'],[4.1,HANG.fL,'io'],[4.35,REACH.fL,'out'],[4.5,REACH.fL,'in'],[4.76,UP.fL+12,'bk'],[5.05,UP.fL,'io'],[5.6,UP.fL,'io'],[5.95,HUG.fL,'io'],[6,HUG.fL]],
  uR:[[0,HUG.uR,'io'],[3.3,HUG.uR,'io'],[3.9,HANG.uR,'io'],[4.1,HANG.uR,'io'],[4.35,REACH.uR,'out'],[4.5,REACH.uR,'in'],[4.72,UP.uR-10,'bk'],[5.05,UP.uR,'io'],[5.6,UP.uR,'io'],[5.95,HUG.uR,'io'],[6,HUG.uR]],
  fR:[[0,HUG.fR,'io'],[3.3,HUG.fR,'io'],[3.9,HANG.fR,'io'],[4.1,HANG.fR,'io'],[4.35,REACH.fR,'out'],[4.5,REACH.fR,'in'],[4.76,UP.fR-12,'bk'],[5.05,UP.fR,'io'],[5.6,UP.fR,'io'],[5.95,HUG.fR,'io'],[6,HUG.fR]],
+ hh:[[0,20,'io'],[3.3,20,'io'],[3.9,0,'io'],[5.35,0,'io'],[5.95,20,'io'],[6,20]],
  front:[[0,1,'hold'],[3.75,0,'hold'],[5.8,1,'hold']],
  // pestoni: alza il piede (coscia e ginocchio), poi lo abbatte
  stL:[[0,0,'io'],[2.0,0,'io'],[2.22,1,'out'],[2.34,0,'snap'],[6,0]],
@@ -25,6 +26,6 @@ const FACE=[[0,'face_shiver'],[1.0,'head'],[1.05,'face_smile'],[2.05,'face_close
 window.poseAt=function(t){const g=n=>track(K[n],t),sh=g('shiv'),nz=noise(t),cr=g('cr'),sL=g('stL'),sR=g('stR');
  const tuck=Math.min(1,g('air')/150)*.55;
  return {dx:sh*nz*2.4,spine:g('spine')+sh*nz*.5,sq:g('sq')+.004*Math.sin(t*2.6),headRot:g('headRot')+sh*nz*.8,hdx:g('hdx')+sh*nz*1.5,hdy:g('hdy')+12+sh*Math.sin(t*44)*1,face:step(FACE,t),
-  uL:g('uL'),fL:g('fL'),uR:g('uR'),fR:g('fR'),front:step(K.front,t),air:g('air'),
+  hL:1.5*g('hh'),hR:-1.5*g('hh'),uL:g('uL'),fL:g('fL'),uR:g('uR'),fR:g('fR'),front:step(K.front,t),air:g('air'),
   tL:3+cr*50+tuck*28+sL*16+sh*Math.sin(t*44)*.8,sL:3-cr*22-tuck*28-sL*38,tR:-3-cr*50-tuck*28-sR*16-sh*Math.sin(t*44)*.8,sR:-3+cr*22+tuck*28+sR*38}};
 })();
