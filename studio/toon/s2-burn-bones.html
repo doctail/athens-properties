@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#cfe6f5;font-family:'Inter Display','Arial Black',sans-serif}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:60px;width:960px;top:1400px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;
+ font-size:86px;line-height:1.05;font-weight:900;color:#ffcd3c;-webkit-text-stroke:14px #1e140c;paint-order:stroke fill;text-transform:none}
+#badge{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:#ffcd3c;color:#1e140c;font-weight:900;font-size:60px;padding:14px 44px;border-radius:60px;border:8px solid #1e140c;white-space:nowrap}
+#bar{position:absolute;left:0;top:0;height:16px;background:#ffcd3c;width:0}
+</style></head><body><div id="stage"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="badge">ICE AGE FUEL</div><div id="cap"></div><div id="bar"></div></div>
+<script>
+const INK='#1e140c',SK='#f1b98a',HOOD='#f2b632',JEAN='#3b5a8c',HAIR='#6b3f1d';
+const D=30, PH=[["No trees? Burn bones.",0],["At Mezhyrich, hearths held burned bone.",6],["Almost no wood charcoal.",12],["Researchers read it as fuel.",18],["So where’s Dave’s firewood?",24]];
+const ST=`stroke="${INK}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"`;
+function arm(sx,sy,ang,len=210){const a=ang*Math.PI/180,ex=sx+Math.sin(a)*len,ey=sy+Math.cos(a)*len;
+ return `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${INK}" stroke-width="72" stroke-linecap="round"/><line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${HOOD}" stroke-width="56" stroke-linecap="round"/><circle cx="${ex}" cy="${ey}" r="30" fill="${SK}" ${ST}/>`}
+function dave(x,y,s,o){o=o||{};const sh=o.sh||0,m=o.m||'smile',al=o.al??8,ar=o.ar??-8,dx=o.dx||0;
+ const mouth={smile:`<path d="M-30 40 Q0 70 30 40" fill="none" ${ST}/>`,o:`<ellipse cx="0" cy="52" rx="16" ry="22" fill="#5a1d14" ${ST}/>`,flat:`<path d="M-26 52 L26 52" fill="none" ${ST}/>`,worry:`<path d="M-30 62 Q0 36 30 62" fill="none" ${ST}/>`}[m];
+ return `<g transform="translate(${x+sh},${y}) scale(${s})">
+ <rect x="-90" y="-270" width="70" height="270" rx="14" fill="${JEAN}" ${ST}/><rect x="20" y="-270" width="70" height="270" rx="14" fill="${JEAN}" ${ST}/>
+ <rect x="-100" y="-20" width="90" height="26" rx="12" fill="#2b2b2b" ${ST}/><rect x="10" y="-20" width="90" height="26" rx="12" fill="#2b2b2b" ${ST}/>
+ <rect x="-115" y="-580" width="230" height="330" rx="48" fill="${HOOD}" ${ST}/><path d="M-60 -580 Q0 -520 60 -580" fill="none" ${ST}/>
+ ${arm(-108,-540,al)}${arm(108,-540,ar)}
+ <g transform="translate(${dx},-690)"><circle cx="0" cy="0" r="105" fill="${SK}" ${ST}/>
+ <path d="M-108 -10 Q-112 -120 0 -118 Q112 -120 108 -10 Q70 -70 0 -66 Q-70 -70 -108 -10Z" fill="${HAIR}" ${ST}/>
+ <path d="M-92 20 Q-80 110 0 112 Q80 110 92 20 Q60 62 0 60 Q-60 62 -92 20Z" fill="${HAIR}" ${ST}/>
+ <circle cx="-38" cy="-8" r="13" fill="#fff" ${ST}/><circle cx="38" cy="-8" r="13" fill="#fff" ${ST}/><circle cx="-36" cy="-6" r="6" fill="${INK}"/><circle cx="40" cy="-6" r="6" fill="${INK}"/>
+ <path d="M-62 -38 L-20 -44 M62 -38 L20 -44" ${ST} fill="none"/>${mouth}</g></g>`}
+function bone(x,y,r,l=120){return `<g transform="translate(${x},${y}) rotate(${r})"><rect x="${-l/2}" y="-12" width="${l}" height="24" rx="10" fill="#f4ecd8" ${ST}/><circle cx="${-l/2}" cy="-14" r="16" fill="#f4ecd8" ${ST}/><circle cx="${-l/2}" cy="14" r="16" fill="#f4ecd8" ${ST}/><circle cx="${l/2}" cy="-14" r="16" fill="#f4ecd8" ${ST}/><circle cx="${l/2}" cy="14" r="16" fill="#f4ecd8" ${ST}/></g>`}
+function fire(x,y,t,s=1){const f=Math.sin(t*13)*8,g=Math.sin(t*9+1)*10;
+ return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-70 0 Q-80 -90 ${-20+f} -190 Q10 -110 ${30+g} -230 Q110 -120 70 0Z" fill="#f26b1d" ${ST}/><path d="M-36 0 Q-40 -60 ${-5+f} -120 Q40 -70 36 0Z" fill="#ffd23c" ${ST}/>
+ <rect x="-110" y="-4" width="220" height="30" rx="14" fill="#7a4a24" ${ST} transform="rotate(-8)"/><rect x="-110" y="-4" width="220" height="30" rx="14" fill="#8a5a2c" ${ST} transform="rotate(8)"/></g>`}
+function snow(t,n=40){let h='';for(let i=0;i<n;i++){const x=(i*173+t*30*(1+i%3))%1080,y=(i*251+t*(90+i%5*25))%1500;h+=`<circle cx="${x}" cy="${y}" r="${4+i%4*2}" fill="#fff" opacity=".85"/>`}return h}
+function ground(c){return `<rect x="0" y="1050" width="1080" height="900" fill="${c}"/><path d="M0 1050 Q270 1010 540 1050 T1080 1040" fill="${c}" ${ST}/>`}
+function scene(i,t){const lt=t-i*6;
+ if(i==0||i==4){const f=i==4;const sh=f?0:Math.sin(t*40)*4;
+  return `<rect width="1080" height="1050" fill="#cfe6f5"/><path d="M0 1050 L0 640 L90 700 L170 600 L290 690 L400 560 L520 680 L640 590 L760 700 L880 610 L1000 690 L1080 620 L1080 1050Z" fill="#e8f6ff" ${ST}/><path d="M170 600 L210 760 M400 560 L440 740 M640 590 L690 760 M880 610 L920 770" stroke="#9cc7e0" stroke-width="10" fill="none"/>${ground('#f6fbff')}
+  ${dave(540,1290,1.0,f?{m:'o',al:-120,ar:120,dx:Math.sin(lt*3)*6}:{m:'worry',sh,al:18,ar:-18})}${snow(t)}`}
+ if(i==1)return `<rect width="1080" height="1050" fill="#9fb9d6"/>${ground('#eef6fc')}<ellipse cx="640" cy="1260" rx="260" ry="50" fill="#5b4a3a" ${ST}/>${bone(520,1250,10)}${bone(640,1270,-20,140)}${bone(760,1245,35)}${bone(590,1290,80,100)}${fire(640,1240,t,1.6)}${dave(230,1330,.85,{m:'smile',al:-40,ar:12})}${snow(t,20)}`;
+ if(i==2){const p=Math.min(1,lt/1.2);return `<rect width="1080" height="1050" fill="#cfe6f5"/>${ground('#f6fbff')}
+  <g transform="translate(300,1180)"><rect x="-80" y="-12" width="160" height="26" rx="12" fill="#8a5a2c" ${ST} transform="rotate(-12)"/><g opacity="${p}"><path d="M-90 -150 L90 -10 M90 -150 L-90 -10" stroke="#e23b2e" stroke-width="30" stroke-linecap="round"/></g></g>
+  <g transform="translate(790,1180)">${bone(-60,0,-10)}${bone(40,-20,25)}${bone(60,20,-30)}${bone(-20,-40,60,100)}<g opacity="${p}"><path d="M-60 -170 L-20 -120 L70 -230" stroke="#2fb34a" stroke-width="30" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+  ${dave(540,1330,.7,{m:'flat',al:8,ar:-150})}${snow(t,16)}`}
+ if(i==3){const mx=Math.sin(lt*1.2)*30;return `<rect width="1080" height="1050" fill="#9fb9d6"/>${ground('#eef6fc')}<ellipse cx="540" cy="1250" rx="300" ry="55" fill="#4a3a2d" ${ST}/>${bone(440,1240,10)}${bone(560,1260,-20,140)}${bone(660,1235,35)}
+  <g transform="translate(${540+mx},1030)"><circle r="190" fill="#bfe6ff" opacity=".35" ${ST}/><circle r="190" fill="none" stroke="#7a4a24" stroke-width="30"/><line x1="130" y1="130" x2="300" y2="320" stroke="#7a4a24" stroke-width="40" stroke-linecap="round"/><g transform="scale(1.7) translate(0,150)">${bone(0,0,-10,90)}<rect x="-30" y="-14" width="60" height="28" fill="#2a2a2a" opacity=".7"/></g></g>
+  ${dave(180,1330,.75,{m:'smile',al:60,ar:-10})}${snow(t,16)}`}}
+const sv=document.getElementById('s'),cap=document.getElementById('cap'),bar=document.getElementById('bar');
+window.setT=function(t){t=Math.max(0,Math.min(D-1e-3,t));const i=Math.floor(t/6),lt=t-i*6,z=1+lt*0.012,pan=Math.sin(i*2+lt*.4)*18;
+ let h=`<g transform="translate(0,-130) translate(540,960) scale(${z}) translate(${-540+pan},-960)">${scene(i,t)}</g>`;
+ sv.innerHTML=h;
+ const f=Math.min(1,lt/.35)*Math.min(1,(6-lt)/.25);cap.style.opacity=Math.max(0,Math.min(1,f));cap.textContent=PH[i][0];bar.style.width=(t/D*1080)+'px'};
+setT(0);
+</script></body></html>

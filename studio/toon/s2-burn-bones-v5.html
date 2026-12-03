@@ -1,0 +1,582 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f3e6cf;font-family:'Inter Display','Inter',sans-serif}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;top:1400px;height:330px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:0 36px;text-align:center}
+#cap span{display:inline-block;font-size:96px;line-height:1.1;font-weight:900;color:#ffd23c;-webkit-text-stroke:18px #2a1a10;paint-order:stroke fill;letter-spacing:0;filter:drop-shadow(0 9px 0 rgba(42,26,16,.6))}
+#badge{position:absolute;left:50%;top:150px;transform:translateX(-50%) rotate(-2deg);background:linear-gradient(#ffe16a,#ffc928);color:#2a1a10;font-weight:900;font-size:60px;padding:14px 50px;border-radius:70px;border:8px solid #2a1a10;white-space:nowrap;box-shadow:0 9px 0 rgba(42,26,16,.55)}
+#bar{position:absolute;left:30px;top:50px;height:14px;background:#ffd23c;width:0;border-radius:8px;border:4px solid #2a1a10;box-sizing:content-box}
+#bar0{position:absolute;left:30px;top:50px;width:1020px;height:14px;border-radius:8px;border:4px solid #2a1a10;background:rgba(42,26,16,.35)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 58%,rgba(40,20,40,.36) 100%);pointer-events:none}
+#capbg{position:absolute;left:0;right:0;top:1300px;height:620px;background:linear-gradient(rgba(30,20,40,0),rgba(30,20,40,.30) 40%,rgba(30,20,40,.42));pointer-events:none}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply}
+</style></head><body><div id="stage"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<svg id="grain" width="1080" height="1920"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 1.4 -.45"/></filter><rect width="1080" height="1920" filter="url(#gn)"/></svg>
+<div id="vig"></div><div id="capbg"></div><div id="bar0"></div><div id="bar"></div><div id="badge">ICE AGE FUEL</div><div id="cap"></div></div>
+<script>
+/* ===== Dave – Burn Bones – v5: v4 look; SOLID head (no squash/skew), hair = one mass on a near-critical spring. Deterministic: window.setT(t) ===== */
+const W=1080,H=1920,D=30,SEG=6,CY=830;
+const PH=["No trees? Burn bones.","At Mezhyrich, hearths held burned bone.","Almost no wood charcoal.","Researchers read it as fuel.","So where’s Dave’s firewood?"];
+const INK='#2a1a10';
+const C={skin:'#f7c69c',skin2:'#e29a70',blush:'#f0806e',nose:'#f2875f',nose2:'#d4603c',hood:'#f2b52e',hood2:'#cf8a16',hood3:'#b87510',
+ jean:'#4b74b8',jean2:'#30528f',hair:'#6f3d1b',hair2:'#4b2611',beard:'#7e4723',beard2:'#5e3218',shoe:'#fbf7ee',shoe2:'#d8cfbf',
+ bone:'#f6ebcf',bone2:'#d9c393',burn:'#4a3d3a',burn2:'#2c2322',fur:'#9a5f3c',fur2:'#6f3f25',tusk:'#fbf1d8',tusk2:'#dcc79a'};
+/* ---------- math ---------- */
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,R=Math.PI/180;
+const eio=k=>{k=cl(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};
+const sio=k=>{k=cl(k);return -(Math.cos(Math.PI*k)-1)/2};
+const eo=k=>{k=cl(k);return 1-Math.pow(1-k,3)};
+const ei=k=>{k=cl(k);return k*k*k};
+const back=k=>{k=cl(k);const c=2.2,c3=c+1;return 1+c3*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+const elas=k=>{k=cl(k);if(k===0||k===1)return k;return Math.pow(2,-9*k)*Math.sin((k*9-.75)*2.094)+1};
+function kf(t,K,fd=eio){if(t<=K[0][0])return K[0][1];for(let i=1;i<K.length;i++){if(t<=K[i][0]){const a=K[i-1],b=K[i];return lerp(a[1],b[1],(b[2]||fd)((t-a[0])/(b[0]-a[0])))}}return K[K.length-1][1]}
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const nz=x=>{const i=Math.floor(x),f=x-i,u=f*f*(3-2*f);return lerp(hash(i),hash(i+1),u)*2-1};
+const fx=v=>Math.round(v*10)/10;
+let BOIL=0,UID=0;const uid=()=>'k'+(UID++);
+/* ---------- path helpers ---------- */
+function smooth(P,closed=true){const n=P.length;let d=`M${fx(P[0][0])} ${fx(P[0][1])}`;const g=i=>closed?P[(i+n)%n]:P[cl(i,0,n-1)];
+ for(let i=0;i<(closed?n:n-1);i++){const p0=g(i-1),p1=g(i),p2=g(i+1),p3=g(i+2);
+  d+=`C${fx(p1[0]+(p2[0]-p0[0])/6)} ${fx(p1[1]+(p2[1]-p0[1])/6)} ${fx(p2[0]-(p3[0]-p1[0])/6)} ${fx(p2[1]-(p3[1]-p1[1])/6)} ${fx(p2[0])} ${fx(p2[1])}`}
+ return d+(closed?'Z':'')}
+function wob(P,a=1.4,sd=0){return P.map((p,i)=>[p[0]+(hash(i*3.1+sd+BOIL*1.7)-.5)*2*a,p[1]+(hash(i*5.7+sd*1.3+BOIL*2.3)-.5)*2*a])}
+function ell(cx,cy,rx,ry,n=12,irr=0,sd=0,a0=0){const P=[];for(let i=0;i<n;i++){const a=a0+i/n*Math.PI*2,r=1+irr*(hash(i*9.1+sd)-.5);P.push([cx+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r])}return P}
+function crPt(p0,p1,p2,p3,u){const u2=u*u,u3=u2*u;return [0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*u+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*u2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*u3))}
+function tube(P,Wd,n=7){const S=[],U=[],m=P.length,g=i=>P[cl(i,0,m-1)];
+ for(let i=0;i<m-1;i++)for(let k=0;k<n;k++){S.push(crPt(g(i-1),g(i),g(i+1),g(i+2),k/n));U.push(i+k/n)}S.push(P[m-1]);U.push(m-1);
+ const wAt=u=>{const i=Math.min(Math.floor(u),m-2);return lerp(Wd[i],Wd[i+1],u-i)/2};const L=[],Rr=[];
+ for(let i=0;i<S.length;i++){const a=S[Math.max(0,i-1)],b=S[Math.min(S.length-1,i+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const w=wAt(U[i]);
+  L.push([S[i][0]-dy*w,S[i][1]+dx*w]);Rr.push([S[i][0]+dy*w,S[i][1]-dx*w])}
+ const cap=(c,dx,dy,w)=>[[c[0]+dx*w*.72+(-dy)*w*.72,c[1]+dy*w*.72+dx*w*.72],[c[0]+dx*w*1.0,c[1]+dy*w*1.0],[c[0]+dx*w*.72+dy*w*.72,c[1]+dy*w*.72-dx*w*.72]];
+ const e=S.length-1;let dx=S[e][0]-S[e-1][0],dy=S[e][1]-S[e-1][1],l=Math.hypot(dx,dy)||1;const ce=cap(S[e],dx/l,dy/l,wAt(U[e]));
+ dx=S[0][0]-S[1][0];dy=S[0][1]-S[1][1];l=Math.hypot(dx,dy)||1;const cs=cap(S[0],dx/l,dy/l,wAt(0));
+ return smooth(wob([...L,...ce,...Rr.reverse(),...cs],.8,P[0][0]))}
+/* cel shaded ink shape: hand-drawn weight (thicker lower-right), 2-tone, soft highlight */
+function cel(d,base,shade,o={}){const w=o.w??7,id=uid(),off=o.off||[-13,-11];let s='';
+ if(w>0)s+=`<path d="${d}" fill="${o.ink||INK}" stroke="${o.ink||INK}" stroke-width="${w+1.5}" stroke-linejoin="round" transform="translate(${o.wx??2.4},${o.wy??3.2})"/>`;
+ s+=`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><path d="${d}" fill="${shade}"/><path d="${d}" fill="${base}" transform="translate(${off[0]},${off[1]})"/>`;
+ if(o.hi)s+=`<ellipse cx="${o.hi[0]}" cy="${o.hi[1]}" rx="${o.hi[2]}" ry="${o.hi[3]}" fill="url(#hl)" opacity="${o.hio??.75}"/>`;
+ if(o.inner)s+=o.inner;
+ s+=`</g>`;if(w>0)s+=`<path d="${d}" fill="none" stroke="${o.ink||INK}" stroke-width="${w}" stroke-linejoin="round"/>`;return s}
+const line=(d,w=6,c=INK,op=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"/>`;
+/* ---------- defs ---------- */
+const DEFS=`<defs>
+<radialGradient id="hl"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb9e6"/><stop offset=".45" stop-color="#b9dcf2"/><stop offset=".8" stop-color="#f6ead6"/><stop offset="1" stop-color="#fde6c4"/></linearGradient>
+<linearGradient id="skyDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2f66"/><stop offset=".45" stop-color="#7d4f8c"/><stop offset=".8" stop-color="#ee8d6a"/><stop offset="1" stop-color="#ffc58a"/></linearGradient>
+<linearGradient id="snowDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8f2fb"/><stop offset="1" stop-color="#bcd3ea"/></linearGradient>
+<linearGradient id="snowDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8dccd"/><stop offset=".5" stop-color="#c7a7c4"/><stop offset="1" stop-color="#7a6c9e"/></linearGradient>
+<linearGradient id="mtnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3e3"/><stop offset="1" stop-color="#d7e5f2"/></linearGradient>
+<linearGradient id="mtnMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa0cc"/><stop offset="1" stop-color="#b8cde6"/></linearGradient>
+<linearGradient id="mtnDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4f8e"/><stop offset="1" stop-color="#9a74a2"/></linearGradient>
+<linearGradient id="mtnDusk2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e3a74"/><stop offset="1" stop-color="#6c5a8f"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".25" stop-color="#fff2bf" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".35" stop-color="#ff9a3c" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
+<radialGradient id="flake"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ember"><stop offset="0" stop-color="#fff3b0"/><stop offset=".4" stop-color="#ffab3d"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+<linearGradient id="hutG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5714a"/><stop offset="1" stop-color="#6e4630"/></linearGradient>
+<radialGradient id="door"><stop offset="0" stop-color="#ffb24a"/><stop offset=".6" stop-color="#a24a1c"/><stop offset="1" stop-color="#3a1d12"/></radialGradient>
+<radialGradient id="ash"><stop offset="0" stop-color="#5a4a47"/><stop offset="1" stop-color="#2d2422"/></radialGradient>
+<radialGradient id="macroBg"><stop offset="0" stop-color="#6b5550"/><stop offset=".7" stop-color="#3a2d2b"/><stop offset="1" stop-color="#211918"/></radialGradient>
+</defs>`;
+/* ================= v4 ANIMATION CORE ================= */
+const TAU=Math.PI*2,Wn=n=>TAU*n/D;              /* integer cycles over the 30 s loop => seamless */
+const osc=(t,n,ph=0)=>Math.sin(t*Wn(n)+ph);
+function bez(x1,y1,x2,y2){return k=>{k=cl(k);if(k<=0||k>=1)return k;let a=0,b=1,u=k;for(let i=0;i<22;i++){u=(a+b)/2;const x=3*x1*u*(1-u)*(1-u)+3*x2*u*u*(1-u)+u*u*u;if(x<k)a=u;else b=u}
+ return 3*y1*u*(1-u)*(1-u)+3*y2*u*u*(1-u)+u*u*u}}
+const EZ={snap:bez(.7,0,.2,1),over:bez(.3,0,.2,1.32),big:bez(.34,0,.15,1.6),out:bez(.1,.65,.3,1),inout:bez(.6,0,.35,1),soft:bez(.45,0,.55,1),ant:bez(.45,-.35,.35,1.25),in:bez(.6,0,.9,.6)};
+/* anticipation -> fast action -> overshoot -> settle, 0..1 */
+function AOS(k){k=cl(k);if(k<.22)return -.1*sio(k/.22);if(k<.55)return lerp(-.1,1.09,EZ.snap((k-.22)/.33));const u=(k-.55)/.45;return 1+.09*Math.cos(u*Math.PI*1.5)*(1-u)}
+const kv=(t,K,fd)=>kf(t,K,fd||EZ.inout);
+const kp=(t,K)=>[kf(t,K.map(q=>[q[0],q[1][0],q[2]||EZ.inout])),kf(t,K.map(q=>[q[0],q[1][1],q[2]||EZ.inout]))];
+function blinkAt(t){t=((t%D)+D)%D;const k=Math.floor(t/2.9),tb=k*2.9+.4+hash(k*7.3)*1.7,d=t-tb;return d>0&&d<.16?Math.sin(d/.16*Math.PI):0}
+function decay(u,f=3,d=5){return u<0?0:Math.sin(u*Math.PI*2*f)*Math.exp(-u*d)}
+/* ---------- two-bone IK with pole target ---------- */
+/* v5: soft bend side. When the target line sweeps across the pole the elbow/knee passes smoothly through
+   'straight' over a few frames instead of flipping sides in one frame (no broken joints). */
+function ik2(S,T,l1,l2,pole){const dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy)||1e-3,ux=dx/d,uy=dy/d,dc=cl(d,Math.abs(l1-l2)+6,(l1+l2)*.997);
+ const pd=Math.hypot(pole[0]-S[0],pole[1]-S[1])||1,cr=((pole[0]-S[0])*uy-(pole[1]-S[1])*ux)/pd,sg=-Math.tanh(cr*12);
+ const a=Math.acos(cl((l1*l1+dc*dc-l2*l2)/(2*l1*dc),-1,1))*sg;
+ const e=[S[0]+(ux*Math.cos(a)-uy*Math.sin(a))*l1,S[1]+(ux*Math.sin(a)+uy*Math.cos(a))*l1];let w=[S[0]+ux*dc,S[1]+uy*dc];
+ if(Math.abs(sg)<.999){const ex=w[0]-e[0],ey=w[1]-e[1],el=Math.hypot(ex,ey)||1;w=[e[0]+ex/el*l2,e[1]+ey/el*l2]}
+ return {e,w,ang:Math.atan2(-(w[0]-e[0]),w[1]-e[1])/R}}
+/* ---------- skeleton solve: body frame (torso) -> root frame (ground) -> world ---------- */
+const PIV=-335;
+function solve(p){const lean=(p.lean||0)*R,px=p.px||0,py=p.py||0,co=Math.cos(lean),si=Math.sin(lean),t=p.t||0;
+ const B2R=(x,y)=>{const dy=y-PIV;return [px+x*co-dy*si,py+PIV+x*si+dy*co]};
+ const R2B=(x,y)=>{const dx=x-px,dy=y-py-PIV;return [dx*co+dy*si,-dx*si+dy*co+PIV]};
+ const S=p.s||1,sq=p.sq||0,sx=(1+sq*.6)*(p.fl||1)*S,sy=(1-sq)*S,sh=p.shiv||0;
+ const jx=sh*(Math.sin(t*Wn(331))*5.5+Math.sin(t*Wn(213))*3.5),jy=sh*Math.sin(t*Wn(271))*2.6,ox=p.x+jx*S,oy=p.y+jy*S;
+ const R2W=(x,y)=>[ox+x*sx,oy+y*sy],W2R=(x,y)=>[(x-ox)/sx,(y-oy)/sy];
+ const J={B2R,R2B,R2W,W2R,B2W:(x,y)=>R2W(...B2R(x,y)),W2B:(x,y)=>R2B(...W2R(x,y)),ox,oy,sx,sy,lean:p.lean||0,arms:{},legs:{}};
+ const shr=p.shrug||0;
+ [-1,1].forEach(side=>{const k=side<0?'L':'R',Sh=[side*124,-612-shr*38],T=p['h'+k]||[side*150,-312],pole=p['pole'+k]||[Sh[0]+side*260,Sh[1]+240];
+  J.arms[k]={S:Sh,...ik2(Sh,T,168,156,pole)}});
+ [-1,1].forEach(side=>{const k=side<0?'L':'R',H=B2R(side*56,PIV),kd=p['k'+k]??side;let A=p['f'+k]||[side*66,-46];{const dx=A[0]-H[0],dy=A[1]-H[1],d=Math.hypot(dx,dy),m=(150+146)*.995;if(d>m)A=[H[0]+dx*m/d,H[1]+dy*m/d]}
+  J.legs[k]={H,A,...ik2(H,A,150,146,[(H[0]+A[0])/2+kd*400,(H[1]+A[1])/2-30])}});
+ return J}
+/* point in a wrist frame (lx,ly; +y along fingers) -> body frame */
+function wristPt(J,k,lx,ly){const G=J.arms[k],a=G.ang*R;return [G.w[0]+lx*Math.cos(a)-ly*Math.sin(a),G.w[1]+lx*Math.sin(a)+ly*Math.cos(a)]}
+/* svg held in the fist, with a fixed WORLD angle */
+function grip(J,k,deg,inner,along=40){return `<g transform="translate(0,${along}) rotate(${fx(deg-J.arms[k].ang-J.lean)})">${inner}</g>`}
+/* ---------- follow-through: damped springs integrated deterministically from scene start ---------- */
+/* v5: [0],[1] drive the HAIR only: k=400,c=32 -> zeta .8, ~1.5% overshoot, settles in ~0.25 s */
+const SPR=[[400,32],[400,32],[90,6],[210,9],[120,7]];
+function drivers(p){const lx=p.x/p.s,l=(p.lean||0)*R;return [lx+(p.px||0)+495*Math.sin(l)+(p.tilt||0)*2.4+(p.turn||0)*40,(p.py||0)+(p.hbob||0)+(p.sq||0)*300,lx+(p.px||0)+300*Math.sin(l),(p.py||0)+(p.sq||0)*500,(p.boneA||0)]}
+function follow(sc,lt){const dt=1/90,t0=-1.6,n=Math.max(0,Math.floor((lt-t0)/dt));let c=sc._c;
+ if(!c||c.n>n){const d=drivers(sc.pose(t0));c={n:0,x:d.slice(),v:d.map(()=>0)}}
+ while(c.n<n){c.n++;const d=drivers(sc.pose(t0+c.n*dt));for(let i=0;i<d.length;i++){const [k,dm]=SPR[i];c.v[i]+=(k*(d[i]-c.x[i])-dm*c.v[i])*dt;c.x[i]+=c.v[i]*dt}}
+ sc._c=c;const d=drivers(sc.pose(t0+n*dt));const o=c.x.map((x,i)=>x-d[i]);
+ return {lag:cl(o[0],-46,46),lagY:cl(o[1],-34,34),hairR:3*Math.tanh(o[0]*.12/3),hairY:2.5*Math.tanh(o[1]*.1/2.5),dsw:cl(o[2]*.55,-28,28),bj:cl(o[3]*.0035,-.06,.06),boneW:cl(o[4],-30,30)}}
+function withFollow(sc,lt){const p=sc.pose(lt),f=follow(sc,lt);p.lag=(p.lag||0)+f.lag;p.lagY=f.lagY;p.hairR=f.hairR;p.hairY=f.hairY;p.beardR=f.hairR*.3;p.dsw=(p.dsw||0)+f.dsw;p.bj=f.bj;p.boneW=f.boneW;return p}
+
+/* ================= DAVE (rigged) ================= */
+function dave(p,J){const t=p.t||0,br=1+Math.sin(t*Wn(12))*.016,turn=p.turn||0,tx=turn*30,look=p.look||[0,0],lag=p.lag||0,lagY=p.lagY||0;
+ let g=`<g transform="translate(${fx(J.ox)},${fx(J.oy)}) scale(${fx(J.sx*1000)/1000},${fx(J.sy*1000)/1000})">`;
+ const shw=170+(p.py>0?p.py*.25:0);g+=`<ellipse cx="${fx((p.px||0)*.5)}" cy="4" rx="${fx(shw+(p.sq||0)*60)}" ry="26" fill="#1d2550" opacity=".22"/>`;
+ /* legs (IK) */
+ const legSvg=side=>{const k=side<0?'L':'R',G=J.legs[k],H=G.H,kn=G.e,an=G.A,sd=p.walkDir||side;
+  let o=cel(tube([H,kn,an],[98,88,76]),C.jean,C.jean2,{off:[side*-10,-6],w:7});
+  const kd=[kn[0]-(H[0]+an[0])/2,kn[1]-(H[1]+an[1])/2];o+=line(`M${fx(kn[0]-kd[0]*.25-14)} ${fx(kn[1]-6)} q14 10 28 2`,4,C.jean2,.85);
+  const fr=p['fr'+k]||0;o+=`<g transform="rotate(${fx(fr)} ${fx(an[0])} ${fx(an[1])})">`;
+  o+=cel(smooth(ell(an[0],an[1]-4,44,17,10)),'#5a82c4',C.jean2,{w:6,off:[0,-5]});
+  const sx2=an[0]+sd*18,sy2=an[1]+22;const SP=[[-56,-26],[-14,-36],[36,-26],[72,-6],[76,16],[44,30],[-38,30],[-64,16],[-66,-8]].map(q=>[sx2+sd*q[0],sy2+q[1]]);
+  o+=cel(smooth(wob(SP,1,side)),C.shoe,C.shoe2,{w:7,off:[sd*-6,-8],hi:[sx2+sd*10,sy2-18,30,10],
+   inner:`<path d="M${fx(sx2-sd*70)} ${fx(sy2+16)} L${fx(sx2+sd*80)} ${fx(sy2+16)}" stroke="${C.shoe2}" stroke-width="14"/>`+line(`M${fx(sx2-sd*8)} ${fx(sy2-26)} q${sd*14} 22 ${sd*36} 30 M${fx(sx2+sd*10)} ${fx(sy2-30)} q${sd*14} 22 ${sd*36} 30`,5,'#9aa3b5',.9)});
+  o+=line(`M${fx(sx2-sd*66)} ${fx(sy2+10)} Q${fx(sx2)} ${fx(sy2+18)} ${fx(sx2+sd*74)} ${fx(sy2+8)}`,4,INK,.7);return o+`</g>`};
+ g+=`<g transform="translate(${fx(p.px||0)},${fx(p.py||0)}) rotate(${fx(p.lean||0)} 0 ${PIV})"><!--FAR--></g>`;
+ const back=(p.walkDir||0)>0?-1:1;g+=legSvg(back)+legSvg(-back);
+ g+=`<g transform="translate(${fx(p.px||0)},${fx(p.py||0)}) rotate(${fx(p.lean||0)} 0 ${PIV})">`;
+ const shr=p.shrug||0;
+ const far=p.farArm;let farSvg='';
+ /* hood back */
+ g+=cel(smooth(wob(ell(cl(-lag*.3,-8,8),-690-shr*30+cl(lagY*.2,-4,4),158,70,12,.08,3),1.2,4)),C.hood2,C.hood3,{w:7,off:[0,10]});
+ /* torso + belly jiggle */
+ const TP=[[-112,-646],[-58,-668],[0,-672],[58,-668],[112,-646],[146,-575],[156,-470],[154,-380],[140,-318],[70,-298],[0,-294],[-70,-298],[-140,-318],[-154,-380],[-156,-470],[-146,-575]].map(q=>[q[0],q[1]<-600?q[1]-shr*(q[1]<-640?34:20)*(1-Math.abs(q[0])/300):q[1]]);
+ const tor=smooth(wob(TP,1.3,7)),bj=p.bj||0;
+ g+=`<g transform="translate(0,-300) scale(${fx((1+bj*.6)*1000)/1000},${fx(br*(1-bj)*1000)/1000}) translate(0,300)">`;
+ g+=cel(tor,C.hood,C.hood2,{off:[-20,-6],hi:[-60,-560,70,50],hio:.45,inner:
+  `<path d="M-150 -352 Q0 -330 150 -352 L160 -280 L-160 -280Z" fill="${C.hood2}"/>`+line('M-148 -352 Q0 -330 148 -352',5,INK,.85)+
+  `<path d="M-92 -356 Q-104 -440 -56 -452 L56 -452 Q104 -440 92 -356" fill="${C.hood2}" opacity=".35"/>`+line('M-92 -356 Q-104 -440 -56 -452 L56 -452 Q104 -440 92 -356',5,INK,.85)+
+  line('M-118 -520 Q-104 -470 -122 -420 M120 -510 Q104 -462 124 -410 M-30 -380 Q0 -372 30 -380',4,C.hood3,.8)});
+ g+=`</g>`;
+ /* drawstrings: pendulum follow-through */
+ const ds=(p.dsw||0)-(p.lean||0)*.8;
+ [-1,1].forEach(sd=>{const x0=sd*30,y0=-628-shr*28,x1=x0+Math.sin((ds+sd*2)*R)*-110+sd*4,y1=y0+Math.cos(ds*R)*108+lagY*.25;g+=line(`M${x0} ${fx(y0)} Q${x0+sd*4} ${fx(y0+60)} ${fx(x1)} ${fx(y1)}`,9,INK)+line(`M${x0} ${fx(y0)} Q${x0+sd*4} ${fx(y0+60)} ${fx(x1)} ${fx(y1)}`,4.5,'#fffaf0')+`<ellipse cx="${fx(x1)}" cy="${fx(y1+8)}" rx="6" ry="11" fill="#d8cfbf" stroke="${INK}" stroke-width="3.5" transform="rotate(${fx(-ds)} ${fx(x1)} ${fx(y1)})"/>`});
+ /* neck + collar */
+ g+=cel(smooth(ell(tx*.15,-672-shr*20,58,34,10)),C.skin2,'#c98460',{w:6});
+ g+=`<g transform="translate(0,${fx(-shr*30)})">`+cel('M-132 -662 Q-90 -580 0 -600 Q90 -580 132 -662 Q96 -616 0 -628 Q-96 -616 -132 -662Z',C.hood,C.hood2,{w:6,off:[0,-8]})+`</g>`;
+ /* arms (IK) */
+ const arm=side=>{const k=side<0?'L':'R',G=J.arms[k],S=G.S;
+  let o=cel(tube([[S[0],S[1]+4],G.e,G.w],[88,76,64]),C.hood,C.hood2,{off:[side*-12,-8],w:7});
+  o+=line(`M${fx(G.e[0]-12)} ${fx(G.e[1]-6)} q12 8 24 2`,4,C.hood3,.8);
+  const hold=p['hold'+k]||'',hf=p['holdF'+k]||'';
+  o+=`<g transform="translate(${fx(G.w[0])},${fx(G.w[1])}) rotate(${fx(G.ang)})">${hold}${cel(smooth(ell(0,-6,36,17,10)),C.hood2,C.hood3,{w:6,off:[0,-4]})}<g transform="translate(0,4) rotate(${fx(p['ht'+k]=='up'?lerp(p['hr'+k]||0,-90*side-G.ang-(p.lean||0),p['upW'+k]??1):(p['hr'+k]||0))})">${hand(p['ht'+k]||'open',side)}</g>${hf}</g>`;return o};
+ let armsSvg;if(far){farSvg=arm(far=='L'?-1:1);armsSvg=arm(far=='L'?1:-1)}else armsSvg=(p.armOrder==='RL'?arm(1)+arm(-1):arm(-1)+arm(1));
+ g=g.replace('<!--FAR-->',farSvg);
+ if(!p.armsFront)g+=armsSvg;
+ /* head */
+ const hb=(p.hbob||0)+shr*14,es=p.eyeS||1;
+ const isx=1/(1+(p.sq||0)*.6),isy=1/(1-(p.sq||0)),hR_=p.hairR||0,hY_=(p.hairY||0)-(p.hairUp||0)*6,fy=(p.nod||0)*6;
+ const HAIR=`translate(0,${fx(hY_)}) rotate(${fx(hR_)} 0 -40)`;
+ g+=`<g transform="translate(0,${fx(-830+hb)}) scale(${fx(isx*1000)/1000},${fx(isy*1000)/1000}) rotate(${fx(p.tilt||0)} 0 130)">`;
+ const BH=ell(0,-58,156,142,18,0,0,Math.PI).map((q,i)=>{const r=(i%2?1.07:1);return [q[0]*r,-58+(q[1]+58)*r]});
+ g+=`<g transform="${HAIR}">`+cel(smooth(wob(BH,1.6,11)),C.hair,C.hair2,{w:7,off:[-8,-10]})+`</g>`;
+ [-1,1].forEach(sd=>{const ex=sd*130+tx*.3;g+=cel(smooth(ell(ex,8,24,32,9)),C.skin,C.skin2,{w:6,off:[sd*6,-2]})+line(`M${fx(ex+sd*-4)} -6 q${sd*10} 10 0 26`,4,C.skin2)});
+ const FP=[[0,-152],[72,-142],[120,-100],[136,-30],[134,40],[114,100],[66,140],[0,152],[-66,140],[-114,100],[-134,40],[-136,-30],[-120,-100],[-72,-142]].map(q=>[q[0]+tx*.12*(1-Math.abs(q[0])/140),q[1]]);
+ g+=cel(smooth(wob(FP,1.3,21)),C.skin,C.skin2,{off:[-16-tx*.3,-12],hi:[-50+tx,-70,60,40],hio:.5});
+ /* beard: lags behind the jaw */
+ const blx=0,bly=fy+(p.mo||0)*(p.m=='o'||p.m=='grin'?6:0);
+ const BP=[[124,16],[130,58],[112,108],[66,146],[0,160],[-66,146],[-112,108],[-130,58],[-124,16],[-112,50],[-90,82],[-60,76],[-30,62],[0,66],[30,62],[60,76],[90,82],[112,50]].map((q,i)=>{const w=cl((q[1]-16)/144);return [q[0]+tx*.6+blx*w,q[1]+(i<9&&i>0?((i%2)?5:-3):0)+bly*w]});
+ g+=`<g transform="rotate(${fx(p.beardR||0)} 0 16)">`+cel(smooth(wob(BP,1.5,31)),C.beard,C.beard2,{w:6,off:[-8,-10]});
+ let stub='';for(let i=0;i<16;i++){stub+=`<circle cx="${fx(tx*.6+(hash(i*3.3)-.5)*190+blx*.5)}" cy="${fx(80+hash(i*7.7)*60+bly*.5)}" r="2.6" fill="${C.beard2}" opacity=".8"/>`}g+=stub+`</g>`;
+ g+=`<g transform="translate(${fx(tx*.7)},${fx(98+fy)})">${mouth(p.m||'smile',p.mo??1,t)}</g>`;
+ g+=`<ellipse cx="${fx(-82+tx)}" cy="${fx(40+fy)}" rx="26" ry="15" fill="${C.blush}" opacity="${fx(.45+(p.blushX||0))}"/><ellipse cx="${fx(82+tx)}" cy="${fx(40+fy)}" rx="26" ry="15" fill="${C.blush}" opacity="${fx(.45+(p.blushX||0))}"/>`;
+ const blink=Math.max(p.lid||0,p.blink||0),ny=fy;
+ [-1,1].forEach(sd=>{const ex=sd*50+tx,ey=-20+ny,id=uid(),ep=smooth(ell(ex,ey,30*es,38*es,10));const lid=cl(blink+(sd>0?p.lidR||0:p.lidL||0));
+  g+=`<clipPath id="${id}"><path d="${ep}"/></clipPath><path d="${ep}" fill="#fff" stroke="${INK}" stroke-width="10" transform="translate(1,2)"/><path d="${ep}" fill="#fff"/>`;
+  const pr=p.pr||14,lx=look[0]*13*es+sd*(p.cross||0)*-9,ly=look[1]*14*es;
+  g+=`<g clip-path="url(#${id})"><ellipse cx="${fx(ex)}" cy="${fx(ey+20*es)}" rx="${fx(30*es)}" ry="14" fill="#dfe6f2"/><circle cx="${fx(ex+lx)}" cy="${fx(ey+4+ly)}" r="${pr}" fill="${INK}"/><circle cx="${fx(ex+lx+5)}" cy="${fx(ey-2+ly)}" r="5" fill="#fff"/>`;
+  if(p.happy){g+=`<path d="M${ex-40} ${ey-60} L${ex+40} ${ey-60} L${ex+40} ${ey+60} L${ex-40} ${ey+60}Z" fill="${C.skin}"/>`+line(`M${ex-26} ${ey+8} Q${ex} ${ey-18} ${ex+26} ${ey+8}`,7)}
+  else if(lid>0.01){const ly2=ey-40*es+lid*80*es;g+=`<path d="M${ex-40} ${ey-60} L${ex+40} ${ey-60} L${ex+40} ${fx(ly2)} Q${ex} ${fx(ly2+12*(1-lid*.6))} ${ex-40} ${fx(ly2)}Z" fill="${C.skin}"/>`+line(`M${ex-34} ${fx(ly2+2)} Q${ex} ${fx(ly2+14*(1-lid*.6))} ${ex+34} ${fx(ly2+2)}`,6)}
+  g+=`</g>`;if(!p.happy)g+=`<path d="${ep}" fill="none" stroke="${INK}" stroke-width="5.5"/>`;
+  const raise=(p.brow||0)+(sd<0?(p.browL||0):(p.browR||0)),ang=(p.angry||0)*sd*-1;
+  g+=`<g transform="translate(${fx(ex)},${fx(ey-58*es-raise*16)}) rotate(${fx(ang*14+sd*-4)})"><path d="M-34 6 Q-4 -18 34 -2 Q4 -4 -34 16Z" fill="${C.hair2}" stroke="${C.hair2}" stroke-width="5" stroke-linejoin="round"/></g>`});
+ const nw=p.nw||0;
+ g+=`<g transform="translate(${fx(tx*1.25)},${fx(32+ny)}) scale(${fx((1+nw*.12)*1000)/1000},${fx((1-nw*.1)*1000)/1000}) translate(${fx(-tx*1.25)},-32)">`+cel(smooth(wob(ell(tx*1.25,32,30,25,10),1,41)),C.nose,C.nose2,{w:6,off:[-6,-6],hi:[tx*1.25-10,24,10,7],hio:.9})+`</g>`;
+ const FH=[];const N=13;for(let i=0;i<=N;i++){const a=Math.PI*(1.06+i/N*.88),r=(i%2?1:1.09);FH.push([Math.cos(a)*150*r,-46+Math.sin(a)*150*r])}
+ const fr=[[126,-50],[116,-86],[92,-74],[72,-104],[42,-84],[14,-108],[-18,-86],[-46,-110],[-74,-84],[-98,-100],[-118,-70],[-130,-40]].map(q=>[q[0]+tx*.25,q[1]]);
+ g+=`<g transform="${HAIR}">`+cel(smooth(wob([...FH,...fr],1.8,51)),C.hair,C.hair2,{w:7,off:[-10,-12],hi:[-40,-150,50,22],hio:.35,inner:line(`M-80 -150 q30 -24 60 -6 M10 -170 q34 -18 64 6 M-30 -128 q20 -12 40 0`,5,C.hair2,.9)});
+ [-1,1].forEach(sd=>{g+=cel(smooth(ell(sd*124+tx*.3,-20,16,36,8)),C.hair,C.hair2,{w:5,off:[0,-6]})});g+=`</g>`;
+ if(p.sniff)g+=line(`M${fx(tx*1.25+40)} 10 q16 -6 26 -2 M${fx(tx*1.25+44)} 30 q18 0 28 6`,5,INK,p.sniff);
+ g+=`</g>`;
+ if(p.armsFront)g+=armsSvg;
+ g+=`</g></g>`;return g}
+function hand(type,side,hold){/* local: +y along forearm, origin = wrist */ let fin='',body='';const sk=C.skin,ink=INK;
+ const cap=(x1,y1,x2,y2,w)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke-width="${w}" stroke-linecap="round"/>`;
+ let parts=[];
+ if(type=='open'){parts=[`<ellipse cx="0" cy="34" rx="34" ry="31"/>`,cap(-16,44,-26,88,24),cap(0,48,0,96,25),cap(16,44,24,88,24),cap(-26,26,-56,44,22)]}
+ else if(type=='up'){parts=[`<ellipse cx="2" cy="34" rx="24" ry="34"/>`,cap(-8,50,-6,86,22),cap(6,50,12,84,22),cap(12,22,38,34,22)]}
+ else if(type=='point'){parts=[`<ellipse cx="0" cy="34" rx="36" ry="32"/>`,cap(4,44,8,104,24),cap(-28,28,-40,52,24)]}
+ else {parts=[`<ellipse cx="0" cy="36" rx="38" ry="35"/>`,cap(-28,24,-36,52,24)]}
+ const P=parts.join('');
+ let s=`<g transform="scale(${side},1)"><g fill="${ink}" stroke="${ink}" transform="translate(2,3)" style="stroke-width:12">${P.replace(/stroke-width="(\d+)"/g,(m,v)=>`stroke-width="${+v+13}"`)}</g>`;
+ s+=`<g fill="${ink}" stroke="${ink}">${P.replace(/stroke-width="(\d+)"/g,(m,v)=>`stroke-width="${+v+11}"`).replace(/<ellipse /g,'<ellipse stroke-width="11" ')}</g>`;
+ s+=`<g fill="${sk}" stroke="${sk}">${P.replace(/<ellipse /g,'<ellipse stroke-width="0" ')}</g>`;
+ s+=`<ellipse cx="10" cy="44" rx="24" ry="20" fill="${C.skin2}" opacity=".45"/><ellipse cx="-10" cy="26" rx="12" ry="8" fill="#fff" opacity=".35"/>`;
+ if(type=='fist')s+=line('M-14 58 Q-8 66 -2 58 M2 60 Q8 68 14 58',4,INK,.7);
+ if(type=='open')s+=line('M-8 52 L-10 66 M8 52 L10 66',3.5,C.skin2,.9);
+ if(type=='up')s+=`<ellipse cx="8" cy="40" rx="10" ry="22" fill="#ffe0c4" opacity=".8"/>`+line('M0 62 L0 76',3.5,C.skin2,.9);
+ return s+`</g>`}
+function bonePath(L,w){const r=w*.62,hl=L/2;return `M${-hl+r*.6} ${-w*.42}L${hl-r*.6} ${-w*.42}C${hl-r*.2} ${-w*1.25} ${hl+r*1.5} ${-w*1.2} ${hl+r*.75} ${-w*.05}C${hl+r*1.5} ${w*1.2} ${hl-r*.2} ${w*1.25} ${hl-r*.6} ${w*.42}L${-hl+r*.6} ${w*.42}C${-hl+r*.2} ${w*1.25} ${-hl-r*1.5} ${w*1.2} ${-hl-r*.75} ${w*.05}C${-hl-r*1.5} ${-w*1.2} ${-hl+r*.2} ${-w*1.25} ${-hl+r*.6} ${-w*.42}Z`}
+function bone(x,y,rot,L=120,w=26,burnt=0,lw=6){const b=burnt?C.burn:C.bone,b2=burnt?C.burn2:C.bone2;let inner='';
+ if(burnt){for(let i=0;i<3;i++)inner+=`<circle cx="${(i-1)*L*.28}" cy="${(i%2?-1:1)*w*.15}" r="${w*.22}" fill="url(#ember)" opacity="${.55+.45*Math.sin(BOIL*.9+i*2+x)}"/>`;inner+=line(`M${-L*.3} ${-w*.1} l${L*.08} ${w*.25} l${L*.06} ${-w*.2}`,2.5,'#1a1312',.8)}
+ else inner=`<path d="M${-L*.32} ${-w*.18}L${L*.32} ${-w*.18}" stroke="#fff" stroke-width="${w*.2}" stroke-linecap="round" opacity=".7"/>`;
+ return `<g transform="translate(${x},${y}) rotate(${rot})">${cel(bonePath(L,w),b,b2,{w:lw,off:[-3,-w*.35],inner})}</g>`}
+function mouth(m,o,t){const id=uid();let pth,teeth='',tong='';
+ if(m=='smile'){pth=`M-46 -10 Q0 -2 46 -10 Q34 ${30*o+8} 0 ${32*o+10} Q-34 ${30*o+8} -46 -10Z`;teeth=`<path d="M-50 -14 Q0 -4 50 -14 L50 2 Q0 10 -50 2Z" fill="#fff"/>`;tong=`<ellipse cx="6" cy="${30*o+14}" rx="26" ry="16" fill="#e8706c"/>`}
+ else if(m=='grin'){pth=`M-58 -16 Q0 -4 58 -16 Q46 ${44*o+10} 0 ${48*o+12} Q-46 ${44*o+10} -58 -16Z`;teeth=`<path d="M-60 -20 Q0 -6 60 -20 L60 4 Q0 14 -60 4Z" fill="#fff"/>`;tong=`<ellipse cx="0" cy="${44*o+18}" rx="32" ry="20" fill="#e8706c"/>`}
+ else if(m=='o'){pth=smooth(ell(0,4,16+6*o,20+12*o,10));tong=`<ellipse cx="0" cy="${16+10*o}" rx="14" ry="9" fill="#e8706c"/>`}
+ else if(m=='chatter'){const c=Math.abs(Math.sin(t*Wn(162)))*o;pth=`M-34 ${-6-c*6} Q0 ${-12-c*6} 34 ${-6-c*6} Q38 ${6+c*8} 30 ${14+c*8} Q0 ${20+c*8} -30 ${14+c*8} Q-38 ${6+c*8} -34 ${-6-c*6}Z`;teeth=`<path d="M-40 ${-16-c*6} L40 ${-16-c*6} L40 ${-2-c*3} L-40 ${-2-c*3}Z M-40 ${8+c*6} L40 ${8+c*6} L40 ${30} L-40 30Z" fill="#fff"/>`+line(`M-12 ${-14-c*6} V${-2-c*3} M12 ${-14-c*6} V${-2-c*3} M-12 ${8+c*6} V24 M12 ${8+c*6} V24`,2.5,'#c9c0b2')}
+ else if(m=='worry'){pth=`M-36 4 Q-18 -10 0 0 Q18 -10 36 4 Q18 ${10+8*o} 0 ${8+8*o} Q-18 ${10+8*o} -36 4Z`;teeth=`<path d="M-40 -10 L40 -10 L40 3 L-40 3Z" fill="#fff"/>`}
+ else {pth=`M-30 2 Q0 ${-4} 32 -2 Q0 8 -30 2Z`}
+ return `<clipPath id="${id}"><path d="${pth}"/></clipPath><path d="${pth}" fill="#6a1f1a" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><g clip-path="url(#${id})">${tong}${teeth}</g><path d="${pth}" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`}
+function cloud(x,y,s,col='#fff',sh='#dbe5f3',ink='#8b9cc0'){const id=uid(),cs=[[-110,10,60],[-50,-26,78],[30,-40,90],[100,-6,66],[150,20,46],[-150,26,40],[0,22,70],[80,26,56],[-90,30,50]];
+ const C1=cs.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}"/>`).join('');
+ return `<g transform="translate(${fx(x)},${fx(y)}) scale(${s})"><g fill="${ink}" stroke="${ink}" stroke-width="10">${C1}</g><clipPath id="${id}">${C1}</clipPath><g clip-path="url(#${id})"><rect x="-220" y="-150" width="440" height="300" fill="${col}"/><ellipse cx="0" cy="70" rx="210" ry="50" fill="${sh}"/><ellipse cx="-20" cy="-70" rx="90" ry="34" fill="#fff" opacity=".6"/></g></g>`}
+function mountains(y,pts,fill,ink,capc='#fff',sd=0,capMin=280){const P=[[-900,y+600],...pts.map(q=>[q[0],y-q[1]]),[2000,y+600]];const d=smooth(P);const id=uid();
+ let caps='';pts.forEach((q,i)=>{if(q[1]>capMin){const cx=q[0],cy=y-q[1];caps+=`<path d="${smooth(wob([[cx-70,cy+70],[cx-40,cy-12],[cx,cy-40],[cx+40,cy-12],[cx+70,cy+70],[cx+40,cy+52],[cx+18,cy+78],[cx-8,cy+56],[cx-36,cy+80]],2,i+sd))}" fill="${capc}"/>`}});
+ return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}" transform="translate(2,4)" stroke="${ink}" stroke-width="7"/><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})">${caps}<path d="${d}" fill="#000" opacity=".10" transform="translate(-60,0)"/></g><path d="${d}" fill="none" stroke="${ink}" stroke-width="6"/>`}
+function hills(y,amp,fill,ink,sd,shade='#c5d8ee'){const P=[[-900,y+900]];for(let i=0;i<=10;i++){P.push([-900+i*290,y-amp*(.5+.5*Math.sin(i*1.9+sd))])}P.push([2000,y+900]);const d=smooth(P);const id=uid();
+ let sp='';for(let i=0;i<14;i++){const xx=-300+hash(i+sd)*1700,yy=y+40+hash(i*3+sd)*300,tw=.5+.5*Math.sin(BOIL*.8+i*2);sp+=`<path d="M${fx(xx)} ${fx(yy-9*tw)} L${fx(xx+3)} ${fx(yy)} L${fx(xx)} ${fx(yy+9*tw)} L${fx(xx-3)} ${fx(yy)}Z M${fx(xx-9*tw)} ${fx(yy)} L${fx(xx)} ${fx(yy-3)} L${fx(xx+9*tw)} ${fx(yy)} L${fx(xx)} ${fx(yy+3)}Z" fill="#fff" opacity=".9"/>`}
+ return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${ink}" transform="translate(2,4)" stroke="${ink}" stroke-width="8"/><path d="${d}" fill="${fill}"/><g clip-path="url(#${id})"><path d="${d}" fill="${shade}" opacity=".7" transform="translate(70,60)"/><path d="${d}" fill="${fill}" transform="translate(40,90)" opacity=".8"/>${sp}</g><path d="${d}" fill="none" stroke="${ink}" stroke-width="6.5"/>`}
+function smoke(x,y,t,n=6,sc=1,col='#9b8fa8'){let g='';for(let i=0;i<n;i++){const k=((t*.18)+i/n)%1,px=x+Math.sin(k*5+i)*40*sc+k*60*sc,py=y-k*520*sc,r=(18+k*70)*sc;
+ g+=`<path d="${smooth(wob(ell(px,py,r,r*.85,9,.2,i*7),1,i))}" fill="${col}" opacity="${fx(.55*(1-k)*cl(k*6))}"/>`}return g}
+function puff(x,y,k,sc=1){if(k<=0||k>=1)return'';const r=(14+k*40)*sc;return `<path d="${smooth(ell(x+40*sc+k*90*sc,y+10*sc-k*60*sc,r,r*.8,9,.25,3))}" fill="#fff" opacity="${fx(.85*(1-k))}" stroke="#a9bcd6" stroke-width="3"/>`}
+function hut(x,y,s,t){let g=`<g transform="translate(${x},${y}) scale(${s})">`;
+ const dome=smooth(wob([[-260,0],[-250,-120],[-190,-240],[-90,-300],[0,-312],[90,-300],[190,-240],[250,-120],[260,0]],2,5));
+ g+=cel(dome,'#9b6a44','#6d452c',{w:7,off:[-24,-10],hi:[-80,-240,90,30],hio:.3,inner:
+  [[-190,-230],[-120,-280],[-40,-305],[40,-305],[120,-280],[190,-230]].map((q,i)=>`<g transform="translate(${q[0]},${q[1]+70}) rotate(${(i-2.5)*18})">${cel(bonePath(130,20),C.bone,C.bone2,{w:5,off:[-2,-6]})}</g>`).join('')+
+  [-200,-130,130,200].map((xx,i)=>`<g transform="translate(${xx},-110) rotate(${90+(i<2?-12:12)})">${cel(bonePath(150,22),C.bone,C.bone2,{w:5,off:[-2,-6]})}</g>`).join('')});
+ // mandible ring at base
+ for(let i=0;i<9;i++){const xx=-232+i*58;g+=cel(`M${xx-30} 4 Q${xx-26} -54 ${xx} -60 Q${xx+26} -54 ${xx+30} 4 Q${xx+14} -26 ${xx} -28 Q${xx-14} -26 ${xx-30} 4Z`,C.bone,C.bone2,{w:5,off:[-3,-4]})}
+ // door + tusk arch
+ g+=cel(`M-74 2 Q-80 -150 0 -158 Q80 -150 74 2Z`,'#3a1d12','#2a140c',{w:7,inner:`<ellipse cx="0" cy="-40" rx="80" ry="110" fill="url(#door)" opacity="${.75+.25*nz(t*6)}"/>`});
+ g+=cel(tube([[-96,6],[-112,-110],[-70,-200],[-8,-226]],[42,36,28,16]),C.tusk,C.tusk2,{w:6,off:[-6,-4]})+cel(tube([[96,6],[112,-110],[70,-200],[8,-226]],[42,36,28,16]),C.tusk,C.tusk2,{w:6,off:[-6,-4]});
+ return g+`</g>`}
+function macro(t,lt){let g=`<rect x="-300" y="-300" width="1700" height="2500" fill="url(#macroBg)"/>`;
+ // huge burned bone surface with spongy texture
+ g+=`<linearGradient id="mb" x1="0" x2="1"><stop offset="0" stop-color="#efdcb4"/><stop offset=".35" stop-color="#b89a7a"/><stop offset=".6" stop-color="#5e4a44"/><stop offset="1" stop-color="#2a201f"/></linearGradient><g transform="translate(540,880) rotate(-18) scale(4.6)">${cel(bonePath(240,58),'url(#mb)','#3a2d2b',{w:3,off:[-3,-10]})}</g>`;
+ for(let i=0;i<40;i++){const x=hash(i*3.1)*900+90,y=hash(i*5.3)*700+560;g+=`<ellipse cx="${fx(x)}" cy="${fx(y)}" rx="${fx(10+hash(i)*26)}" ry="${fx(8+hash(i*2)*18)}" fill="#2a1d1a" opacity=".55" transform="rotate(${fx(hash(i*9)*90)} ${fx(x)} ${fx(y)})"/>`}
+ g+=line('M180 700 q60 40 40 110 q-10 60 60 90 M640 560 q-40 80 20 130 q50 40 10 110 M820 980 q-60 30 -40 100',7,'#140f0e',.9);
+ for(let i=0;i<9;i++){const x=hash(i*7.7)*800+140,y=hash(i*2.9)*600+600;g+=`<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(40+20*Math.sin(t*3+i))}" fill="url(#ember)" opacity="${fx(.5+.4*Math.sin(t*4+i*2))}"/>`}
+ for(let i=0;i<7;i++){const k=(t*.4+i/7)%1;g+=`<circle cx="${fx(200+hash(i)*700+Math.sin(t+i)*40)}" cy="${fx(1300-k*800)}" r="${fx(10*(1-k)+3)}" fill="#ffd98a" opacity="${fx(1-k)}"/>`}
+ return g}
+/* ================= WORLD (v4: everything alive, loop-periodic) ================= */
+function deadTree(x,y,s,t,col='#6b4a33',droop=0){const sw=osc(t,20)*3+osc(t,7)*2;
+ const tr=tube([[0,0],[8,-90],[-6,-180],[sw+4,-260]],[34,26,18,9]);const b1=tube([[-2,-150],[-48,-196],[-62+sw,-236]],[14,9,5]);
+ const b2=tube([[0,0],[42,-30],[62+sw,-66]],[13,8,5]);
+ return `<g transform="translate(${x},${y}) scale(${s})">${cel(tr,col,'#4a3020',{w:6,off:[-4,0]})}${cel(b1,col,'#4a3020',{w:5,off:[0,0]})}<g transform="translate(4,-110) rotate(${fx(droop)})">${cel(b2,col,'#4a3020',{w:5,off:[0,0]})}</g><ellipse cx="4" cy="4" rx="46" ry="12" fill="#1d2550" opacity=".15"/></g>`}
+/* mammoth with a real walk cycle (diagonal gait, knees, body bob, trunk wave, ear flap, tail) */
+function mammoth(x,y,s,t,o={}){const ph=t*Wn(o.cyc||15)+(o.ph||0),fur=o.fur||C.fur,fur2=o.fur2||C.fur2,ink=o.ink||INK,lw=o.lw||7,S=o.stride||70;
+ const bb=-Math.abs(Math.cos(ph))*7+3;
+ const leg=(lx,off,dk,front)=>{const f=((ph/TAU+off)%1+1)%1;let rel,lift=0;
+  if(f<.6){rel=S/2-f/.6*S}else{const u=(f-.6)/.4;rel=-S/2+sio(u)*S;lift=Math.sin(u*Math.PI)*34}
+  const H=[lx,-150+bb*.6],A=[lx-rel,-14-lift],G=ik2(H,A,78,74,[lx+(front?60:-60)*-1,-80]);
+  return cel(tube([H,G.e,A],[88,80,76]),dk?fur2:fur,dk?'#4d2a18':fur2,{w:lw,ink,off:[-6,-4]})+`<ellipse cx="${fx(A[0])}" cy="${fx(A[1]+4)}" rx="40" ry="11" fill="#e9dcc0" stroke="${ink}" stroke-width="4"/>`};
+ let g=`<g transform="translate(${fx(x)},${fx(y)}) scale(${s*(o.flip||1)},${s})"><ellipse cx="0" cy="0" rx="200" ry="26" fill="#1d2550" opacity=".18"/>`;
+ g+=leg(95,.5,1,0)+leg(-75,0,1,1);
+ g+=`<g transform="translate(0,${fx(bb)}) rotate(${fx(Math.sin(ph*2)*1.2)} 0 -200)">`;
+ const tl=Math.sin(ph*2+1)*14;g+=line(`M180 -230 q${fx(26+tl*.3)} ${fx(20+tl)} ${fx(16+tl)} 60`,10,ink)+line(`M180 -230 q${fx(26+tl*.3)} ${fx(20+tl)} ${fx(16+tl)} 60`,4,fur);
+ const BP=[[-150,-200],[-120,-300],[-40,-340],[60,-338],[150,-300],[196,-220],[190,-140],[150,-120],[110,-110],[80,-124],[50,-108],[20,-122],[-10,-108],[-40,-122],[-70,-108],[-100,-124],[-140,-120],[-160,-160]];
+ g+=cel(smooth(wob(BP,1.6,o.sd||1)),fur,fur2,{w:lw,ink,off:[-20,-14],hi:[-10,-300,90,26],hio:.35,inner:line('M-60 -260 q20 20 0 40 M30 -280 q20 20 0 40 M110 -250 q20 20 0 40',5,fur2,.8)});
+ g+=leg(110,0,0,0)+leg(-60,.5,0,1);
+ g+=`<g transform="translate(-150,-250) rotate(${fx(Math.sin(ph*2+.6)*3)})">`;
+ const ear=Math.sin(ph*2+2)*10;g+=`<g transform="rotate(${fx(ear)} 40 -40)">`+cel(smooth(ell(52,-10,34,44,9,.1,2)),fur2,'#4d2a18',{w:lw-1,ink,off:[0,0]})+`</g>`;
+ const tw=k=>Math.sin(ph-k*1.3)*(6+k*7);
+ g+=cel(tube([[-30,30],[-70+tw(0),90],[-74+tw(1),160],[-50+tw(2)*1.4,192],[-26+tw(3)*1.6,178]],[74,58,40,28,22]),fur,fur2,{w:lw,ink,off:[-8,-4],inner:line('M-90 80 h30 M-96 110 h28 M-92 140 h24',4,fur2,.7)});
+ g+=cel(smooth(wob([[-70,-60],[-20,-120],[50,-110],[90,-40],[70,40],[0,70],[-70,50],[-96,-6]],1.4,(o.sd||1)+1)),fur,fur2,{w:lw,ink,off:[-12,-10],hi:[-10,-80,40,18],hio:.4});
+ g+=`<ellipse cx="-38" cy="-26" rx="13" ry="16" fill="#fff" stroke="${ink}" stroke-width="4"/><circle cx="-41" cy="-23" r="8" fill="${INK}"/><circle cx="-38" cy="-27" r="3" fill="#fff"/>`+line('M-56 -50 q16 -8 30 0',5,ink);
+ g+=cel(tube([[-38,44],[-80,80],[-120,50],[-126,10]],[30,26,20,12]),C.tusk,C.tusk2,{w:lw-1,ink,off:[0,-4]});
+ return g+`</g></g></g>`}
+/* fluid flame tongue: waves travel up the body */
+function tongue(bx,w,h,t,i,col,ink){const N=9,Lp=[],Rp=[];for(let j=0;j<=N;j++){const u=j/N,hw=w*1.15*Math.sin(Math.PI*(.2+.8*u))*Math.pow(1-u,.4)*(1+.12*Math.sin(u*9-t*14+i));
+  const cx=bx+Math.pow(u,1.3)*(w*.9*Math.sin(u*3.4-t*8.5+i*1.7)+w*.7*nz(t*1.7+i*3.1)),y=-u*h;Lp.push([cx-hw,y]);Rp.push([cx+hw,y])}
+ const P=[[bx,w*.3],...Lp.slice(0,N),Lp[N],...Rp.slice(0,N).reverse()];const d=smooth(P);
+ return ink?`<path d="${d}" fill="${col}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`:`<path d="${d}" fill="${col}"/>`}
+function fire(x,y,s,t,int=1,pile=1){let g=`<g transform="translate(${fx(x)},${fx(y)}) scale(${s})">`;
+ g+=`<ellipse cx="0" cy="10" rx="190" ry="38" fill="url(#ash)" stroke="${INK}" stroke-width="6"/>`;
+ if(pile)g+=bone(-60,0,-14,150,26,1)+bone(60,2,16,150,26,1);
+ const T=[[-62,44,.8],[52,42,.85],[0,60,1.05],[-24,38,.75],[30,34,.72]];
+ const lay=(sc,col,ink)=>T.map((q,i)=>{const hh=(170+70*nz(t*2.6+i*7))*q[2]*int*sc;return tongue(q[0]*sc,q[1]*sc*(1+.12*int),hh,t,i,col,ink)}).join('');
+ g+=lay(1,'#ee5a24',1)+lay(.78,'#ff8f2e',0)+lay(.56,'#ffc94a',0)+lay(.32,'#fff4c2',0);
+ if(pile)g+=bone(-20,8,8,120,22,1)+bone(28,12,-24,110,22,1);
+ for(let i=0;i<12;i++){const sp=.55*(1+i%3*.3),k=((t*sp+hash(i)*7)%1),px=(hash(i)-.5)*140+Math.sin(k*6+i)*40*k+nz(t+i)*20*k,py=-90-k*400*int;g+=`<circle cx="${fx(px)}" cy="${fx(py)}" r="${fx(7*(1-k)+2)}" fill="#ffe28a" opacity="${fx(1-k)}"/>`}
+ return g+`</g>`}
+function fireGlow(x,y,r,t,a=1){const f=1+nz(t*5)*.06+nz(t*13)*.03;return `<circle cx="${x}" cy="${y}" r="${fx(r*f)}" fill="url(#glow)" opacity="${a}" style="mix-blend-mode:screen"/>`}
+/* snow with gusting wind (periodic over the loop) */
+const windX=t=>70*osc(t,2,.5)+38*osc(t,5,1.7)+16*osc(t,11,.3);
+function snow(t,n,lay,col){let g='';const sp=[1,2,3][lay],rr=[5,9,15][lay];for(let i=0;i<n;i++){const s0=hash(i*13.7+lay*91),x0=hash(i*7.3+lay*17)*1300-110;
+ const y=((s0*2400+2400*sp*(t/D))%2400)-300,x=x0+windX(t+s0*2)*(lay+1)*.9+Math.sin(t*Wn(30+(i%5)*4)+i)*16*(lay+1);g+=`<circle cx="${fx(x)}" cy="${fx(y)}" r="${fx(rr*(.7+s0*.6))}" fill="url(#flake)" opacity="${col||.9}"/>`}return g}
+/* breath puff from a world point */
+function breath(x,y,k,sc=1,dir=1){if(k<=0||k>=1)return'';let g='';for(let j=0;j<3;j++){const kk=cl(k*1.25-j*.12);if(kk<=0||kk>=1)continue;const r=(10+eo(kk)*38+j*6)*sc;
+ g+=`<path d="${smooth(ell(x+dir*(30+eo(kk)*110+j*18)*sc,y+(6-eo(kk)*70-j*10)*sc,r,r*.8,9,.25,3+j))}" fill="#fff" opacity="${fx(.8*(1-kk))}" stroke="#a9bcd6" stroke-width="3"/>`}return g}
+function burst(cx,cy,k,r0=70,n=9,col='#ffd23c'){let g='';for(let i=0;i<n;i++){const a=i/n*TAU+.3,r1=r0+k*r0,r2=r1+(50*(1-k)+8);
+ const d=`M${fx(cx+Math.cos(a)*r1)} ${fx(cy+Math.sin(a)*r1)} L${fx(cx+Math.cos(a)*r2)} ${fx(cy+Math.sin(a)*r2)}`;g+=line(d,13,INK,1-k)+line(d,6,col,1-k)}return g}
+function snowPuff(x,y,k,sc=1){if(k<=0||k>=1)return'';let g='';for(let i=0;i<7;i++){const a=Math.PI*(1.05+i/6*.9),r=eo(k)*90*sc,rr=(14+eo(k)*14)*sc*(1-k*.5);
+ g+=`<circle cx="${fx(x+Math.cos(a)*r)}" cy="${fx(y+Math.sin(a)*r*.55-k*20*sc)}" r="${fx(rr)}" fill="#fff" stroke="#a9bcd6" stroke-width="3" opacity="${fx(1-k)}"/>`}return g}
+/* ================= BACKGROUNDS ================= */
+function camT(c,pf=1){const z=1+(c.z-1)*pf,cx=540+(c.x-540)*pf,cy=CY+(c.y-CY)*pf;return `translate(540,${CY}) rotate(${fx((c.r||0)*pf)}) scale(${fx(z*1000)/1000}) translate(${fx(-cx)},${fx(-cy)})`}
+const Lr=(c,pf,inner)=>`<g transform="${camT(c,pf)}">${inner}</g>`;
+const wrap=(v,a,b)=>a+(((v-a)%(b-a))+(b-a))%(b-a);
+function dayBG(c,t){let g=`<rect x="-200" y="-200" width="1480" height="2400" fill="url(#skyDay)"/>`;
+ const cs=k=>wrap(k+t*800/D,-500,1100);  /* clouds drift 800px per loop; pairs 800 apart => seamless */
+ g+=Lr(c,.08,`<circle cx="790" cy="430" r="300" fill="url(#sun)"/><circle cx="790" cy="430" r="62" fill="#fffbe6" stroke="#f5d98c" stroke-width="5"/>`+cloud(cs(-140),330,.9)+cloud(cs(660),330,.9)+cloud(cs(160),250,.62)+cloud(cs(960),250,.62)+cloud(cs(420),520,.5,'#fff','#e3ebf6','#9fb0cf')+cloud(cs(1220),520,.5,'#fff','#e3ebf6','#9fb0cf'));
+ g+=Lr(c,.25,mountains(900,[[-200,240],[80,330],[330,250],[560,360],[820,260],[1080,340],[1320,230]],'url(#mtnFar)','#7f97bf','#fff',1));
+ g+=Lr(c,.45,mountains(1000,[[-300,160],[0,200],[260,150],[520,210],[760,140],[1000,210],[1300,150]],'url(#mtnMid)','#5f7aa8','#f4f9ff',2,999)+hills(1020,50,'#eef5fc','#7f9cc4',1));
+ const mo={fur:'#a8846e',fur2:'#86644f',ink:'#4a3a48',lw:6};
+ const mA=k=>wrap(k-t*940/D,-420,1460),mB=k=>wrap(k+t*940/D,-420,1460);
+ g+=Lr(c,.65,mammoth(mB(380),1112,.32,t,{...mo,fur:'#b2927c',fur2:'#8f705b',flip:-1,ph:2.5,stride:98,sd:3})+mammoth(mB(1320),1112,.32,t,{...mo,fur:'#b2927c',fur2:'#8f705b',flip:-1,ph:2.5,stride:98,sd:3})+
+  mammoth(mA(150),1122,.42,t,{...mo,ph:1,stride:75,sd:1})+mammoth(mA(1090),1122,.42,t,{...mo,ph:1,stride:75,sd:1}));
+ g+=Lr(c,.65,hills(1120,30,'url(#snowDay)','#6f8fbf',4));
+ return g}
+function duskBG(c,t){let g=`<rect x="-200" y="-200" width="1480" height="2400" fill="url(#skyDusk)"/>`;
+ let st='';for(let i=0;i<26;i++)st+=`<circle cx="${fx(hash(i)*1300-100)}" cy="${fx(hash(i*3)*520+120)}" r="${fx(2+hash(i*5)*3)}" fill="#fff" opacity="${fx(.4+.5*Math.abs(Math.sin(t*1.5+i)))}"/>`;
+ g+=Lr(c,.06,st+`<circle cx="230" cy="620" r="260" fill="url(#sun)" opacity=".7"/><circle cx="230" cy="620" r="70" fill="#ffe2b5" stroke="#f2b07c" stroke-width="5"/>`+cloud(wrap(300+t*22,-400,1400),380,.7,'#f6c3c3','#c98fae','#6a4f86')+cloud(wrap(1200+t*22,-400,1400),300,.5,'#f6c3c3','#c98fae','#6a4f86'));
+ g+=Lr(c,.25,mountains(940,[[-200,230],[80,300],[330,220],[600,330],[860,240],[1100,320],[1320,220]],'url(#mtnDusk)','#3d3468','#f6d6d6',3));
+ g+=Lr(c,.45,hills(1030,60,'#d9b3c6','#4f4278',2,'#a98bb4'));
+ return g}
+/* ================= POSES ================= */
+function base(x,y,s,t){return {x,y,s,t,px:0,py:0,lean:0,shrug:0,sq:0,turn:0,look:[0,0],tilt:0,hbob:0,m:'smile',mo:.8,brow:0,angry:0,blink:blinkAt(t)}}
+function mixPose(a,b,k){const o={...a};for(const key in b){const va=a[key],vb=b[key];
+ if(typeof vb=='number'&&typeof va=='number')o[key]=lerp(va,vb,k);
+ else if(Array.isArray(vb)&&Array.isArray(va))o[key]=vb.map((v,i)=>lerp(va[i],v,k));
+ else if(va===undefined&&typeof vb=='number')o[key]=vb*k;
+ else o[key]=k>.5?vb:va}return o}
+function shiver(p,t,a=1){const r=osc(t,40);
+ p.armsFront=1;p.hL=[92,-505+r*14*a];p.hR=[-96,-478-r*14*a];p.htL='open';p.htR='open';p.hrL=-135;p.hrR=-135;
+ p.poleL=[-330,-300];p.poleR=[330,-300];p.shrug=.6*a;p.shiv=a;p.m='chatter';p.mo=a;p.brow=.6*a;p.angry=-.6*a;
+ p.fL=[-52,-46];p.fR=[52,-46];p.lean=osc(t,13)*1.3*a;p.py=2+osc(t,71)*2.5*a;p.look=[osc(t,9)*.12,.1];return p}
+const mouthW=(p,J)=>J.B2W((p.turn||0)*21,-830+(p.hbob||0)+(p.shrug||0)*14+98);
+/* ---------- scene 0 : No trees? Burn bones. ---------- */
+const BONE0=[668,1246];
+const S0cam=lt=>({x:kv(lt,[[0,540],[3.7,546],[4.5,590,EZ.inout],[6,594]]),y:kv(lt,[[0,880],[3.7,892],[4.5,862,EZ.inout],[6,858]]),z:kv(lt,[[0,1.02],[3.45,1.11,EZ.soft],[3.75,1.085],[4.55,1.42,EZ.over],[6,1.46,EZ.soft]])});
+const SC0={pose(lt){const t=lt;
+ const a=kv(lt,[[1.9,1],[2.2,.4],[3.3,.4],[3.45,.7],[3.62,.12],[4.3,.12],[5.2,.3]]);
+ let p=shiver(base(540,1240,.62,t),t,a);
+ /* stomps: anticipation weight shift -> lift -> slam -> squash settle */
+ [[.3,1],[.9,-1],[1.5,1]].forEach(([t0,sd])=>{const u=lt-t0;if(u<-.25||u>.9)return;const k=sd<0?'L':'R';
+  const sh=kv(u,[[-.25,0],[0,-sd*18],[.34,-sd*18],[.75,0]]),lift=kf(u,[[0,0],[.17,1,EZ.out],[.25,0,ei]]),imp=u>.25?decay(u-.25,1.6,7):0;
+  p.px+=sh;p['f'+k]=[p['f'+k][0]+sd*8,p['f'+k][1]-lift*84];p['fr'+k]=-sd*lift*12;p.py+=-lift*8+Math.max(0,imp)*16;p.sq+=imp*.05;p.lean+=-sd*lift*3;p.shrug+=lift*.15});
+ /* search for trees: eyes lead, head follows with overshoot */
+ const lx=kv(lt,[[1.95,0],[2.08,.3],[2.26,-1,EZ.snap],[2.9,-1],[3.04,1,EZ.snap],[3.3,1],[3.42,0],[3.62,0],[3.7,.75,EZ.snap]]);
+ const ly=kv(lt,[[3.3,.1],[3.45,.9,EZ.snap],[3.62,.9],[3.7,.75,EZ.snap]]);
+ p.look=[p.look[0]*(1-cl((lt-1.9)/.2))+lx,lt>3.3?ly:p.look[1]];
+ p.turn=kv(lt,[[2.0,0],[2.12,.1],[2.42,-.5,EZ.over],[2.95,-.5],[3.18,.5,EZ.over],[3.36,.4],[3.55,0],[3.75,.3,EZ.over],[4.3,.3],[4.6,.15],[5.3,.15],[5.6,0]]);
+ p.tilt=kv(lt,[[2.0,0],[2.42,-7,EZ.over],[2.95,-7],[3.18,7,EZ.over],[3.36,4],[3.55,9],[3.7,0]]);
+ if(lt>2.0&&lt<3.3){p.brow=1;p.angry=-.3;p.m='worry';p.mo=.5}
+ if(lt>=3.3&&lt<3.62){p.brow=.8;p.angry=-1.2;p.m='worry';p.mo=.3;p.shrug=kv(lt,[[3.3,.3],[3.5,-.3]])}
+ p.hbob+=kv(lt,[[3.3,0],[3.5,34,EZ.soft],[3.62,34],[3.72,-8,EZ.snap],[3.86,0]]);
+ /* the take: eyes pop on the bone */
+ if(lt>=3.62){p.eyeS=kv(lt,[[3.62,1],[3.7,1.32,EZ.snap],[3.95,1.08,EZ.soft],[4.4,1]]);p.pr=lt<4.0?10:14;p.brow=1.5;p.angry=0;p.m='o';p.mo=.8;p.hairUp=kv(lt,[[3.62,0],[3.7,1,EZ.snap],[4,0]])}
+ p.py+=kv(lt,[[3.6,0],[3.7,-14,EZ.snap],[3.8,0]]);p.sq+=kv(lt,[[3.6,0],[3.7,-.05,EZ.snap],[3.8,0]]);
+ /* crouch & grab, then spring up holding it */
+ const cr=kv(lt,[[3.8,0],[3.9,-.06],[4.15,1,EZ.snap],[4.27,1],[4.56,-.14,EZ.snap],[4.74,.04,EZ.soft],[4.9,0]]);
+ const gw=kv(lt,[[3.8,0],[4.15,1,EZ.snap]]),up=kv(lt,[[4.25,0],[4.62,1,EZ.over]]);
+ if(lt>3.8){p.py+=cr*150;p.lean+=kv(lt,[[3.85,0],[4.15,18,EZ.snap],[4.27,18],[4.55,-6,EZ.snap],[4.85,0]]);
+  p.sq+=kv(lt,[[4.25,.05],[4.46,-.08,EZ.snap],[4.62,.05],[4.76,-.02],[4.92,0]]);
+  const sp=Math.max(0,Math.min(1,cr*1.2));p.fL=[lerp(-52,-84,sp),-46];p.fR=[lerp(52,92,sp),-46];
+  const J=solve(p),grab=J.W2B(BONE0[0],BONE0[1]-118*.62),raise=[318,-724];
+  const hg=[lerp(p.hR[0],grab[0],gw),lerp(p.hR[1],grab[1],gw)];p.hR=[lerp(hg[0],raise[0],up),lerp(hg[1],raise[1],up)];
+  p.poleR=[420,-260];p.htR=gw>.95?'fist':'open';p.hrR=lerp(-80,0,gw);
+  p.hL=[lerp(p.hL[0],-236,gw),lerp(p.hL[1],-430,gw)];p.poleL=[-420,-200];p.htL=lt>4.3?'fist':'open';p.hrL=lerp(-80,0,gw);
+  if(lt<4.3)p.look=[.8,.8];p.turn+=0}
+ if(lt>4.3){p.hL=[lerp(-236,-170,up),lerp(-430,-470,up)];p.m='grin';p.mo=1;p.brow=1.3+.25*Math.max(0,Math.sin((lt-5.2)*14))*cl((lt-5.2)*4)*cl((5.9-lt)*4);p.angry=0;
+  p.look=lt<5.15?[.65,-.75]:[kv(lt,[[5.15,.65],[5.35,0,EZ.snap]]),kv(lt,[[5.15,-.75],[5.35,0,EZ.snap]])];
+  const bz=cl((lt-4.9)/.3);p.hR=[p.hR[0]+Math.sin(lt*10)*9*bz,p.hR[1]+Math.cos(lt*10)*5*bz];p.shrug+=Math.max(0,Math.sin((lt-4.9)*16))*.12*bz}
+ p.boneA=(p.hR[0]+p.hR[1]*.4)*.25;return p},
+ draw(lt,t,p){const c=S0cam(lt);let g=dayBG(c,t);
+  const droop=kv(lt,[[2.4,0],[2.92,52,EZ.soft],[3.12,52],[3.24,-12,EZ.snap],[3.4,6],[3.55,0]]);
+  const J=solve(p);let near=deadTree(250,1250,.95,t,'#6b4a33',droop);
+  const held=lt>4.15,boneOff=kv(lt,[[4.15,-50],[4.6,0]]),bw=(p.boneW||0)*.6;
+  if(!held)near+=bone(BONE0[0],BONE0[1]-60,-86,190*.62,34*.62);
+  if(held)p.holdR=grip(J,'R',-90+bw+(lt<4.4?0:6*Math.sin(lt*10)*cl((lt-4.9)/.3)),`<g transform="translate(${fx(boneOff)},0)">${bone(0,0,0,232,40)}</g>`);
+  near+=dave(p,J);
+  near+=`<path d="${smooth(wob([[BONE0[0]-52,BONE0[1]+6],[BONE0[0]-30,BONE0[1]-14],[BONE0[0],BONE0[1]-20],[BONE0[0]+30,BONE0[1]-14],[BONE0[0]+52,BONE0[1]+6]],1,2),false)}Z" fill="#f4f9ff" stroke="#7f9cc4" stroke-width="4"/>`;
+  near+=snowPuff(BONE0[0],BONE0[1]-6,(lt-4.22)/.6,.7);
+  [[.3,1],[.9,-1],[1.5,1]].forEach(([t0,sd])=>{const k=J.legs[sd<0?'L':'R'].A,w=J.R2W(k[0],k[1]+40);near+=snowPuff(w[0],w[1],(lt-t0-.25)/.5,.45)});
+  const mw=mouthW(p,J);[.55,1.15,1.75,3.42].forEach((t0,i)=>{near+=breath(mw[0],mw[1],(lt-t0)/(i==3?1.3:1.0),i==3?1.1:.85)});
+  if(lt>4.45){const [bx,by]=J.B2W(315,-850);near+=burst(bx,by,eo(cl((lt-4.45)/.6)),70)}
+  g+=Lr(c,1,near);g+=Lr(c,1.15,snow(t,10,2));return g+snow(t,28,0)+snow(t,16,1)}};
+/* ---------- scene 1 : At Mezhyrich, hearths held burned bone. (walk) ---------- */
+const STEP=110,DS=.66,X0=-78,NSTEP=5;
+const walkX=lt=>kf(lt,[[0,X0],[2.8,X0+NSTEP*STEP*DS,bez(.32,0,.5,1)]]);
+function walkFoot(side,c,wa){const f=((c+(side<0?.5:0))%1+1)%1;let rel,lift=0,fr;
+ if(f<.5){rel=STEP/2-f/.5*STEP;fr=f<.12?lerp(-12,0,f/.12):f>.36?lerp(0,20,(f-.36)/.14):0}
+ else{const u=(f-.5)/.5;rel=-STEP/2+sio(u)*STEP;lift=Math.sin(Math.PI*Math.pow(u,.8))*48;fr=lerp(20,-12,eio(u))}
+ return {x:side*22+rel,y:-46-lift*wa,fr:fr*wa}}
+const SC1={pose(lt){const t=6+lt;let p=base(walkX(lt),1290,DS,t);const c=(walkX(lt)-X0)/DS/(2*STEP);
+ const wa=kv(lt,[[0,.4],[.3,1],[2.6,1],[2.95,0]]);
+ p.walkDir=1;p.turn=.55;p.kL=1;p.kR=1;
+ ['L','R'].forEach(k=>{const f=walkFoot(k=='L'?-1:1,c,wa);p['f'+k]=[f.x,f.y];p['fr'+k]=f.fr});
+ p.py=(9*(.5+.5*Math.cos(4*Math.PI*(c-.07)))-3)*wa;p.lean=(6+1.5*Math.sin(4*Math.PI*c))*wa+kv(lt,[[-.1,0],[.12,-4],[.35,0]]);
+ const sw=Math.cos(2*Math.PI*c)*wa;
+ const fR=-sw,fL=sw;p.farArm='L';p.hR=[204+(fR>0?fR*78:fR*10),-314-Math.max(0,fR)*46+Math.min(0,fR)*4];p.hL=[-150+(fL>0?fL*70:fL*46),-318-Math.max(0,fL)*30];p.hrR=sw*16;p.hrL=-sw*16;p.htR='open';p.htL='open';
+ p.look=[.8,.15];p.m='smile';p.mo=.55;p.brow=.4;p.hbob=-3*Math.cos(4*Math.PI*c)*wa;p.shiv=kv(lt,[[0,.25],[1.5,0]]);
+ /* arrive: settle step, then crouch at the fire */
+ if(lt>2.6){const st=kv(lt,[[2.75,0],[3.0,1]]);p.fR=[lerp(p.fR[0],-40,st),p.fR[1]-Math.sin(st*Math.PI)*30];p.frR=lerp(p.frR||0,0,st);p.frL=0}
+ p.lean+=kv(lt,[[2.7,0],[2.85,7],[3.0,-2],[3.12,0],[3.45,12,EZ.snap],[3.6,10]]);
+ const cr=kv(lt,[[3.0,0],[3.08,-.06],[3.45,1,EZ.snap],[3.62,.9,EZ.soft]]);p.py+=cr*140;p.sq+=kv(lt,[[3.42,0],[3.5,.045,EZ.snap],[3.7,0]]);
+ if(lt>3.2){const J=solve(p);const pa=kv(lt,[[3.25,0],[3.75,1,EZ.over]]);
+  const rub=lt>3.85&&lt<4.7?Math.sin((lt-3.85)*TAU*3.4)*cl((lt-3.85)*6)*cl((4.7-lt)*6):0;
+  const tog=kv(lt,[[3.75,0],[3.95,1],[4.6,1],[4.85,0,EZ.over]]);
+  const aR=J.W2B(lerp(452,436,tog),lerp(1132,1140,tog)+rub*12),aL=J.W2B(lerp(470,436,tog)+18,lerp(1078,1118,tog)-rub*12);
+  p.hR=[lerp(p.hR[0],aR[0],pa),lerp(p.hR[1],aR[1],pa)];p.hL=[lerp(p.hL[0],aL[0],pa),lerp(p.hL[1],aL[1],pa)];
+  p.hrR=lerp(p.hrR,lerp(-95,-20,tog),pa);p.hrL=lerp(p.hrL,lerp(-95,-20,tog),pa);p.poleR=[lerp(384,200,pa),lerp(-372,-100,pa)];p.poleL=[lerp(-384,180,pa),lerp(-372,-120,pa)];
+  p.look=[1,.45];
+  if(lt>4.6){const j=cl((lt-4.6)/.3);p.happy=j>.5?1:0;p.m='grin';p.mo=1;p.blushX=.3*j;p.px+=Math.sin((lt-4.6)*TAU*1.3)*9*j;p.tilt=Math.sin((lt-4.6)*TAU*1.3+.8)*6*j;p.shrug=kv(lt,[[4.6,0],[4.9,.4,EZ.over],[5.5,.4],[5.9,.1]]);p.brow=.8}}
+ return p},
+ cam(lt){const fx0=.6*walkX(lt-.22)+.4*560;return {x:kv(lt,[[2.9,fx0],[3.9,430]],EZ.inout)+(lt<2.9?fx0-kv(2.9,[[2.9,fx0]]):0)*0,y:kv(lt,[[0,900],[2.8,915],[3.7,1005],[6,1012,EZ.soft]]),z:kv(lt,[[0,1.06],[2.8,1.1,EZ.soft],[3.7,1.3],[6,1.38,EZ.soft]])}},
+ draw(lt,t,p){let c=this.cam(lt);if(lt<2.9)c.x=.6*walkX(lt-.22)+.4*560;else c.x=lerp(.6*walkX(2.68)+.4*560,430,EZ.inout(cl((lt-2.9)/1.0)));
+  let g=duskBG(c,t);g+=Lr(c,.75,hut(800,1110,1.0,t)+smoke(800,800,t,5,1,'#b7a3bd'));
+  let near=`<ellipse cx="560" cy="1230" rx="420" ry="80" fill="#1a1030" opacity=".25"/>`;
+  near+=bone(330,1300,20,110,22,1)+bone(780,1300,-30,120,22,1)+bone(720,1334,60,90,20,0);
+  near+=fireGlow(560,1120,520,t,.9)+fire(560,1230,1.05,t);
+  const J=solve(p);near+=dave(p,J);
+  g+=Lr(c,1,near);g+=`<rect x="-200" y="-200" width="1480" height="2400" fill="#ff8a3a" opacity=".08"/>`;
+  return g+snow(t,14,0,.6)+snow(t,8,1,.6)}};
+/* ---------- scene 2 : Almost no wood charcoal. (pick bone, sniff, flare, take) ---------- */
+const FIRE2=[800,1250],BONE2=[505,1318];
+function crouchBase(x,y,s,t){const p=base(x,y,s,t);p.walkDir=1;p.turn=.5;p.kL=1;p.kR=1;p.fL=[48,-46];p.fR=[-52,-46];p.py=126;p.lean=10;return p}
+const SC2={pose(lt){const t=12+lt;let p=crouchBase(380,1330,.78,t);
+ const J0=solve(p);
+ const warmR=J0.W2B(620,1150),warmL=J0.W2B(640,1100);
+ p.hR=warmR;p.hL=warmL;p.hrR=-95;p.hrL=-95;p.poleR=[200,-100];p.poleL=[180,-120];p.happy=lt<.5?1:0;p.m='grin';p.mo=.9;p.look=[1,.4];
+ /* notice */
+ const nt=kv(lt,[[.45,0],[.6,1,EZ.snap]]);p.look=[lerp(1,.55,nt),lerp(.4,.95,nt)];p.turn=.5+kv(lt,[[.55,0],[.8,.1,EZ.over]]);p.tilt=kv(lt,[[.55,0],[.8,6,EZ.over],[1.25,0]]);
+ if(lt>.5){p.m='o';p.mo=.5;p.brow=1}
+ /* reach (anticipation up) -> grab -> lift to face */
+ const J=solve(p);const grab=J.W2B(BONE2[0]-10,BONE2[1]-12),knee=J.R2B(...J.legs.L.e);
+ const rch=kv(lt,[[.75,0],[.85,-.12],[1.15,1,EZ.snap]]),lf=kv(lt,[[1.25,0],[1.65,1,EZ.over]]),look0=[262,-712];
+ let hR=[lerp(warmR[0],grab[0],rch),lerp(warmR[1],grab[1],rch)];hR=[lerp(hR[0],look0[0],lf),lerp(hR[1],look0[1],lf)];
+ p.hR=hR;p.htR=lt>1.12?'fist':'open';p.hrR=lerp(-95,0,cl(rch));p.poleR=[260,-200];
+ const kn=kv(lt,[[.8,0],[1.1,1]]);p.hL=[lerp(warmL[0],knee[0]-10,kn),lerp(warmL[1],knee[1]-50,kn)];p.hrL=lerp(-95,-30,kn);p.poleL=[150,-300];
+ p.lean+=kv(lt,[[.75,0],[1.15,14,EZ.snap],[1.45,4],[1.7,0]]);p.py+=kv(lt,[[.8,0],[1.15,10],[1.5,0]]);
+ if(lt>1.1){p.look=[.9,kv(lt,[[1.1,.9],[1.5,.05]])];p.m='o';p.mo=.35}
+ p.armsFront=lt>1.0?1:0;p.armOrder='LR';
+ /* curious: head tilts, bone turns */
+ p.tilt+=kv(lt,[[1.65,0],[1.9,-11,EZ.over],[2.2,-11],[2.42,9,EZ.over],[2.62,0]]);p.browL=lt>1.6&&lt<2.6?1.1:0;p.browR=lt>1.6&&lt<2.6?-.3:0;
+ /* sniff */
+ const sn=kv(lt,[[2.55,0],[2.85,1,EZ.over],[3.3,1],[3.5,0]]);p.hR=[lerp(p.hR[0],176,sn),lerp(p.hR[1],-772,sn)];
+ if(lt>2.75&&lt<3.4){p.lid=.92;p.m='flat';const pulses=[2.85,3.02,3.19].map(q=>Math.exp(-Math.pow((lt-q)/.05,2))).reduce((a,b)=>a+b,0);p.nw=pulses;p.sniff=pulses;p.lean+=pulses*2.5;p.hbob-=pulses*4}
+ if(lt>3.3&&lt<3.6){p.browR=1.4;p.browL=-.2;p.m='smile';p.mo=.4;p.look=[-.2,0]}
+ /* to the fire: pull back, reach */
+ const J2=solve(p),fireT=J2.W2B(668,1152);
+ const pb=kv(lt,[[3.45,0],[3.62,1]]),rf=kv(lt,[[3.62,0],[3.98,1,EZ.over]]);
+ if(lt>3.45){p.hR=[lerp(lerp(p.hR[0],236,pb),fireT[0],rf),lerp(lerp(p.hR[1],-566,pb),fireT[1],rf)];p.lean+=kv(lt,[[3.45,0],[3.62,-6],[3.98,16,EZ.snap]]);p.look=[1,.3];p.m='smile';p.mo=.6;p.turn=.55}
+ /* FLARE -> take: eyes pop, body bounces back onto the butt */
+ if(lt>4.12){const u=lt-4.12;
+  p.eyeS=kv(u,[[0,1],[.07,1.45,EZ.snap],[.5,1.4],[.9,1.05,EZ.soft]]);p.pr=u<.8?8:14;p.brow=kv(u,[[0,1],[.07,2.2,EZ.snap],[.8,1.8],[1.2,1]]);p.browL=0;p.browR=0;p.m=u<.9?'o':'grin';p.mo=1;p.hairUp=kv(u,[[0,0],[.07,1.4,EZ.snap],[.7,.4],[1.1,0]]);
+  p.px=kv(u,[[0,0],[.22,-96,EZ.snap],[.45,-80,EZ.soft]]);p.lean=kv(u,[[0,26],[.16,-24,EZ.snap],[.45,-12,EZ.soft],[.9,-6]]);
+  p.py=kv(u,[[0,136],[.14,96,EZ.out],[.32,182,EZ.in],[.42,170,EZ.soft]]);p.sq=kv(u,[[.3,0],[.36,.07,EZ.snap],[.5,-.02],[.62,0]]);
+  p.fL=[kv(u,[[0,48],[.2,120],[.45,128]]),kv(u,[[0,-46],[.2,-150,EZ.out],[.42,-46,EZ.in]])];p.frL=kv(u,[[0,0],[.2,-30],[.42,-8]]);
+  p.hR=[kv(u,[[0,fireT[0]],[.2,300,EZ.snap]]),kv(u,[[0,fireT[1]],[.2,-640,EZ.snap],[1.5,-690]])];
+  const J3=solve({...p});const up=[-250,-770];p.hL=[kv(u,[[0,p.hL[0]],[.18,up[0],EZ.snap],[.9,up[0]],[1.3,-210]]),kv(u,[[0,p.hL[1]],[.18,up[1],EZ.snap],[.9,up[1]],[1.3,-470]])];p.htL='open';p.hrL=0;p.poleL=[-400,-500];
+  p.look=u<.9?[.6,-.1]:[-.25,0];p.turn=u<.9?.5:.3;
+  if(u>.95){p.shrug=.15*Math.max(0,Math.sin((u-.95)*15));p.blushX=.2}}
+ p.boneA=(p.hR[0]+p.hR[1]*.3)*.3;return p},
+ cam(lt){const shake=lt>4.12?Math.exp(-(lt-4.12)*5)*cl((lt-4.12)/.03):0;
+  return {x:kv(lt,[[0,520],[1.3,500],[2.6,440],[3.45,446],[3.95,560],[4.35,470],[4.8,440],[6,446,EZ.soft]])+shake*26*nz(lt*38),y:kv(lt,[[0,1010],[1.3,980],[2.6,880],[3.45,880],[3.95,1010],[4.6,990],[6,985]])+shake*20*nz(lt*41+9),
+   z:kv(lt,[[0,1.14],[1.3,1.18],[2.6,1.46],[3.45,1.46],[3.95,1.1],[4.18,1.2,EZ.snap],[4.6,1.16],[6,1.2,EZ.soft]]),r:shake*2.2*nz(lt*33+4)}},
+ draw(lt,t,p){const c=this.cam(lt),flare=kv(lt,[[4.08,1],[4.2,1.9,EZ.out],[4.9,1.25],[6,1.15]]);let g=duskBG(c,t);
+  g+=Lr(c,.75,hut(1000,1100,.8,t)+smoke(1000,830,t,4,.8,'#b7a3bd'));
+  let near=fireGlow(FIRE2[0],FIRE2[1]-120,520*(flare*.6+.4),t,.95)+fire(FIRE2[0],FIRE2[1],1.0,t,flare);
+  near+=bone(FIRE2[0]-250,FIRE2[1]+70,30,100,20,1)+bone(FIRE2[0]+200,FIRE2[1]+80,-20,110,22,1);
+  near+=bone(FIRE2[0]-130,FIRE2[1]+44,-12,58,16,1,5)+bone(FIRE2[0]+120,FIRE2[1]+50,24,52,15,1,5)+bone(FIRE2[0]+40,FIRE2[1]+62,-4,46,14,1,5);
+  [[FIRE2[0]-70,FIRE2[1]+58,0],[FIRE2[0]-46,FIRE2[1]+64,1]].forEach(([cx,cy,i])=>{near+=`<g transform="translate(${cx},${cy}) rotate(${i?18:-10})">${cel(smooth(wob([[-14,-7],[2,-11],[15,-4],[12,7],[-3,10],[-15,4]],.6,i+7)),'#2b2321','#121010',{w:4,off:[-2,-3],inner:line('M-9 -2 L9 -4 M-7 3 L8 2',1.8,'#4a3f3b',.9)})}</g>`});
+  const J=solve(p),held=lt>1.12,burnt=lt>4.12;
+  if(!held)near+=bone(BONE2[0],BONE2[1],-8,150*.78,26*.78);
+  if(held){const ang=kv(lt,[[1.2,-8],[1.65,0],[2.1,-24],[2.5,14],[2.85,-4],[3.6,0],[4.0,-6],[4.4,-58,EZ.snap],[5,-70]])+(p.boneW||0)*.5;
+   let fl='';if(burnt){const k=cl((lt-4.12)/.2);fl=`<g transform="translate(78,0) rotate(${fx(-ang-90+8*Math.sin(lt*7))}) scale(${fx(.45*k)})">${tongue(0,40,170,t,1,'#ee5a24',1)+tongue(0,26,120,t,2,'#ffc94a',0)}</g>`}
+   p.holdR=grip(J,'R',ang,bone(0,0,0,150,26,burnt?1:0)+fl)}
+  near+=dave(p,J);
+  if(lt>4.12){const k=cl((lt-4.12)/.75);for(let i=0;i<16;i++){const a=-Math.PI/2+(i/15-.5)*2.6,r=60+eo(k)*340;near+=`<circle cx="${fx(FIRE2[0]-60+Math.cos(a)*r)}" cy="${fx(FIRE2[1]-120+Math.sin(a)*r*1.1+k*k*140)}" r="${fx(11*(1-k)+2)}" fill="#ffe08a" opacity="${fx(1-k)}"/>`}
+   const [hx,hy]=J.B2W(...wristPt(J,'R',0,40));near+=burst(hx-40,hy-120,eo(cl((lt-4.14)/.5)),60,8,'#fff3b0')}
+  g+=Lr(c,1,near);g+=`<rect x="-200" y="-200" width="1480" height="2400" fill="#ffb060" opacity="${fx(.06+.22*Math.max(0,flare-1.2))}"/>`;
+  return g+snow(t,10,0,.5)}};
+/* ---------- scene 3 : Researchers read it as fuel. (magnifier) ---------- */
+const SC3={LL:150,BA:-14,HA:70,pose(lt){const t=18+lt;let p=base(430,1300,.74,t);p.turn=-.15;p.fL=[-60,-46];p.fR=[64,-46];
+ p.py=4+Math.sin(lt*TAU*.4)*3;p.px=Math.sin(lt*TAU*.2)*4;p.armsFront=1;p.armOrder='LR';
+ /* left fist holds the burned bone out to the side; right hand steers the lens along it */
+ const show=kv(lt,[[4.25,0],[4.75,1,EZ.over]]);
+ p.hL=[lerp(-300,-300,show),lerp(-540,-760,show)];/* v5: bone points across the chest, lens hand comes from the right: fist and lens hand never overlap */p.htL='fist';p.poleL=[-300,-1100];
+ let J=solve(p);const bf=J.B2W(...wristPt(J,'L',0,40)),s=p.s,ba=this.BA*R;
+ const along=kv(lt,[[2.3,160],[2.95,112],[3.35,112],[3.95,182],[4.2,182]]),foc=kv(lt,[[2.3,0],[2.55,1],[2.8,-.6],[3.0,0],[3.95,0],[4.1,.8],[4.25,0]]);
+ const lc=[bf[0]+Math.cos(ba)*along*s+nz(t*2.3)*3,bf[1]+Math.sin(ba)*along*s-foc*8-34*s+nz(t*2.9+5)*3];this.lensWant=lc;
+ const ha=this.HA*R,rw=[lc[0]+Math.cos(ha)*this.LL*s,lc[1]+Math.sin(ha)*this.LL*s],rb=J.W2B(...rw);
+ const off=kv(lt,[[4.2,0],[4.6,1,EZ.inout]]);p.hR=[lerp(rb[0],160,off),lerp(rb[1],-320,off)];p.htR=off>.5?'open':'fist';p.poleR=[300,-260];
+ p.look=[kv(lt,[[2.3,-.45],[2.95,-.25],[3.35,-.25],[3.95,-.05],[4.3,-.05],[4.5,0]]),kv(lt,[[2.3,.6],[4.3,.6],[4.5,0]])];
+ p.lean=kv(lt,[[0,-3],[4.2,-3],[4.5,0]]);p.tilt=kv(lt,[[2.3,4],[2.95,7],[3.35,7],[3.95,-2],[4.3,0]]);
+ p.m=lt<4.3?(lt<3.5?'o':'flat'):'grin';p.mo=lt<4.3?.35:1;p.angry=lt<4.3?.35:0;p.browR=lt<4.3?.9:0;p.brow=lt<4.3?0:1.1;
+ const nod=kv(lt,[[4.5,0],[4.66,1,EZ.snap],[4.86,0,EZ.soft],[5.02,1,EZ.snap],[5.3,0,EZ.soft]]);p.nod=nod;p.hbob+=nod*18;p.look=[p.look[0],p.look[1]+nod*.5];p.lean+=nod*2;
+ if(lt>4.5){p.look=[kv(lt,[[4.5,0],[5.4,0],[5.6,-.6]]),p.look[1]];p.turn=kv(lt,[[4.4,-.15],[4.7,0]])}
+ p.boneA=(p.hL[0]+p.hL[1])*.3+nod*20;return p},
+ cam(lt){return {x:kv(lt,[[0,400],[2.3,410],[2.95,396],[3.35,396],[3.95,410],[4.2,410],[4.75,410,EZ.inout],[6,414]]),y:kv(lt,[[0,820],[2.3,826],[4.2,830],[4.75,850,EZ.inout],[6,846]]),z:kv(lt,[[0,1.48],[2.3,1.52,EZ.soft],[4.2,1.55],[4.75,1.18,EZ.inout],[5.25,1.24,EZ.soft],[6,1.26]])}},
+ draw(lt,t,p){const c=this.cam(lt);let g=duskBG(c,t);
+  let near=fireGlow(820,1110,460,t,.95)+fire(820,1230,1.0,t);
+  const J=solve(p);const ang=this.BA+kv(lt,[[4.25,0],[4.75,-60,EZ.over]])+(p.boneW||0)*.4;
+  p.holdL=grip(J,'L',ang,`<g transform="translate(96,0)">${bone(0,0,0,215,30,1)}</g>`);
+  const lensOn=lt<4.55;
+  if(lensOn)p.holdR=grip(J,'R',this.HA+180,`<g>${line(`M0 0 L${this.LL-62} 0`,26,INK)}${line(`M0 0 L${this.LL-62} 0`,14,'#9a6a38')}</g>`);
+  near+=dave(p,J);
+  g+=Lr(c,1,near);g+=`<rect x="-200" y="-200" width="1480" height="2400" fill="#ff8a3a" opacity=".06"/>`;g+=snow(t,10,0,.5);
+  const [wx,wy]=J.B2W(...wristPt(J,'R',0,40)),dr=(this.HA+180)*R;
+  if(lensOn){const L=this.LL*.74,lx=wx+Math.cos(dr)*L,ly=wy+Math.sin(dr)*L,lr=56*.74;
+   const sx=540+(lx-c.x)*c.z,sy=CY+(ly-c.y)*c.z,sr=lr*c.z;
+   const rev=EZ.inout(cl((lt-1.3)/1.0)),rad=lerp(1300,sr,rev),cx=lerp(540,sx,rev),cy=lerp(820,sy,rev),msc=lerp(1,sr/430,rev)*kv(lt,[[0,1],[1.3,1.12,EZ.soft]]);
+   const blur=lt>2.3?Math.abs(kv(lt,[[2.3,0],[2.55,3.5],[2.8,0],[3.95,0],[4.08,2.5],[4.22,0]])):0,id=uid(),fid=uid();
+   g+=`<filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${fx(blur)}"/></filter><clipPath id="${id}"><circle cx="${fx(cx)}" cy="${fx(cy)}" r="${fx(rad)}"/></clipPath><g clip-path="url(#${id})" opacity="${fx(lerp(1,.9,rev))}"><g filter="url(#${fid})"><g transform="translate(${fx(cx)},${fx(cy)}) scale(${fx(msc*1000)/1000}) translate(-540,-820)">${macro(t,lt)}</g></g></g>`;
+   const rr=Math.min(rad,700);g+=`<circle cx="${fx(cx)}" cy="${fx(cy)}" r="${fx(rr)}" fill="none" stroke="${INK}" stroke-width="${fx(lerp(60,15,rev))}"/><circle cx="${fx(cx)}" cy="${fx(cy)}" r="${fx(rr)}" fill="none" stroke="#c9963f" stroke-width="${fx(lerp(34,8,rev))}"/><path d="M${fx(cx-rr*.62)} ${fx(cy-rr*.5)} q${fx(rr*.3)} ${fx(-rr*.3)} ${fx(rr*.7)} ${fx(-rr*.26)}" stroke="#fff" stroke-width="${fx(lerp(26,6,rev))}" fill="none" opacity=".55" stroke-linecap="round"/>`}
+  else if(lt<4.95){const k=EZ.in(cl((lt-4.55)/.4));g+=Lr(c,1,`<g transform="translate(${fx(wx)},${fx(wy+k*40)}) rotate(${fx(this.HA+180-k*70)}) scale(${fx((1-k)*.74)})">${line('M0 0 L72 0',26,INK)}${line('M0 0 L72 0',14,'#9a6a38')}<circle cx="150" cy="0" r="72" fill="#dff1ff" opacity=".5" stroke="${INK}" stroke-width="15"/></g>`)}
+  return g}};
+/* ---------- scene 4 : So where's Dave's firewood? -> back to the loop pose ---------- */
+const SC4={pose(lt){const t=24+lt;let p=base(540,1240,.62,t);p.m='worry';p.mo=.7;p.brow=1;p.fL=[-62,-46];p.fR=[62,-46];
+ const sh=AOS(cl((lt-.05)/.75));
+ p.shrug=sh*1.0;p.hL=[lerp(-150,-268,sh),lerp(-312,-548,sh)];p.hR=[lerp(150,268,sh),lerp(-312,-548,sh)];p.poleL=[-100,0];p.poleR=[100,0];
+ p.hrL=lerp(0,-40,cl(sh));p.hrR=lerp(0,-40,cl(sh));p.tilt=-8*sh;p.browL=1.1*cl(sh);p.browR=-.25*cl(sh);p.py=-6*sh;p.lean=-1.5*sh;
+ const bump=[1.25,1.65].map(q=>Math.exp(-Math.pow((lt-q)/.08,2))).reduce((a,b)=>a+b,0);p.shrug+=bump*.22;p.hbob+=bump*6;
+ if(lt>.9&&lt<2.4){p.m='o';p.mo=.45+.4*Math.abs(Math.sin((lt-.9)*7.5))}
+ p.look=[kv(lt,[[2.35,0],[2.48,.25],[2.66,-1,EZ.snap],[3.4,-1],[3.55,1,EZ.snap],[3.85,1],[4.0,0]]),0];
+ p.turn=kv(lt,[[2.4,0],[2.52,.1],[2.82,-.45,EZ.over],[3.4,-.45],[3.68,.45,EZ.over],[3.88,.3],[4.1,0]]);
+ const relax=kv(lt,[[2.4,1],[3.1,.55]]);p.shrug*=relax;{const uw=cl((sh-.3)/.45)*cl((relax-.6)/.25);if(uw>0){p.htL='up';p.htR='up';p.upWL=uw;p.upWR=uw}}p.hL=[lerp(-150,p.hL[0],relax),lerp(-312,p.hL[1],relax)];p.hR=[lerp(150,p.hR[0],relax),lerp(-312,p.hR[1],relax)];
+ /* big brrr, then melt into the exact loop pose */
+ const brr=kv(lt,[[3.95,0],[4.1,1.8,EZ.snap],[4.6,1.2],[5.1,1]]);
+ if(lt>3.95){p.shiv=brr;p.m='chatter';p.mo=1;p.eyeS=kv(lt,[[3.95,1],[4.05,1.15,EZ.snap],[4.5,1]])}
+ const k=kv(lt,[[4.05,0],[4.85,1,EZ.over],[5.1,1]]);
+ if(lt>4.05){const s0=shiver(base(540,1240,.62,t),t,1);p=mixPose(p,s0,cl(k));if(k>1)p=mixPose(s0,{hL:[s0.hL[0]+(k-1)*30,s0.hL[1]],hR:[s0.hR[0]-(k-1)*30,s0.hR[1]]},1);if(lt>=5.1)p=s0}
+ return p},
+ draw(lt,t,p){const c0=S0cam(0);const c={x:kv(lt,[[0,540],[2.5,540],[3.1,345],[3.45,335],[4.3,c0.x],[6,c0.x]]),y:kv(lt,[[0,790],[2.5,805],[3.1,900],[4.3,c0.y],[6,c0.y]]),z:kv(lt,[[0,1.52],[.6,1.6,EZ.over],[2.5,1.62],[3.1,1.3],[3.45,1.27],[4.6,c0.z],[6,c0.z]])};
+  let g=dayBG(c,t);const J=solve(p);
+  const droop=kv(lt,[[2.75,0],[3.15,40,EZ.soft],[3.45,40],[3.58,-10,EZ.snap],[3.75,5],[3.95,0]]);
+  let near=deadTree(250,1250,.95,t,'#6b4a33',droop)+bone(BONE0[0],BONE0[1]-60,-86,190*.62,34*.62)+`<path d="${smooth(wob([[BONE0[0]-52,BONE0[1]+6],[BONE0[0]-30,BONE0[1]-14],[BONE0[0],BONE0[1]-20],[BONE0[0]+30,BONE0[1]-14],[BONE0[0]+52,BONE0[1]+6]],1,2),false)}Z" fill="#f4f9ff" stroke="#7f9cc4" stroke-width="4"/>`+dave(p,J);
+  const q=kv(lt,[[.4,0],[.75,1,EZ.big],[3.9,1],[4.05,1.15],[4.3,0,EZ.in]]);
+  if(q>.01){const beat=1+.13*Math.pow(Math.max(0,Math.sin((lt-.75)*TAU*1.4)),6)*(lt>.8?1:0);const [qx,qy]=J.B2W(235,-1010);
+   near+=`<g transform="translate(${fx(qx)},${fx(qy+Math.sin(lt*4)*6)}) rotate(${fx(Math.sin(lt*3)*9+(1-cl(q))*-40)}) scale(${fx(q*beat*.66*1000)/1000})"><text x="0" y="0" font-family="Inter Display" font-weight="900" font-size="200" text-anchor="middle" fill="#ffd23c" stroke="${INK}" stroke-width="16" paint-order="stroke" stroke-linejoin="round">?</text></g>`}
+  const mw=mouthW(p,J);[4.25,4.95].forEach(t0=>{near+=breath(mw[0],mw[1],(lt-t0)/1.0,.6)});
+  g+=Lr(c,1,near);g+=Lr(c,1.15,snow(t,10,2));return g+snow(t,28,0)+snow(t,16,1)}};
+const SC=[SC0,SC1,SC2,SC3,SC4];
+const TR=[[560,1100],[470,1150],[300,1150],[540,700]];
+/* ================= DRIVER ================= */
+const sv=document.getElementById('s'),cap=document.getElementById('cap'),bar=document.getElementById('bar');
+function renderScene(i,lt,t){const sc=SC[i];const p=withFollow(sc,lt);p.t=t;return sc.draw(lt,t,p)}
+window.setT=function(t){t=cl(t,0,D-1e-3);UID=0;BOIL=Math.floor(t*8)%240;const i=Math.floor(t/SEG),lt=t-i*SEG;
+ let h=DEFS+`<g>${renderScene(i,lt,t)}</g>`;
+ const TL=.45;if(i<4&&lt>SEG-TL){const k=eio((lt-(SEG-TL))/TL),j=i+1,id=uid(),[cx,cy]=TR[i];const r=k*1500;
+  h+=`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${fx(r)}"/></clipPath><g clip-path="url(#${id})">${renderScene(j,lt-SEG,t)}</g><circle cx="${cx}" cy="${cy}" r="${fx(r)}" fill="none" stroke="${INK}" stroke-width="22"/><circle cx="${cx}" cy="${cy}" r="${fx(r)}" fill="none" stroke="#ffd23c" stroke-width="10"/>`}
+ sv.innerHTML=h;
+ const words=PH[i].split(' '),fsz=PH[i].length>30?84:96,out=i<4?cl((SEG-TL+.12-lt)/.12):cl((SEG-.06-lt)/.3);
+ cap.innerHTML=words.map((w,k)=>{const st=.12+k*.13,a=back((lt-st)/.38),o=cl((lt-st)/.1)*out,wig=Math.sin((lt-st)*14)*Math.exp(-(lt-st)*5)*(lt>st?1:0);
+  return `<span style="font-size:${fsz}px;opacity:${fx(o*100)/100};transform:translateY(${fx((1-cl(a))*60)}px) scale(${fx(lerp(.4,1,a)*1000)/1000},${fx(lerp(.4,1,a)*(1+wig*.08)*1000)/1000}) rotate(${fx(wig*-4)}deg)">${w}</span>`}).join('');
+ bar.style.width=(t/D*1012)+'px'};
+setT(0);
+</script></body></html>
