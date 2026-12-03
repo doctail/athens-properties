@@ -1,0 +1,15 @@
+<!doctype html><html><body style="margin:0;background:#cfe6f5"><div id="st" style="position:relative;width:2400px;height:900px">
+<script src="rig3meta.js"></script><script src="rig3.js"></script><script>
+const st=document.getElementById('st');
+const POSES=[
+ ['stand',{}],
+ ['contact',{tN:-26,kN:-26,tF:16,kF:22,uF:1,aN:18,eN:40,aF:-20,eF:-10,spine:-3}],
+ ['down',{tN:-8,kN:-8,tF:6,kF:34,uF:1,aN:6,eN:26,aF:-6,eF:0,sq:.02}],
+ ['pass',{tN:2,kN:2,tF:-14,kF:40,uF:1,aN:-4,eN:10,aF:6,eF:20}],
+ ['up',{tN:14,kN:26,uN:1,tF:-24,kF:-24,aN:-20,eN:-8,aF:18,eF:40,spine:-3}],
+ ['reach',{tN:-4,kN:-4,tF:-4,kF:-4,aN:-60,eN:-70,aF:-50,eF:-60,spine:4}]];
+POSES.forEach(([n,pp],i)=>{const p=Object.assign({},pp);const o={scale:.4,x:200+i*390,ground:840};const r=R3.layout(p,o);
+ let h=`<div style="position:absolute;left:${i*390+20}px;top:10px;font:bold 20px sans-serif">${n}</div><div style="position:absolute;left:${i*390}px;top:842px;width:380px;height:3px;background:#345"></div>`;
+ for(const q of r.L){h+=`<img src="rig3/${q.img}.png" style="position:absolute;left:0;top:0;transform-origin:0 0;transform:matrix(${q.M.map(v=>v.toFixed(4)).join(',')});z-index:${q.z};${q.far?'filter:brightness(.72)':''}">`}
+ st.insertAdjacentHTML('beforeend',h)});
+</script></div></body></html>
