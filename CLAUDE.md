@@ -42,6 +42,9 @@ Il marchio/nome canale compare solo nelle schede finali (End e Sources, dopo ~54
 - Non rispiegare le decisioni già prese; le decisioni piccole le prende la chat e le registra in Nodum, il proprietario le cambia se vuole.
 - A ogni consegna di file: invia i file con `SendUserFile`, senza ricopiarne il contenuto nel messaggio.
 
+## Nome canale (conferma del proprietario, 3/12/2026)
+- Il canale dei timelapse ora si chiama **Timelapse Cities** (marchio in overlay e consegne). "Ledger of Cities" e "Year Built" sono nomi vecchi.
+
 ## Canali attivi (ordine del proprietario, 30/11/2026)
 - Si lavora e si analizza SOLO **Ledger of Cities** e **Dave vs History**. Year Built è inattivo (strike): non usarlo, non analizzarlo.
 - Diagnosi distribuzione e piano: `report/DIAGNOSI_DISTRIBUZIONE_LEDGER_DAVE_2026-11-30.md` e Nodum `00 HQ/DIAGNOSI distribuzione Ledger e Dave 2026-11-30`. Niente crediti vidIQ per analisi.
