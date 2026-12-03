@@ -6,7 +6,7 @@ const T=(x,y)=>[1,0,0,1,x,y],Rot=d=>{const a=d*Math.PI/180,c=Math.cos(a),s=Math.
 const restAng=k=>{const m=M[k];return Math.atan2(-(m.bot[0]-m.top[0]),m.bot[1]-m.top[1])*180/Math.PI};
 const len=k=>{const m=M[k];return Math.hypot(m.bot[0]-m.top[0],m.bot[1]-m.top[1])};
 const PEL={w:265,h:230,waist:[132,92],hipL:[70,150],hipR:[196,150]};
-const CHE={w:281,h:365,waist:[140,330],neck:[140,60],shL:[34,118],shR:[247,118]};
+const CHE={w:281,h:365,waist:[140,330],neck:[140,60],shL:[28,100],shR:[253,100]};
 const HEAD={w:270,h:349,neck:[135,325]};
 function layout(p,o){ // p: pose; o:{scale,x,ground}
  const s=o.scale,out=[];
@@ -25,7 +25,7 @@ function layout(p,o){ // p: pose; o:{scale,x,ground}
    // braccio: upper -> fore (angoli assoluti nel sistema del torace)
    const shS=sd=='L'?CHE.shL:CHE.shR,front=p.front?1:0;
    const uk='upper'+sd,fk='fore'+sd,au=p['u'+sd]??8,af=p['f'+sd]??10;
-   const WU=limb(WC,shS,uk,au,34);
+   const WU=limb(WC,shS,uk,au,22);
    const ep=M[uk].bot; const WF=mul(WU,mul(T(ep[0],ep[1]),mul(Rot((af-restAng(fk))-(au-restAng(uk))),T(-M[fk].top[0],-M[fk].top[1]))));
    L.push({img:fk,M:WF,z:front?48:16});
    // gamba: coscia -> stinco (angoli assoluti nel sistema del bacino)
