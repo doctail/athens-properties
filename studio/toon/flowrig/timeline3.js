@@ -15,7 +15,7 @@ const LEGL=332.5,rad=Math.PI/180;
 const ankle=ph=>{const h=cr3(HIP,ph)*HS_*rad,k=cr3(KNE,ph)*rad;let ay=LEGL*(Math.cos(h)+Math.cos(h-k))*.985,ax=LEGL*(Math.sin(h)+Math.sin(h-k));
  if(ph%1>.6){const u=(ph%1-.6)/.4;ay-=20*Math.sin(Math.PI*u)}return [ax,ay]};
 const STRIDE=(ankle(0)[0]-ankle(.6)[0])/.6;
-const X1=260,DX=NC*STRIDE*SC3,X0=X1-DX;
+const X1=260,DX=1086,X0=X1-DX;
 window.XD=lt=>X0+DX*wf(lt);
 const dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]);
 const getL=()=>{const M=R3.M;return [dist(M.thigh.top,M.thigh.bot),dist(M.shinNf.top,M.shinNf.bot)]};

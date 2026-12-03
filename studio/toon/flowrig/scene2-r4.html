@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f3e6cf;font-family:'Inter Display','Inter',sans-serif}
+svg{position:absolute;left:0;top:0}
+#cap{position:absolute;left:40px;width:1000px;top:1400px;height:330px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:0 36px;text-align:center}
+#cap span{display:inline-block;font-size:96px;line-height:1.1;font-weight:900;color:#ffd23c;-webkit-text-stroke:18px #2a1a10;paint-order:stroke fill;letter-spacing:0;filter:drop-shadow(0 9px 0 rgba(42,26,16,.6))}
+#badge{position:absolute;left:50%;top:150px;transform:translateX(-50%) rotate(-2deg);background:linear-gradient(#ffe16a,#ffc928);color:#2a1a10;font-weight:900;font-size:60px;padding:14px 50px;border-radius:70px;border:8px solid #2a1a10;white-space:nowrap;box-shadow:0 9px 0 rgba(42,26,16,.55)}
+#bar{position:absolute;left:30px;top:50px;height:14px;background:#ffd23c;width:0;border-radius:8px;border:4px solid #2a1a10;box-sizing:content-box}
+#bar0{position:absolute;left:30px;top:50px;width:1020px;height:14px;border-radius:8px;border:4px solid #2a1a10;background:rgba(42,26,16,.35)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 58%,rgba(40,20,40,.36) 100%);pointer-events:none}
+#capbg{position:absolute;left:0;right:0;top:1300px;height:620px;background:linear-gradient(rgba(30,20,40,0),rgba(30,20,40,.30) 40%,rgba(30,20,40,.42));pointer-events:none}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply}
+</style></head><body><div id="stage"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<svg id="grain" width="1080" height="1920"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 1.4 -.45"/></filter><rect width="1080" height="1920" filter="url(#gn)"/></svg>
+<div id="vig"></div><div id="capbg"></div><div id="bar0"></div><div id="bar"></div><div id="badge"></div><div id="cap"></div></div>
+<script src="../base/engine.js"></script><script src="../base/dave.js"></script><script src="../base/props.js"></script><script src="../base/scenes.js"></script><script src="anim_ns.js"></script><script src="rig3meta.js"></script><script src="rig3.js"></script><script src="timeline3.js"></script><script src="flowdave3.js"></script><script src="flowdave4.js"></script>
+<script>
+window.STORY={"title": "Dave Flow rig - scena 2", "w": 1080, "h": 1920, "fps": 24, "badge": "ICE AGE FUEL", "transition": {"dur": 0.45}, "scenes": [{"dur": 6, "caption": "At Mezhyrich, hearths held burned bone.", "wipe": [470, 1150], "bg": {"type": "dusk"}, "camera": {"x": "=lt<2.9?XD(lt)+190:lerp(XD(2.9)+190,380,EZ.inout(cl((lt-2.9)/1)))", "y": [[0, 900], [2.8, 915], [3.7, 1005], [6, 1012, "soft"]], "z": [[0, 1.0], [2.8, 1.06, "soft"], [3.7, 1.25], [6, 1.32, "soft"]]}, "layers": [{"pf": 0.75, "items": [{"type": "hut", "x": 800, "y": 1110, "s": 1}, {"type": "smoke", "x": 800, "y": 800, "n": 5, "s": 1, "col": "#b7a3bd"}]}, {"pf": 1, "items": [{"type": "ellipse", "cx": 560, "cy": 1230, "rx": 420, "ry": 80, "fill": "#1a1030", "opacity": 0.25}, {"type": "bone", "x": 330, "y": 1300, "rot": 20, "L": 110, "w": 22, "burnt": 1}, {"type": "bone", "x": 780, "y": 1300, "rot": -30, "L": 120, "w": 22, "burnt": 1}, {"type": "bone", "x": 720, "y": 1334, "rot": 60, "L": 90, "w": 20}, {"type": "fireGlow", "x": 560, "y": 1120, "r": 520, "a": 0.9}, {"type": "fire", "x": 560, "y": 1230, "s": 1.05}, {"type": "flowdave4"}]}, {"screen": true, "items": [{"type": "tint", "fill": "#ff8a3a", "opacity": 0.08}, {"type": "snow", "n": 14, "lay": 0, "col": 0.6}, {"type": "snow", "n": 8, "lay": 1, "col": 0.6}]}]}]};
+Short.load(window.STORY);Promise.all([window.WALK4_PRELOAD]).then(()=>{window.READY=true});
+</script>
+</body></html>

@@ -1,4 +1,4 @@
-const FD3={scale:.52,ground:1290};
+const FD3={scale:.47,ground:1290};
 PROPS.flowdave3=(it,ctx)=>{const t=ctx.lt,p=poseAt3(t);
  const r=R3.layout(p,{scale:FD3.scale,x:XD(t),ground:FD3.ground});
  let g=`<ellipse cx="${XD(t)+30}" cy="${FD3.ground+6}" rx="${150}" ry="22" fill="#1a1030" opacity=".35"/>`;
