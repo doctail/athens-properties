@@ -1,0 +1,29 @@
+{
+ "fps": 30,
+ "duration": 23.6,
+ "vo": {"file": "s01.mp3", "src_start": 35.95, "at": 0.75, "src_end": 55.05,
+        "_note": "s01.mp3 from 35.95 s ('But that leaves...') to 'mammoths included.' Word times below = silencedetect on the clip (+0.4 s offset), see NOTE.md"},
+ "words": {
+  "but": 1.06, "noIce": 2.9, "atAll": 3.64, "africa": 4.92, "asia": 5.75, "hadNoIce": 6.73, "sheets": 7.4,
+  "neither": 8.43, "davesPatch": 9.25, "easternEurope": 9.85,
+  "cold": 11.45, "dry": 12.67, "windy": 13.68, "grassland": 14.25,
+  "herds": 15.45, "grazing": 16.1, "animals": 16.75, "mammoths": 17.71, "included": 18.53, "voEnd": 19.1
+ },
+ "walk": [
+  {"id": "w1", "dir": 1, "t0": -1.5, "t1": 18.0, "v": 380, "period": 0.52, "swing": 0.40, "lift": 46,
+   "speed": [[-1.5, 380], [16.75, 380], [17.45, 0]]},
+  {"id": "w2", "dir": -1, "t0": 21.75, "t1": 24.0, "v": 560, "period": 0.36, "swing": 0.29, "lift": 52,
+   "speed": [[21.75, 0], [22.05, 560], [24.0, 560]]}
+ ],
+ "ev": {
+  "hook": 0.0, "title": 0.15, "iceTrace": 1.1, "noIceHatch": 2.4, "noIceLabel": 2.9,
+  "pullOut": 4.0, "stampAfrica": 4.95, "stampAsia": 5.8, "labelsWide": 6.6,
+  "pushIn": 8.1, "patchCircle": 9.2, "patchLabel": 9.5,
+  "dive": 10.55, "cut": 11.05,
+  "listIn": 11.2, "cold": 11.6, "dry": 12.7, "windy": 13.7, "gust": 13.6, "grassland": 14.3,
+  "herdIn": 15.2, "bigIn": 16.0, "daveStop": 17.45, "bigStop": 17.6, "trunkTap": 17.95,
+  "anticip": 18.15, "jump": 18.27, "land": 18.72, "stamp": 18.55,
+  "insetIn": 19.15, "phoneUp": 20.25, "flash": 20.75, "photoIn": 21.0, "trumpet": 21.25,
+  "turn": 21.55, "exit": 21.75, "end": 23.6
+ }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "dave-vox",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.293",
+    "@remotion/renderer": "4.0.293",
+    "@remotion/bundler": "4.0.293",
+    "remotion": "4.0.293",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}
