@@ -1,0 +1,210 @@
+{
+ "K": 2,
+ "PAD_T": 520,
+ "PAD_B": 520,
+ "shots": {
+  "s002": {
+   "src": 2,
+   "far": {
+    "src": "far.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 2752,
+    "h": 2576
+   },
+   "mid": {
+    "src": "mid.webp",
+    "x": 0,
+    "y": 1091,
+    "w": 2752,
+    "h": 1485
+   },
+   "near": {
+    "src": "near.webp",
+    "x": 0,
+    "y": 1937,
+    "w": 2752,
+    "h": 639
+   },
+   "dave": {
+    "src": "dave.webp",
+    "x": 1213,
+    "y": 1089,
+    "w": 338,
+    "h": 826
+   }
+  },
+  "s001": {
+   "src": 1,
+   "far": {
+    "src": "far.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 2752,
+    "h": 2576
+   },
+   "mid": {
+    "src": "mid.webp",
+    "x": 0,
+    "y": 1331,
+    "w": 2752,
+    "h": 1245
+   },
+   "near": {
+    "src": "near.webp",
+    "x": 0,
+    "y": 1885,
+    "w": 2752,
+    "h": 691
+   },
+   "dave": {
+    "src": "dave.webp",
+    "x": 419,
+    "y": 875,
+    "w": 644,
+    "h": 974
+   },
+   "face_blink": {
+    "frames": [
+     "face_blink0.webp",
+     "face_blink1.webp",
+     "face_blink2.webp"
+    ],
+    "x": 716,
+    "y": 1012,
+    "w": 128,
+    "h": 62
+   }
+  },
+  "s003": {
+   "src": 3,
+   "far": {
+    "src": "far.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 2752,
+    "h": 2576
+   },
+   "mid": {
+    "src": "mid.webp",
+    "x": 0,
+    "y": 1331,
+    "w": 2752,
+    "h": 1245
+   },
+   "near": {
+    "src": "near.webp",
+    "x": 0,
+    "y": 1917,
+    "w": 2752,
+    "h": 659
+   },
+   "dave": {
+    "src": "dave.webp",
+    "x": 885,
+    "y": 841,
+    "w": 834,
+    "h": 1048
+   },
+   "coat": {
+    "src": "coat.webp",
+    "x": 1737,
+    "y": 741,
+    "w": 676,
+    "h": 628
+   }
+  },
+  "s004": {
+   "src": 4,
+   "far": {
+    "src": "far.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 2752,
+    "h": 2576
+   },
+   "mid": {
+    "src": "mid.webp",
+    "x": 0,
+    "y": 1351,
+    "w": 2752,
+    "h": 1225
+   },
+   "near": {
+    "src": "near.webp",
+    "x": 0,
+    "y": 2001,
+    "w": 2752,
+    "h": 575
+   },
+   "dave": {
+    "src": "dave.webp",
+    "x": 603,
+    "y": 575,
+    "w": 1554,
+    "h": 1481
+   },
+   "face_blink": {
+    "frames": [
+     "face_blink0.webp",
+     "face_blink1.webp",
+     "face_blink2.webp"
+    ],
+    "x": 1128,
+    "y": 1090,
+    "w": 502,
+    "h": 160
+   },
+   "mouth_chatter": {
+    "frames": [
+     "mouth_chat0.webp",
+     "mouth_chat4.webp",
+     "mouth_chat7.webp",
+     "mouth_chat10.webp"
+    ],
+    "x": 1170,
+    "y": 1430,
+    "w": 430,
+    "h": 184
+   }
+  },
+  "s005": {
+   "src": 5,
+   "far": {
+    "src": "far.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 2752,
+    "h": 2576
+   },
+   "mid": {
+    "src": "mid.webp",
+    "x": 0,
+    "y": 1351,
+    "w": 2752,
+    "h": 1225
+   },
+   "near": {
+    "src": "near.webp",
+    "x": 0,
+    "y": 1781,
+    "w": 2752,
+    "h": 795
+   },
+   "coat": {
+    "src": "coat.webp",
+    "x": 509,
+    "y": 771,
+    "w": 880,
+    "h": 911
+   },
+   "dave": {
+    "src": "dave.webp",
+    "x": 1975,
+    "y": 1135,
+    "w": 304,
+    "h": 414
+   }
+  }
+ }
+}
