@@ -58,7 +58,15 @@ Reference = `ref/side.jpg` (side view) and, for faces, `ref/faces.jpg`. All gene
 - This scene used 8 images in the final cut (kit + 5 faces + mammoth + plate) = **96 credits for 21.5 s ≈ 4.5 credits per second** of finished video; with the exploration of this first test (15 images + 1 clip + 1 trim) = 221 credits. A new scene reusing the Dave kit needs only plate + animals: about 24-36 credits.
 - Time (measured with `date`): Remotion render 16:9 21.5 s = 66 s on 4 cores; mix 10 s; prep < 30 s.
 
-## 6. Where a human is still needed
+## 6. OpenMontage (evaluated 2026-12-07, README only; AGPLv3: ideas only, no code copied, no clone)
+
+- **Wav2Lip / MuseTalk / SadTalker: no.** They need model weights from HuggingFace / Google Drive (blocked by the session proxy, verified 403), want a GPU, and are trained on realistic faces: on a flat cartoon with an ink outline they smear the mouth. Our mouth-patch method (gpt-image edit + visemes) is already local, free and on-model.
+- **Kling Lip Sync: no** for this need: paid cloud API with its own key, and it re-renders the whole face (identity drift risk).
+- **HyperFrames "rigged SVG character"**: same idea as our Remotion rig (pose library + timelines); no gain, it would mean a second runtime (Node >= 22) for the same result. Keep Remotion.
+- **Ideas worth taking (no code):** (a) provider selector by score — pick image/video model by cost, quality, availability, and fall back automatically when a host is blocked; (b) **budget cap with per-action approval** — the chain declares the estimated cost of each paid call before running and stops above a ceiling (in our rules: cost declared in one line + LEDGER line, no owner approval needed).
+- Verdict: OpenMontage does NOT solve Dave's lip sync locally for free here; the current method stays. Upgrade path if one day needed: a phoneme aligner (Rhubarb) installed from an allowed host, feeding the same mouth patches.
+
+## 7. Where a human is still needed
 
 - Nobody for this chain. The owner only watches the light version.
 - New poses outside the side-view kit (front view, sitting, holding objects) need a new kit generation + pivots measured once (`rig_prep.py` boxes are per-kit numbers).
