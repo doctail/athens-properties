@@ -1,0 +1,208 @@
+{
+ "started": "2026-12-07T08:42:54Z",
+ "met": {
+  "dept_cc0_with_images": {
+   "American Decorative Arts": 16738,
+   "Ancient West Asian Art": 6371,
+   "Arms and Armor": 9480,
+   "Arts of Africa, Oceania, and the Americas": 11668,
+   "Asian Art": 34248,
+   "The Cloisters": null,
+   "The Costume Institute": 31501,
+   "Drawings and Prints": 100435,
+   "Egyptian Art": 14520,
+   "European Paintings": 2722,
+   "European Sculpture and Decorative Arts": 40923,
+   "Greek and Roman Art": 30639,
+   "Islamic Art": 15232,
+   "The Robert Lehman Collection": 2575,
+   "The Libraries": 860,
+   "Medieval Art": 9536,
+   "Musical Instruments": 4027,
+   "Photographs": 27011,
+   "Modern Art": 13171
+  },
+  "query_cc0": {
+   "Egypt": 21267,
+   "pharaoh": 453,
+   "Greek": 23505,
+   "Roman": 25432,
+   "Neolithic": 148,
+   "Paleolithic": 34,
+   "prehistoric": 215,
+   "Mesopotamia": 2669,
+   "Viking": 60,
+   "medieval": 4646,
+   "knight": 755,
+   "Renaissance": 1897,
+   "samurai": 840,
+   "Aztec": 278,
+   "map": 730,
+   "New York street": 18403,
+   "Paris photograph": 1196
+  },
+  "download_test": {
+   "objectID": 557077,
+   "title": "Scarab of Pharaoh Aya (II)",
+   "date": "ca. 1318–1314 BCE",
+   "isPublicDomain": true,
+   "file": "https://images.metmuseum.org/CRDImages/eg/original/09.180.938_EGDP021074.jpg",
+   "http": 206,
+   "bytes": 65536,
+   "sec": 0.21,
+   "total": "bytes 0-65535/1744625"
+  }
+ },
+ "wellcome": {
+  "works_online": {
+   "plague": 2082,
+   "Egypt": 1641,
+   "ancient Rome": 251,
+   "medieval medicine": 207,
+   "London": 237464,
+   "anatomy": 9112,
+   "prehistoric": 601,
+   "film": 3016
+  },
+  "images": {
+   "plague": 751,
+   "Egypt": 664,
+   "ancient Rome": 39,
+   "medieval medicine": 25,
+   "London": 30115,
+   "anatomy": 4246,
+   "prehistoric": 18,
+   "film": 60
+  },
+  "video_works_online(workType=f)": 0,
+  "download_test": {
+   "id": "rc5t6f2g",
+   "license": "pdm",
+   "file": "https://iiif.wellcomecollection.org/image/V0030463/full/800,/0/default.jpg",
+   "http": 200,
+   "bytes": 127907,
+   "sec": 0.5,
+   "final_host": "iiif.wellcomecollection.org"
+  }
+ },
+ "internet_archive": {
+  "prelinger_total": 10580,
+  "prelinger_public_domain_mark": 1876,
+  "movies_publicdomain_licenseurl": 458739,
+  "feature_films": 30747,
+  "newsandpublicaffairs": 3605599,
+  "by_decade_movies_pd": {
+   "1890": 385,
+   "1900": 887,
+   "1910": 1122,
+   "1920": 2246,
+   "1930": 4571,
+   "1940": 7655,
+   "1950": 4639,
+   "1960": 3798,
+   "1970": 3474
+  },
+  "city_prelinger": {
+   "New York": 1285,
+   "San Francisco": 1172,
+   "Chicago": 289,
+   "Los Angeles": 395,
+   "Detroit": 309,
+   "Pittsburgh": 163,
+   "Paris": 83,
+   "London": 100
+  },
+  "topic_movies": {
+   "egypt pyramids": 434,
+   "ice age": 3405,
+   "roman empire": 2497,
+   "medieval": 5896,
+   "world war": 80221
+  },
+  "download_test": {
+   "identifier": "AboutBan1935",
+   "license": "http://creativecommons.org/licenses/publicdomain/",
+   "file": "AboutBan1935.mp4",
+   "http": 0,
+   "bytes": 114,
+   "sec": 0.47,
+   "final_url_host": "archive.org",
+   "err": "<urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+   "servers": [
+    "dn600301.us.archive.org",
+    null
+   ]
+  }
+ },
+ "david_rumsey": {
+  "search_total": {
+   "New York": "19546",
+   "Paris": "24346",
+   "London": "27155",
+   "Rome": "4092",
+   "Athens": "608",
+   "Pittsburgh": "1190",
+   "ancient world": "8425",
+   "Egypt": "4953"
+  },
+  "sample_keys": [
+   "totalResults",
+   "iiifCollection",
+   "collections",
+   "session",
+   "institutionName",
+   "results",
+   "facets"
+  ],
+  "sample": {
+   "displayName": "Text: \"The Effect of Boston's Great Conflagration in New York\" Boston's Burned District. New York Herald, Tuesday, November 12, 1872 - Triple Sheet.",
+   "urlSize2": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/222/16725002.jpg",
+   "urlSize4": "https://media.davidrumsey.com/MediaManager/srvr?mediafile=/Size4/RUMSEY~8~1/222/16725002.jpg",
+   "iiifManifest": "https://www.davidrumsey.com/luna/servlet/iiif/m/RUMSEY~8~1~374842~90141239/manifest"
+  },
+  "download_test": {
+   "file": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/222/16725002.jpg",
+   "http": 206,
+   "bytes": 65536,
+   "sec": 0.17,
+   "err": null
+  }
+ },
+ "commons": {
+  "filetype:video Paris 1900": {
+   "http": 200,
+   "totalhits": 80,
+   "first": "File:1900 - The Paris Exposition Universelle.webm"
+  },
+  "filetype:video \"New York\" 1900s": {
+   "http": 200,
+   "totalhits": 2,
+   "first": "File:Funeral of Hiram Cronk.ogv"
+  },
+  "filetype:video incategory:\"Films of the 1900s\"": {
+   "http": 200,
+   "totalhits": 0,
+   "first": null
+  },
+  "filetype:bitmap Egyptian pyramids": {
+   "http": 200,
+   "totalhits": 8379,
+   "first": "File:All Gizah Pyramids.jpg"
+  },
+  "filetype:bitmap mammoth": {
+   "http": 200,
+   "totalhits": 16117,
+   "first": "File:God's Filling Station Mammoth, Arizona.jpg"
+  },
+  "filetype:video Battle of the Atlantic": {
+   "http": 200,
+   "totalhits": 9,
+   "first": "File:Battle in Atlantic between British Navy and Bismarck.ogv"
+  },
+  "download_test": {
+   "file": "File:1900 - The Paris Exposition Universelle.webm",
+   "http": 429
+  }
+ },
+ "finished": "2026-12-07T08:43:41Z"
+}

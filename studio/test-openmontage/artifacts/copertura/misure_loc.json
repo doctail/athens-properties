@@ -1,0 +1,214 @@
+{
+ "started": "2026-12-07T08:44:09Z",
+ "loc": {
+  "film_by_decade": {
+   "1890": {
+    "n": 252,
+    "status": 200,
+    "sec": 0.77
+   },
+   "1900": {
+    "n": 451,
+    "status": 200,
+    "sec": 2.9
+   },
+   "1910": {
+    "n": 200,
+    "status": 200,
+    "sec": 3.96
+   },
+   "1920": {
+    "n": 133,
+    "status": 200,
+    "sec": 6.25
+   },
+   "1930": {
+    "n": 1101,
+    "status": 200,
+    "sec": 7.08
+   },
+   "1940": {
+    "n": 31655,
+    "status": 200,
+    "sec": 1.98
+   },
+   "1950": {
+    "n": 14305,
+    "status": 200,
+    "sec": 0.57
+   },
+   "1960": {
+    "n": 20826,
+    "status": 200,
+    "sec": 3.88
+   }
+  },
+  "film_by_city": {
+   "New York": {
+    "n": 354,
+    "status": 200,
+    "sec": 12.05
+   },
+   "San Francisco": {
+    "n": 62,
+    "status": 200,
+    "sec": 2.73
+   },
+   "Chicago": {
+    "n": 23,
+    "status": 200,
+    "sec": 2.77
+   },
+   "Washington": {
+    "n": 704,
+    "status": 200,
+    "sec": 10.26
+   },
+   "Pittsburgh": {
+    "n": 21,
+    "status": 200,
+    "sec": 25.02
+   },
+   "Boston": {
+    "n": 19,
+    "status": 200,
+    "sec": 9.77
+   },
+   "Paris": {
+    "n": 32,
+    "status": 200,
+    "sec": 14.92
+   },
+   "London": {
+    "n": 9,
+    "status": 200,
+    "sec": 1.01
+   },
+   "Rome": {
+    "n": 4,
+    "status": 200,
+    "sec": 19.07
+   },
+   "Athens": {
+    "n": 1,
+    "status": 200,
+    "sec": 17.35
+   }
+  },
+  "photo_by_city": {
+   "New York": {
+    "n": 155307,
+    "status": 200,
+    "sec": 1.78
+   },
+   "San Francisco": {
+    "n": 11797,
+    "status": 200,
+    "sec": 0.91
+   },
+   "Chicago": {
+    "n": 22811,
+    "status": 200,
+    "sec": 3.78
+   },
+   "Washington": {
+    "n": 1150444,
+    "status": 200,
+    "sec": 2.99
+   },
+   "Pittsburgh": {
+    "n": 4536,
+    "status": 200,
+    "sec": 13.83
+   },
+   "Boston": {
+    "n": 13767,
+    "status": 200,
+    "sec": 14.94
+   },
+   "Paris": {
+    "n": 13879,
+    "status": 200,
+    "sec": 8.49
+   },
+   "London": {
+    "n": 15445,
+    "status": 200,
+    "sec": 2.36
+   },
+   "Rome": {
+    "n": 4354,
+    "status": 200,
+    "sec": 4.51
+   },
+   "Athens": {
+    "n": 1483,
+    "status": 200,
+    "sec": 9.5
+   }
+  },
+  "map_by_city": {
+   "New York": {
+    "n": 3079,
+    "status": 200,
+    "sec": 9.02
+   },
+   "San Francisco": {
+    "n": 98,
+    "status": 200,
+    "sec": 1.42
+   },
+   "Chicago": {
+    "n": 433,
+    "status": 200,
+    "sec": 7.06
+   },
+   "Washington": {
+    "n": 24984,
+    "status": 200,
+    "sec": 2.59
+   },
+   "Pittsburgh": {
+    "n": 65,
+    "status": 200,
+    "sec": 3.66
+   },
+   "Boston": {
+    "n": null,
+    "status": 0,
+    "sec": 45.09
+   },
+   "Paris": {
+    "n": 709,
+    "status": 200,
+    "sec": 7.33
+   },
+   "London": {
+    "n": 1245,
+    "status": 200,
+    "sec": 1.99
+   },
+   "Rome": {
+    "n": 72,
+    "status": 200,
+    "sec": 8.37
+   },
+   "Athens": {
+    "n": 49,
+    "status": 200,
+    "sec": 9.59
+   }
+  },
+  "download_test": {
+   "item": "http://www.loc.gov/item/2017604961/",
+   "title": "Madison Square, New York",
+   "rights": null,
+   "file": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00045642/00045642.mp4",
+   "http": 206,
+   "bytes": 65536,
+   "sec": 0.23,
+   "total_size": null
+  }
+ },
+ "finished": "2026-12-07T08:49:15Z"
+}

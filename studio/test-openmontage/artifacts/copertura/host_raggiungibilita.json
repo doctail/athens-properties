@@ -1,0 +1,23 @@
+{
+ "misurato": "2026-12-07 08:41-08:57 UTC, curl con Range 0-2047 o 0-65535, nessuna chiave",
+ "ok_api_e_file": {
+  "www.loc.gov": "API JSON ok ma lenta (3,9-5,1 s per query)",
+  "tile.loc.gov": "mp4 e jpg 206 in 0,23-0,51 s",
+  "collectionapi.metmuseum.org": "search su /v1.1, objects e departments su /v1 (v1.1/objects = 404)",
+  "images.metmuseum.org": "206, 0,21 s (originale 1,7 MB)",
+  "api.wellcomecollection.org": "ok 0,5 s",
+  "iiif.wellcomecollection.org": "jpg 800px 200 in 0,5 s",
+  "www.davidrumsey.com": "API luna ok; IIIF fino a 3000 px ok (2196x3000, 715 KB)",
+  "images.unsplash.com": "206 (API api.unsplash.com richiede chiave)"
+ },
+ "solo_metadati": {
+  "archive.org": "advancedsearch/metadata/services/img ok; file reindirizzati a dnNNNNNN.us.archive.org e iaNNN.us.archive.org: 403 proxy; iiif.archive.org: 403 proxy",
+  "commons.wikimedia.org": "429 envoy (retry-after 11 s); ok con 1 query ogni ~12 s; download Special:FilePath -> 429"
+ },
+ "bloccati_dal_proxy_403": ["images-api.nasa.gov", "images-assets.nasa.gov", "api.europeana.eu", "api.si.edu", "ids.si.edu", "data.rijksmuseum.nl", "www.rijksmuseum.nl", "www.bl.uk", "api.bl.uk", "catalog.archives.gov", "www.flickr.com", "api.flickr.com", "media.davidrumsey.com", "dn600301.us.archive.org (e tutti i nodi dn*/ia*)", "iiif.archive.org", "api.artic.edu", "www.artic.edu", "openaccess-api.clevelandart.org", "api.vam.ac.uk", "www.nga.gov", "collections.louvre.fr"],
+ "bloccati_dal_sito": {
+  "gallica.bnf.fr": "403 pagina Cloudflare 'Attention Required' (anti-bot, non il proxy)",
+  "api.openverse.org": "429 anonimo, 'available in 28967 seconds' (~8 h)"
+ },
+ "serve_chiave": {"api.pexels.com": "401", "pixabay.com/api": "400 senza key", "freesound.org/apiv2": "401", "api.unsplash.com": "chiave"}
+}

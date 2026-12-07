@@ -1,0 +1,570 @@
+{
+ "ice_age_dave": {
+  "met": {
+   "total": 34,
+   "items": [
+    {
+     "id": 573090,
+     "title": "Denticulated Tool",
+     "date": "ca. 240,000–40,000 B.C.",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/06.322.34_EGDP013190.jpg"
+    },
+    {
+     "id": 573092,
+     "title": "Retouched Levallois Point",
+     "date": "ca. 240,000–40,000 B.C.",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/06.322.37_EGDP013217.jpg"
+    },
+    {
+     "id": 552165,
+     "title": "Levallois Core",
+     "date": "ca. 90,000–35,000 B.C.",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/vs06.322.57.jpg"
+    }
+   ]
+  },
+  "met_mammoth": {
+   "total": 38,
+   "items": [
+    {
+     "id": 754794,
+     "title": null,
+     "date": null,
+     "cc0": null,
+     "img": null
+    },
+    {
+     "id": 264950,
+     "title": "Mammoth Grove Hotel",
+     "date": "ca. 1872, printed ca. 1876",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ph/original/DP152232.jpg"
+    },
+    {
+     "id": 261106,
+     "title": "Mammoth Hot Springs, Pulpit Terraces",
+     "date": "ca. 1883",
+     "cc0": false,
+     "img": ""
+    }
+   ]
+  },
+  "wellcome": {
+   "total": 8,
+   "items": [
+    {
+     "id": "tr9e694m",
+     "title": "Image of a mammoth carved onto an elephant's tusk",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0072215/info.json"
+    },
+    {
+     "id": "t4appv5p",
+     "title": "Wellingtonia or mammoth tree (Sequoiadendron giganteum (Lindley) Bucholz) towering above surrounding forest and person at its base. Coloured lithograph after W.P. Blake, c.1857.",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/V0043057/info.json"
+    },
+    {
+     "id": "baq9d4t8",
+     "title": "[Leaflet detailing the \"Life and history of the great Irish Giant, Patrick O'Brien, his mammoth bride, Christianna, the great German Giantess and their infant son\" at Barnard's Amphitheatre, Portsmouth, 31 January 1887].",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/b28549673_EPH_499B_20_0002.jp2/info.json"
+    }
+   ]
+  },
+  "ia": {
+   "total": 309,
+   "items": [
+    {
+     "identifier": "Intolerance",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "Intolerance",
+     "year": 1916
+    },
+    {
+     "identifier": "TheYesterdayMachine1963",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "The Yesterday Machine (1963)"
+    },
+    {
+     "identifier": "parole_inc",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "Parole Inc",
+     "year": 1948
+    }
+   ],
+   "note": "file su dnXXX.archive.org: bloccato dal proxy"
+  },
+  "loc_photos": {
+   "total": 10,
+   "items": [
+    {
+     "id": "http://www.loc.gov/item/95512262/",
+     "title": "The American juggernaut Everything noble, patriotic, and progressive is crushed beneath the remorseless tread of that mammoth monster of corruption, cruelty, and fraud, the vampire rings of capital /",
+     "date": "1873-01-01"
+    },
+    {
+     "id": "http://www.loc.gov/item/2012643323/",
+     "title": "Item: New find of well preserved fossil",
+     "date": "1994"
+    },
+    {
+     "id": "http://www.loc.gov/item/2010717770/",
+     "title": "Museum of Ancient History, Berlin",
+     "date": "1917"
+    }
+   ]
+  }
+ },
+ "egypt_superpower": {
+  "met": {
+   "total": 250,
+   "items": [
+    {
+     "id": 557077,
+     "title": "Scarab of Pharaoh Aya (II)",
+     "date": "ca. 1318–1314 BCE",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/09.180.938_EGDP021074.jpg"
+    },
+    {
+     "id": 544849,
+     "title": "The Female Pharaoh Hatshepsut",
+     "date": "ca. 1473–1458 BCE",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/DT534.jpg"
+    },
+    {
+     "id": 545221,
+     "title": "Scarab Inscribed for Pharaoh Aya (I)",
+     "date": "ca. 1700–1676 B.C.",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/LC-22_1_325_EGDP024429.jpg"
+    }
+   ]
+  },
+  "met_ramesses": {
+   "total": 260,
+   "items": [
+    {
+     "id": 560044,
+     "title": "Scarab of Ramesses II",
+     "date": "ca. 1300–1080 BCE",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/30.8.625_EGDP016865.jpg"
+    },
+    {
+     "id": 548358,
+     "title": "Relief of Ramesses IX",
+     "date": "ca. 1137–1118 BCE",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/LC-59_51a_ b_EGDP032128.jpg"
+    },
+    {
+     "id": 545924,
+     "title": "Shabti of Ramesses VI",
+     "date": "ca. 1154–1146 BCE",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/eg/original/LC-66_99_57_EGDP030041.jpg"
+    }
+   ]
+  },
+  "wellcome": {
+   "total": 55,
+   "items": [
+    {
+     "id": "p2v2x462",
+     "title": "Ancient Memphis, Egypt",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0089697/info.json"
+    },
+    {
+     "id": "vx6zjjax",
+     "title": "Egypt: the ruins of a building in ancient Roman style. Coloured etching, 17--.",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/b3185610x_0001.jp2/info.json"
+    },
+    {
+     "id": "bqanntg9",
+     "title": "Ruins of Erment, ancient Hermontis, Egypt. Coloured lithograph by Louis Haghe after David Roberts, 1848.",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/V0049357/info.json"
+    }
+   ]
+  },
+  "loc_photos": {
+   "total": 107,
+   "items": [
+    {
+     "id": "http://www.loc.gov/item/ihas.200155065/",
+     "title": "[Ragheb Moftah standing in front of pyramids in Giza, ca. 1940s]",
+     "date": "1940"
+    },
+    {
+     "id": "http://www.loc.gov/item/2016887869/",
+     "title": "[Great Pyramids, Egypt]",
+     "date": "1936-01-01"
+    },
+    {
+     "id": "http://www.loc.gov/item/95502862/",
+     "title": "Four pyramids of Gizeh, Egypt",
+     "date": "1906-01-01"
+    }
+   ]
+  },
+  "loc_film": {
+   "total": 6,
+   "items": [
+    {
+     "id": "http://www.loc.gov/item/00694136/",
+     "title": "Princess Ali",
+     "date": "1895",
+     "rights": null,
+     "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00180343/00180343.mp4",
+     "duration_s": "22.383991"
+    },
+    {
+     "id": "http://www.loc.gov/item/90716856/",
+     "title": "From the manger to the cross, or, Jesus of Nazareth",
+     "date": "1919",
+     "rights": null
+    },
+    {
+     "id": "http://www.loc.gov/item/mp73112700/",
+     "title": "Napoleon",
+     "date": "1909",
+     "rights": null,
+     "mp4": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00013313/00013313.mp4",
+     "duration_s": "896.085333"
+    }
+   ]
+  },
+  "rumsey": {
+   "total": "2022",
+   "items": [
+    {
+     "title": "Egypt.",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/166/3247039.jpg"
+    },
+    {
+     "title": "Sheet 152 Luxor",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/179/10285158.jpg"
+    }
+   ],
+   "license": "CC BY-NC-SA 3.0 (credit David Rumsey Map Collection) [Likely]"
+  },
+  "ia": {
+   "total": 385,
+   "items": [
+    {
+     "identifier": "dw_griffith_birth_of_a_nation",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "The Birth of a Nation",
+     "year": 1915
+    },
+    {
+     "identifier": "TheGhoul",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "The Ghoul",
+     "year": 1933
+    },
+    {
+     "identifier": "The_Night_of_Counting_the_Years",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "The Night of Counting the Years",
+     "year": 1969
+    }
+   ],
+   "note": "file su dnXXX.archive.org: bloccato dal proxy"
+  }
+ },
+ "black_death": {
+  "met": {
+   "total": 4625,
+   "items": [
+    {
+     "id": 943458,
+     "title": "Plague of Gnats",
+     "date": "ca. 1975",
+     "cc0": false,
+     "img": ""
+    },
+    {
+     "id": 437803,
+     "title": "Saint Thecla Praying for the Plague-Stricken",
+     "date": "1758–59",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ep/original/DT11803.jpg"
+    },
+    {
+     "id": 12166,
+     "title": "The Plague of Ashod (from Scrapbook)",
+     "date": "ca. 1874–80",
+     "cc0": false,
+     "img": ""
+    }
+   ]
+  },
+  "met_danse": {
+   "total": 5245,
+   "items": [
+    {
+     "id": 334871,
+     "title": "The Dance of Death",
+     "date": "16th century",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/dp/original/DP803425.jpg"
+    },
+    {
+     "id": 361653,
+     "title": "Queen, from \"Dance of Death\"",
+     "date": "[1651] late 18th century printing",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/dp/original/DP822837.jpg"
+    },
+    {
+     "id": 361656,
+     "title": "Bishop, from \"Dance of Death\"",
+     "date": "[1651] late 18th century printing",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/dp/original/DP822833.jpg"
+    }
+   ]
+  },
+  "wellcome": {
+   "total": 751,
+   "items": [
+    {
+     "id": "r9r3ppmt",
+     "title": "Bombay plague epidemic, 1896-1897: interior of a temporary hospital for plague victims. Photograph.",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0034493/info.json"
+    },
+    {
+     "id": "zj3n5brt",
+     "title": "Bombay plague epidemic, 1896-1897: interior of a temporary hospital for plague victims. Photograph.",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/b1539282x_539282i.JP2/info.json"
+    },
+    {
+     "id": "rc5t6f2g",
+     "title": "Bombay plague epidemic, 1896-1897: inoculation against plague. Photograph attributed to Clifton & Co.",
+     "license": "pdm",
+     "iiif": "https://iiif.wellcomecollection.org/image/V0030463/info.json"
+    }
+   ]
+  },
+  "rumsey": {
+   "total": "8",
+   "items": [
+    {
+     "title": "Carta General del Oceìano Atlaìntico Septentrional : que comprende desde el Equador hasta 58° de latitud norte y entre l",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/222/18012000.jpg"
+    },
+    {
+     "title": "Deutschland von Rudolf von Habsburg bis Maximilian I, 1275-1495.",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/D0118/2600007.jpg"
+    }
+   ],
+   "license": "CC BY-NC-SA 3.0 (credit David Rumsey Map Collection) [Likely]"
+  }
+ },
+ "napoleon_grand_army": {
+  "met": {
+   "total": 649,
+   "items": [
+    {
+     "id": 283247,
+     "title": "Oscar Wilde",
+     "date": "1882",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ph/original/DP136272.jpg"
+    },
+    {
+     "id": 285691,
+     "title": "Oscar Wilde",
+     "date": "1882",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ph/original/DP312880.jpg"
+    },
+    {
+     "id": 285692,
+     "title": "[Advertisement for Sarony's Photographic Studies]",
+     "date": "1880s",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ph/original/DP281340.jpg"
+    }
+   ]
+  },
+  "met_retreat": {
+   "total": 543,
+   "items": [
+    {
+     "id": 186741,
+     "title": "Retreat from Moscow, 1812",
+     "date": "19th century",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/es/original/30689.jpg"
+    },
+    {
+     "id": 19309,
+     "title": "Return from Moscow",
+     "date": "1918",
+     "cc0": false,
+     "img": ""
+    },
+    {
+     "id": 206321,
+     "title": "Triptych with the Mandylion",
+     "date": "1637",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/es/original/DP-14793-001.jpg"
+    }
+   ]
+  },
+  "wellcome": {
+   "total": 256,
+   "items": [
+    {
+     "id": "vy7asuv3",
+     "title": "Napoleon's tomb",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0046591/info.json"
+    },
+    {
+     "id": "a6xcw6rt",
+     "title": "Napoleon Bonaparte's Toothbrush",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0043865/info.json"
+    },
+    {
+     "id": "dm3b6urv",
+     "title": "Napoleon Bonaparte's Toothbrush",
+     "license": "cc-by",
+     "iiif": "https://iiif.wellcomecollection.org/image/L0043826/info.json"
+    }
+   ]
+  },
+  "loc_prints": {
+   "total": null,
+   "items": []
+  },
+  "rumsey": {
+   "total": "143",
+   "items": [
+    {
+     "title": "Map of part of Russia to illustrate the campaigns of 1812",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/RUMSEY~8~1/179/13200085.jpg"
+    },
+    {
+     "title": "Russia In Europe.",
+     "img_size2": "https://www.davidrumsey.com/rumsey/Size2/D0115/0028008.jpg"
+    }
+   ],
+   "license": "CC BY-NC-SA 3.0 (credit David Rumsey Map Collection) [Likely]"
+  }
+ },
+ "battle_of_atlantic": {
+  "loc_film": {
+   "total": 247,
+   "items": [
+    {
+     "id": "http://www.loc.gov/item/afc2001001.03055/",
+     "title": "Ashton James Garrett Collection",
+     "date": "1943",
+     "rights": null,
+     "mp4": "https://tile.loc.gov/storage-services/service/vhp/0030/003055/afc2001001_003055_mv0001001_640x480_800.mp4",
+     "duration_s": "3720.092132"
+    },
+    {
+     "id": "http://www.loc.gov/item/afc2001001.19986/",
+     "title": "Elden Chancer Bull Collection",
+     "date": "1944",
+     "rights": null,
+     "mp4": "https://tile.loc.gov/storage-services/service/vhp/0199/019986/afc2001001_019986_mv0002001_640x480_800.mp4",
+     "duration_s": "1705.216000"
+    },
+    {
+     "id": "http://www.loc.gov/item/afc2001001.68635/",
+     "title": "Leslie Herman Boland Collection",
+     "date": "1943",
+     "rights": null,
+     "mp4": "https://tile.loc.gov/storage-services/service/vhp/0686/068635/afc2001001_068635_mv0001001_640x480_800.mp4",
+     "duration_s": "3293.634444"
+    }
+   ]
+  },
+  "ia": {
+   "total": 334,
+   "items": [
+    {
+     "identifier": "gov.archives.arc.2871",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/zero/1.0/",
+     "title": "EXPANSION TO AIR POWER",
+     "year": 1944
+    },
+    {
+     "identifier": "Conquerb1943",
+     "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+     "title": "Conquer by the Clock",
+     "year": 1943
+    },
+    {
+     "identifier": "49thParallel",
+     "title": "49th Parallel",
+     "year": 1942
+    }
+   ],
+   "note": "file su dnXXX.archive.org: bloccato dal proxy"
+  },
+  "loc_photos": {
+   "total": 13,
+   "items": [
+    {
+     "id": "http://www.loc.gov/item/2024665929/",
+     "title": "Atlantic convoy",
+     "date": "1942"
+    },
+    {
+     "id": "http://www.loc.gov/item/2017824659/",
+     "title": "Atlantic convoy",
+     "date": "1942-01-01"
+    },
+    {
+     "id": "http://www.loc.gov/item/2017877198/",
+     "title": "Convoy crossing the Atlantic",
+     "date": "1942-01-01"
+    }
+   ]
+  },
+  "met": {
+   "total": 1334,
+   "items": [
+    {
+     "id": 12442,
+     "title": "Truck Convoy",
+     "date": "1918",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/ad/original/APS155.jpg"
+    },
+    {
+     "id": 343316,
+     "title": "A Military Convoy Surprised by an Explosion",
+     "date": "ca. 1790–1800",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/dp/original/DP820046.jpg"
+    },
+    {
+     "id": 336719,
+     "title": "A Roman Army on the March - Troop Convoy",
+     "date": "1540–45",
+     "cc0": true,
+     "img": "https://images.metmuseum.org/CRDImages/dp/original/DP855399.jpg"
+    }
+   ]
+  }
+ }
+}
