@@ -1,0 +1,161 @@
+{
+ "file": "renders/coming_in_1080x1920.mp4",
+ "info": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 11.0,
+  "channels": 2,
+  "sample_rate": 48000,
+  "width": 1080,
+  "height": 1920,
+  "fps": 24.0,
+  "frames": 264,
+  "codec": "h264"
+ },
+ "blank_frames": [],
+ "flashes": [],
+ "frozen": [],
+ "low_motion": [],
+ "cuts": [],
+ "shots": [
+  [
+   0,
+   263
+  ]
+ ],
+ "look_hints": [
+  {
+   "frame": 0,
+   "tonal_range": 204.5,
+   "flat_fill": 0.071,
+   "saturation": 0.553
+  },
+  {
+   "frame": 24,
+   "tonal_range": 205.0,
+   "flat_fill": 0.07,
+   "saturation": 0.553
+  },
+  {
+   "frame": 48,
+   "tonal_range": 213.2,
+   "flat_fill": 0.074,
+   "saturation": 0.555
+  },
+  {
+   "frame": 72,
+   "tonal_range": 207.4,
+   "flat_fill": 0.074,
+   "saturation": 0.565
+  },
+  {
+   "frame": 96,
+   "tonal_range": 211.8,
+   "flat_fill": 0.041,
+   "saturation": 0.586
+  },
+  {
+   "frame": 120,
+   "tonal_range": 211.1,
+   "flat_fill": 0.042,
+   "saturation": 0.585
+  },
+  {
+   "frame": 143,
+   "tonal_range": 209.8,
+   "flat_fill": 0.042,
+   "saturation": 0.584
+  },
+  {
+   "frame": 167,
+   "tonal_range": 222.5,
+   "flat_fill": 0.046,
+   "saturation": 0.562
+  },
+  {
+   "frame": 191,
+   "tonal_range": 226.5,
+   "flat_fill": 0.049,
+   "saturation": 0.556
+  },
+  {
+   "frame": 215,
+   "tonal_range": 226.9,
+   "flat_fill": 0.048,
+   "saturation": 0.556
+  },
+  {
+   "frame": 239,
+   "tonal_range": 227.2,
+   "flat_fill": 0.047,
+   "saturation": 0.556
+  },
+  {
+   "frame": 263,
+   "tonal_range": 227.5,
+   "flat_fill": 0.049,
+   "saturation": 0.556
+  }
+ ],
+ "sound": {
+  "present": true,
+  "peak_db": -2.6,
+  "loudness_lufs": -14.0,
+  "silent_start_s": 0.0,
+  "silent_end_s": 0.0,
+  "silent_stretches": [],
+  "clipped_samples": 0,
+  "hits": [
+   {
+    "name": "whoosh camera move",
+    "frame": 6.0,
+    "sound_apart_frames": -5.9,
+    "ok": false
+   },
+   {
+    "name": "buzz",
+    "frame": 126.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "buzz",
+    "frame": 138.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "pop surprise",
+    "frame": 146.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "pop word",
+    "frame": 157.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "pop word",
+    "frame": 166.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "tick blink",
+    "frame": 205.0,
+    "sound_apart_frames": 1.9,
+    "ok": false
+   },
+   {
+    "name": "tick blink",
+    "frame": 241.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   }
+  ]
+ },
+ "problems": [],
+ "failed": []
+}

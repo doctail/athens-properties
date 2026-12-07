@@ -280,7 +280,7 @@ cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.2
 SUBJ = Vector((0.1, 0.0, 1.62))
 P0, T0 = Vector((1.5, -9.0, 7.4)), Vector((-5.0, 80.0, 12.0))     # high, looking at the sun and the valley
 P1, T1 = Vector((1.5, -5.0, 3.3)), Vector((-0.15, 0.6, 1.10))      # down at the roof, medium-wide on the hammock
-P2 = Vector((0.85, -3.05, 2.55))                                   # slow push in to a medium shot of the pilot
+P2 = Vector((0.80, -3.45, 2.62))                                   # slow push in to a medium shot of the pilot
 
 
 def cam_at(f):
@@ -289,7 +289,7 @@ def cam_at(f):
     b = TL.inout((t - 3.6) / 7.4)            # push 3.6-11 s, overlaps the crane so the camera never stops
     arc = math.sin(math.pi * a) * Vector((0.5, 0.0, 0.4))   # arc, not a straight line
     pos = P0.lerp(P1, a) + (P2 - P1) * b + arc
-    tgt = T0.lerp(T1, 1 - (1 - TL.clamp(t / 4.0)) ** 2.2) + Vector((0.30, -0.25, 0.12)) * b
+    tgt = T0.lerp(T1, 1 - (1 - TL.clamp(t / 4.0)) ** 2.2) + Vector((0.04, -0.25, 0.12)) * b
     return pos, tgt
 
 

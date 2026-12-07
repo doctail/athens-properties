@@ -1,0 +1,17 @@
+FILE       coming_in_1080x1920.mp4: 1080x1920, 24 fps, 264 frames, 11.00 s
+BLANK      none
+FLASHES    none
+FROZEN     none
+LOW MOTION none
+CUTS       0 cuts, 1 shots, average shot 11.00 s (shortest 11.00, longest 11.00)
+           cut frames: none
+MOTION     average change per frame 2.11 (0 = still, above 3 = busy), busiest f76
+LOOK HINTS tonal range 212 of 255 (under about 110 on most frames often means flat light); 5% of the frame is perfectly flat fill (over about 35% often means no texture)
+           these are hints. Look at the sheet before deciding.
+SOUND      present, loudness -14.0 LUFS (about -14 is the usual target), peak -2.6 dB
+HITS       6 of 8 actions have a sound attack within 1.5 frames
+           ! f6 whoosh camera move: nearest attack is -5.9 frames away
+           ! f205 tick blink: nearest attack is +1.9 frames away
+           (a whoosh peaks on its frame but starts earlier, and a riser ends on its frame: judge those by eye in the table)
+
+RESULT     nothing broken was found. Now look at the sheet and the frames around each action.
