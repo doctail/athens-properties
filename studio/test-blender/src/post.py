@@ -37,7 +37,7 @@ for im in WIMG: xs.append(x); x += im.width + space
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.45) / (H / 2)) ** 2)
 vig = np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6
-burn = np.stack([1 - 0.30 * vig, 1 - 0.48 * vig, 1 - 0.55 * vig], -1)   # edges go warm-dark, not grey
+burn = np.stack([1 - 0.22 * vig, 1 - 0.32 * vig, 1 - 0.36 * vig], -1)   # edges go warm-dark, not grey
 
 
 def frame(f):
@@ -54,9 +54,9 @@ def frame(f):
     a = np.asarray(im).astype(np.float32) / 255
     # bloom from the bright sky/sun
     lum = a.mean(-1, keepdims=True)
-    br = np.clip((a - 0.78) / 0.22, 0, 1) * (lum > 0.7)
+    br = np.clip((a - 0.86) / 0.14, 0, 1) * (lum > 0.8)
     bl = Image.fromarray((br * 255).astype(np.uint8)).resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6 * k + 2)).resize((W, H), Image.BILINEAR)
-    a = a + 0.35 * np.asarray(bl).astype(np.float32) / 255 * np.array([1.0, 0.85, 0.65])
+    a = a + 0.16 * np.asarray(bl).astype(np.float32) / 255 * np.array([1.0, 0.85, 0.65])
     a = a * burn
     rng = np.random.default_rng(f)
     a = a + rng.normal(0, 0.012, (H, W, 1)).astype(np.float32)

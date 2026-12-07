@@ -25,9 +25,11 @@ s = character.png(scale=100 / 1300); p = Image.new('RGB', s.size, BG); p.paste(s
 r1 = ref.resize((300, 208)); bd.paste(r1, (20, 860)); r2 = ref.resize((100, 69)); bd.paste(r2, (340, 860)); dr.text((460, 880), '<- reference at same sizes', fill='#aaa', font=f)
 # expressions strip
 ex = [dict(eyes='closed', mouth='o'), dict(eyes='half', mouth='line'), dict(eyes='open', mouth='O', look=(0, -4)), dict(eyes='wide', mouth='line', look=(6, -6))]
-for i, kw in enumerate(ex):
+for i, kw in enumerate(ex[:3] if len(sys.argv) > 3 else ex):
     e = character.png(scale=0.26, **kw).crop((0, 0, 220, 170)); p = Image.new('RGB', e.size, BG); p.paste(e, (0, 0), e); bd.paste(p, (830 + i * 230, 640))
 dr.text((830, 610), 'expressions', fill='white', font=fb)
+if len(sys.argv) > 3:
+    ctx = Image.open(sys.argv[3]).convert('RGB'); ctx.thumbnail((420, 420)); bd.paste(ctx, (1460, 620)); dr.text((1460, 590), 'in the 3D scene', fill='white', font=fb)
 y = 840
 for t in notes:
     dr.text((830, y), '- ' + t, fill='white', font=f); y += 34

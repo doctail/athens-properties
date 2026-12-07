@@ -165,7 +165,7 @@ mp = bpy.data.materials.new('pilot'); mp.use_nodes = True; nt = mp.node_tree; nt
 img = bpy.data.images.load(os.path.join(os.path.abspath(A.chars), 'c_0001.png')); img.source = 'SEQUENCE'
 tx = nt.nodes.new('ShaderNodeTexImage'); tx.image = img; tx.interpolation = 'Cubic'
 tx.image_user.frame_duration = TL.FRAMES; tx.image_user.frame_start = 1; tx.image_user.frame_offset = 0; tx.image_user.use_auto_refresh = True
-tint = nt.nodes.new('ShaderNodeMixRGB'); tint.blend_type = 'MULTIPLY'; tint.inputs['Fac'].default_value = 1.0; tint.inputs['Color2'].default_value = (1.0, 0.90, 0.80, 1)
+tint = nt.nodes.new('ShaderNodeMixRGB'); tint.blend_type = 'MULTIPLY'; tint.inputs['Fac'].default_value = 1.0; tint.inputs['Color2'].default_value = (1.0, 0.87, 0.74, 1)
 em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0
 trn = nt.nodes.new('ShaderNodeBsdfTransparent'); mix = nt.nodes.new('ShaderNodeMixShader'); o_ = nt.nodes.new('ShaderNodeOutputMaterial')
 nt.links.new(tx.outputs['Color'], tint.inputs['Color1']); nt.links.new(tint.outputs['Color'], em.inputs['Color'])
@@ -278,18 +278,18 @@ bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
 cam.data.lens = 30; cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 36
 cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.2
 SUBJ = Vector((0.1, 0.0, 1.62))
-P0, T0 = Vector((1.6, -10.5, 9.0)), Vector((-6.0, 80.0, 14.0))     # high, looking at the sun and the valley
-P1, T1 = Vector((1.7, -5.6, 3.4)), Vector((-0.25, 0.6, 1.15))      # down at the roof, framing the hammock
-P2 = Vector((1.45, -4.85, 3.05))                                   # slow push after the crane
+P0, T0 = Vector((1.5, -9.0, 7.4)), Vector((-5.0, 80.0, 12.0))     # high, looking at the sun and the valley
+P1, T1 = Vector((1.5, -5.0, 3.3)), Vector((-0.15, 0.6, 1.10))      # down at the roof, medium-wide on the hammock
+P2 = Vector((0.85, -3.05, 2.55))                                   # slow push in to a medium shot of the pilot
 
 
 def cam_at(f):
     t = (f - 1) / TL.FPS
-    a = TL.inout(t / 6.0)                  # crane 0-6 s
-    b = TL.inout((t - 4.5) / 6.5)          # push 4.5-11 s, overlaps so the camera never stops
-    arc = math.sin(math.pi * a) * Vector((0.6, 0.0, 0.5))   # arc, not a straight line
+    a = 1 - (1 - TL.clamp(t / 4.6)) ** 2.4   # crane 0-4.6 s: already moving on frame 1 (hook), lands softly
+    b = TL.inout((t - 3.6) / 7.4)            # push 3.6-11 s, overlaps the crane so the camera never stops
+    arc = math.sin(math.pi * a) * Vector((0.5, 0.0, 0.4))   # arc, not a straight line
     pos = P0.lerp(P1, a) + (P2 - P1) * b + arc
-    tgt = T0.lerp(T1, TL.inout(min(1, t / 5.2)))
+    tgt = T0.lerp(T1, 1 - (1 - TL.clamp(t / 4.0)) ** 2.2) + Vector((0.30, -0.25, 0.12)) * b
     return pos, tgt
 
 
@@ -314,7 +314,7 @@ for o in (cam, swing):
 
 # soft front key from the upper left: casts the pilot's shadow onto the far side of the sling (contact with the cloth)
 bpy.ops.object.light_add(type='AREA', location=(-2.2, -3.6, 4.6)); key = bpy.context.object
-key.data.energy = 260; key.data.size = 1.2; key.data.color = lin('#FFC9A0')
+key.data.energy = 420; key.data.size = 0.9; key.data.color = lin('#FFC9A0')
 key.rotation_euler = (Vector((0.1, 0.2, 1.4)) - key.location).to_track_quat('-Z', 'Y').to_euler()
 
 if A.charpass:  # crisp pilot layer at full size: only the billboard, the hammock cuts it (holdout), alpha out

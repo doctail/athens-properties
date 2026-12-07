@@ -169,7 +169,7 @@ def legs(wag=0.0):
 def boot(x, y, ang):
     d = ('M-26,-38 C-8,-52 20,-50 30,-34 L38,-8 C66,-8 86,6 84,24 C82,38 66,42 44,42 L-20,42 C-38,42 -42,24 -38,4 Z')
     sh = 'M-34,26 L82,26 C80,38 66,42 44,42 L-20,42 C-32,42 -38,36 -34,26 Z'
-    return (f'<g transform="translate({x} {y}) rotate({ang})">' + _p(d, C['boot']) +
+    return (f'<g transform="translate({x} {y}) rotate({ang}) scale(1.18)">' + _p(d, C['boot']) +
             f'<path d="{sh}" fill="{C["boot_sh"]}" stroke="{INK}" stroke-width="{LW}" stroke-linejoin="round"/>'
             f'<path d="M-6,-30 L4,-2" stroke="{C["cap_hi"]}" stroke-width="6" stroke-linecap="round" opacity="0.8"/></g>')
 
