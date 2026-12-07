@@ -1,0 +1,5 @@
+project/out/
+project/node_modules
+project/public/bg/
+project/public/mam/
+project/public/rig/

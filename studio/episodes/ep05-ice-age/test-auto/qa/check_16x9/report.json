@@ -1,0 +1,413 @@
+{
+ "file": "../dave_auto_16x9.mp4",
+ "info": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 21.5,
+  "channels": 2,
+  "sample_rate": 48000,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frames": 645,
+  "codec": "h264"
+ },
+ "blank_frames": [],
+ "flashes": [],
+ "frozen": [],
+ "low_motion": [],
+ "cuts": [
+  481
+ ],
+ "shots": [
+  [
+   0,
+   480
+  ],
+  [
+   481,
+   644
+  ]
+ ],
+ "look_hints": [
+  {
+   "frame": 0,
+   "tonal_range": 172.6,
+   "flat_fill": 0.0,
+   "saturation": 0.165
+  },
+  {
+   "frame": 59,
+   "tonal_range": 141.8,
+   "flat_fill": 0.0,
+   "saturation": 0.157
+  },
+  {
+   "frame": 117,
+   "tonal_range": 143.5,
+   "flat_fill": 0.0,
+   "saturation": 0.161
+  },
+  {
+   "frame": 176,
+   "tonal_range": 137.6,
+   "flat_fill": 0.0,
+   "saturation": 0.157
+  },
+  {
+   "frame": 234,
+   "tonal_range": 137.5,
+   "flat_fill": 0.0,
+   "saturation": 0.155
+  },
+  {
+   "frame": 293,
+   "tonal_range": 145.4,
+   "flat_fill": 0.0,
+   "saturation": 0.16
+  },
+  {
+   "frame": 351,
+   "tonal_range": 177.1,
+   "flat_fill": 0.0,
+   "saturation": 0.237
+  },
+  {
+   "frame": 410,
+   "tonal_range": 201.5,
+   "flat_fill": 0.0,
+   "saturation": 0.267
+  },
+  {
+   "frame": 468,
+   "tonal_range": 191.0,
+   "flat_fill": 0.0,
+   "saturation": 0.275
+  },
+  {
+   "frame": 527,
+   "tonal_range": 197.4,
+   "flat_fill": 0.0,
+   "saturation": 0.241
+  },
+  {
+   "frame": 585,
+   "tonal_range": 191.6,
+   "flat_fill": 0.0,
+   "saturation": 0.271
+  },
+  {
+   "frame": 644,
+   "tonal_range": 193.9,
+   "flat_fill": 0.0,
+   "saturation": 0.291
+  }
+ ],
+ "sound": {
+  "present": true,
+  "peak_db": -0.8,
+  "loudness_lufs": -14.1,
+  "silent_start_s": 0.0,
+  "silent_end_s": 0.0,
+  "silent_stretches": [],
+  "clipped_samples": 0,
+  "hits": [
+   {
+    "name": "slip",
+    "frame": 6.0,
+    "sound_apart_frames": 1.8,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 9.0,
+    "sound_apart_frames": -1.2,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 27.0,
+    "sound_apart_frames": -2.0,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 45.0,
+    "sound_apart_frames": -5.1,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 63.0,
+    "sound_apart_frames": 4.5,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 81.0,
+    "sound_apart_frames": -2.7,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 99.0,
+    "sound_apart_frames": 0.8,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 117.0,
+    "sound_apart_frames": -0.9,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 135.0,
+    "sound_apart_frames": 1.2,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 153.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 171.0,
+    "sound_apart_frames": 4.1,
+    "ok": false
+   },
+   {
+    "name": "check",
+    "frame": 172.0,
+    "sound_apart_frames": 3.1,
+    "ok": false
+   },
+   {
+    "name": "check",
+    "frame": 207.0,
+    "sound_apart_frames": 1.1,
+    "ok": true
+   },
+   {
+    "name": "check",
+    "frame": 242.0,
+    "sound_apart_frames": -2.2,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 277.0,
+    "sound_apart_frames": 0.8,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 283.0,
+    "sound_apart_frames": -0.3,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 289.0,
+    "sound_apart_frames": 0.4,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 295.0,
+    "sound_apart_frames": -5.6,
+    "ok": false
+   },
+   {
+    "name": "thump",
+    "frame": 296.0,
+    "sound_apart_frames": -6.6,
+    "ok": false
+   },
+   {
+    "name": "thump",
+    "frame": 303.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 310.0,
+    "sound_apart_frames": -0.3,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 313.0,
+    "sound_apart_frames": -3.3,
+    "ok": false
+   },
+   {
+    "name": "thump",
+    "frame": 316.0,
+    "sound_apart_frames": 0.4,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 323.0,
+    "sound_apart_frames": 0.2,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 330.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 331.0,
+    "sound_apart_frames": -1.1,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 337.0,
+    "sound_apart_frames": -0.4,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 344.0,
+    "sound_apart_frames": -0.6,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 349.0,
+    "sound_apart_frames": 1.1,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 350.0,
+    "sound_apart_frames": 0.1,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 357.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "thump",
+    "frame": 364.0,
+    "sound_apart_frames": -0.3,
+    "ok": true
+   },
+   {
+    "name": "bubble",
+    "frame": 366.0,
+    "sound_apart_frames": -2.3,
+    "ok": false
+   },
+   {
+    "name": "stamp",
+    "frame": 483.0,
+    "sound_apart_frames": -2.7,
+    "ok": false
+   },
+   {
+    "name": "trumpet",
+    "frame": 501.0,
+    "sound_apart_frames": -2.5,
+    "ok": false
+   },
+   {
+    "name": "jump",
+    "frame": 510.0,
+    "sound_apart_frames": -11.5,
+    "ok": false
+   },
+   {
+    "name": "land",
+    "frame": 522.0,
+    "sound_apart_frames": 12.4,
+    "ok": false
+   },
+   {
+    "name": "turn",
+    "frame": 528.0,
+    "sound_apart_frames": 6.4,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 543.0,
+    "sound_apart_frames": -3.0,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 554.0,
+    "sound_apart_frames": -0.3,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 565.0,
+    "sound_apart_frames": -3.0,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 575.0,
+    "sound_apart_frames": 0.4,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 586.0,
+    "sound_apart_frames": -0.2,
+    "ok": true
+   },
+   {
+    "name": "slip",
+    "frame": 588.0,
+    "sound_apart_frames": -2.2,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 597.0,
+    "sound_apart_frames": 2.9,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 608.0,
+    "sound_apart_frames": -0.5,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 619.0,
+    "sound_apart_frames": -4.1,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 629.0,
+    "sound_apart_frames": 0.3,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 640.0,
+    "sound_apart_frames": 0.1,
+    "ok": true
+   }
+  ]
+ },
+ "problems": [],
+ "failed": []
+}

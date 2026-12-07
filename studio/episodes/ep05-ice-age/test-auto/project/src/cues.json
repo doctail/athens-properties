@@ -1,0 +1,170 @@
+{
+ "fps": 30,
+ "duration": 21.5,
+ "vo": [
+  {
+   "file": "n1.mp3",
+   "role": "narrator",
+   "at": 0.5
+  },
+  {
+   "file": "d1.mp3",
+   "role": "dave",
+   "at": 12.2
+  },
+  {
+   "file": "n2.mp3",
+   "role": "narrator",
+   "at": 15.5
+  },
+  {
+   "file": "d2.mp3",
+   "role": "dave",
+   "at": 17.1
+  }
+ ],
+ "words": {
+  "twenty": 0.61,
+  "patch": 2.6,
+  "steppe": 4.3,
+  "cold": 5.73,
+  "dry": 6.91,
+  "windy": 8.07,
+  "herds": 9.39,
+  "grazing": 10.3,
+  "okay": 12.2,
+  "big": 12.98,
+  "elephant": 13.5,
+  "totally": 14.16,
+  "mammoths": 15.5,
+  "included": 16.0,
+  "nope1": 17.1,
+  "nope2": 17.44,
+  "nope3": 18.17,
+  "nope4": 18.72
+ },
+ "walk": [
+  {
+   "id": "w1",
+   "dir": 1,
+   "t0": -1.5,
+   "t1": 5.9,
+   "v": 480,
+   "period": 0.6,
+   "swing": 0.4,
+   "lift": 70,
+   "speed": [
+    [
+     -1.5,
+     480
+    ],
+    [
+     4.85,
+     480
+    ],
+    [
+     5.45,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "w1b",
+   "dir": 1,
+   "t0": 8.75,
+   "t1": 11.9,
+   "v": 480,
+   "period": 0.6,
+   "swing": 0.4,
+   "lift": 70,
+   "speed": [
+    [
+     8.75,
+     0
+    ],
+    [
+     9.05,
+     480
+    ],
+    [
+     10.75,
+     480
+    ],
+    [
+     11.35,
+     0
+    ]
+   ],
+   "init": [
+    0,
+    81
+   ]
+  },
+  {
+   "id": "w2",
+   "dir": -1,
+   "t0": 17.75,
+   "t1": 21.5,
+   "v": 1500,
+   "period": 0.36,
+   "swing": 0.27,
+   "lift": 95,
+   "speed": [
+    [
+     17.75,
+     0
+    ],
+    [
+     18.05,
+     1500
+    ],
+    [
+     21.5,
+     1500
+    ]
+   ]
+  }
+ ],
+ "dave": {
+  "x0": 149,
+  "y": 990,
+  "scale": 0.21,
+  "w2x": null
+ },
+ "mam": {
+  "y": 965,
+  "scale": 0.58,
+  "x0": 2500,
+  "x1": 1650,
+  "t0": 9.2,
+  "t1": 11.9,
+  "period": 0.9
+ },
+ "ev": {
+  "title": 0.2,
+  "titleOut": 3.6,
+  "patchNote": 2.5,
+  "steppeNote": 4.2,
+  "listIn": 5.4,
+  "gust": 7.9,
+  "listOut": 9.2,
+  "herdNote": 9.6,
+  "mamStop": 11.9,
+  "daveStop": 11.35,
+  "look": 11.5,
+  "bubble1": 12.2,
+  "bubble1Out": 15.2,
+  "stamp": 16.0,
+  "trumpet": 16.7,
+  "scared": 16.85,
+  "jump": 17.0,
+  "land": 17.4,
+  "turn": 17.6,
+  "bubble2": 17.1,
+  "bubble2Out": 19.4,
+  "camHold": 18.6,
+  "endSlip": 19.6,
+  "end": 21.5,
+  "daveStop1": 5.45
+ }
+}
