@@ -1,0 +1,23 @@
+{
+ "prompt": "Make a short history video about San Francisco before and after the 1906 earthquake, using only real public-domain footage.",
+ "title": "San Francisco Had 60 Seconds",
+ "facts": [
+  {"claim": "Quake struck 5:12 a.m., April 18, 1906", "label": "Certain"},
+  {"claim": "Shaking lasted under a minute (about 45-60 s)", "label": "Likely"},
+  {"claim": "City of about 400,000 people", "label": "Likely"},
+  {"claim": "'A Trip Down Market Street' filmed days before the quake", "label": "Likely"},
+  {"claim": "Broken gas and water mains; fires burned about three days", "label": "Certain"},
+  {"claim": "About 28,000 buildings destroyed", "label": "Certain"},
+  {"claim": "Army troops brought supplies; refugee tent camps in parks", "label": "Certain"},
+  {"claim": "1915 Panama-Pacific International Exposition celebrated the rebuilt city", "label": "Certain"}
+ ],
+ "lines": [
+  {"text": "April eighteenth, nineteen oh six. Five twelve in the morning.", "shot": "s1"},
+  {"text": "Days earlier, a camera rode a cable car down Market Street, through a booming city of four hundred thousand people.", "shot": "s2"},
+  {"text": "Then the San Andreas Fault slipped. The shaking lasted less than a minute.", "shot": "s3"},
+  {"text": "Broken gas lines started fires. Broken water mains left nothing to fight them with.", "shot": "s4"},
+  {"text": "For three days the city burned. About twenty eight thousand buildings were gone.", "shot": "s5"},
+  {"text": "Army mule trains hauled in supplies. Families lived in tents and ate in the street.", "shot": "s6"},
+  {"text": "But the steel kept rising. Nine years later, San Francisco threw a world's fair to prove it was back.", "shot": "s7"}
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "loc": {
+  "ok": true,
+  "err": "",
+  "n": null,
+  "keys": [
+   "output_dir",
+   "clips_downloaded",
+   "clips_reused",
+   "total_clips",
+   "per_source_counts",
+   "queries_run",
+   "resolved_sources",
+   "clips"
+  ]
+ },
+ "archive_org": {
+  "ok": true,
+  "err": "",
+  "n": null,
+  "keys": [
+   "output_dir",
+   "clips_downloaded",
+   "clips_reused",
+   "total_clips",
+   "per_source_counts",
+   "queries_run",
+   "resolved_sources",
+   "clips"
+  ]
+ },
+ "wikimedia": {
+  "ok": true,
+  "err": "",
+  "n": null,
+  "keys": [
+   "output_dir",
+   "clips_downloaded",
+   "clips_reused",
+   "total_clips",
+   "per_source_counts",
+   "queries_run",
+   "resolved_sources",
+   "clips"
+  ]
+ },
+ "nasa": {
+  "ok": true,
+  "err": "",
+  "n": null,
+  "keys": [
+   "output_dir",
+   "clips_downloaded",
+   "clips_reused",
+   "total_clips",
+   "per_source_counts",
+   "queries_run",
+   "resolved_sources",
+   "clips"
+  ]
+ },
+ "nara": {
+  "ok": false,
+  "err": "Requested sources unavailable: nara. Available: coverr, archive_org, openverse, wikimedia, nasa, loc.",
+  "n": null,
+  "keys": []
+ },
+ "openverse": {
+  "ok": true,
+  "err": "",
+  "n": null,
+  "keys": [
+   "output_dir",
+   "clips_downloaded",
+   "clips_reused",
+   "total_clips",
+   "per_source_counts",
+   "queries_run",
+   "resolved_sources",
+   "clips"
+  ]
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "pipeline": "clip-factory (OpenMontage v2.0 manifest), stages run by the agent",
+ "source": {
+  "title": "Origins of the Military-Industrial Complex (Daniel Else, CRS, Library of Congress Kluge Center, 2017-09-21)",
+  "url": "https://www.loc.gov/item/2021690613/",
+  "used_range_s": [
+   0,
+   840
+  ],
+  "rights_note": "LOC webcast; speaker is a federal (CRS) employee. Internal test only, not for publication."
+ },
+ "brief": {
+  "clip_count": 3,
+  "platform": "YouTube Shorts / Reels / TikTok",
+  "aspect": "9:16",
+  "target_len_s": [
+   40,
+   60
+  ],
+  "criteria": [
+   "hook",
+   "coherence",
+   "value",
+   "energy",
+   "platform_fit"
+  ]
+ },
+ "ranking_model": "agent scoring 1-5 per criterion on the local transcript (parakeet), standalone test applied",
+ "candidate_clips": [
+  {
+   "id": "smithson",
+   "in": 481.35,
+   "out": 538.8,
+   "hook": "A wealthy British chemist inadvertently threw a constitutional hand grenade.",
+   "scores": {
+    "hook": 5,
+    "coherence": 5,
+    "value": 4,
+    "energy": 4,
+    "platform_fit": 4
+   },
+   "total": 22,
+   "selected": true,
+   "standalone_fix": "in-point moved past 'In the middle of all this' (dangling reference)",
+   "hook_card": "A CONSTITUTIONAL HAND GRENADE"
+  },
+  {
+   "id": "bush",
+   "in": 336.4,
+   "out": 386.2,
+   "hook": "Vannevar rhymes with achiever, or in his case, perhaps overachiever.",
+   "scores": {
+    "hook": 4,
+    "coherence": 4,
+    "value": 4,
+    "energy": 3,
+    "platform_fit": 4
+   },
+   "total": 19,
+   "selected": true,
+   "hook_card": "MEET THE OVERACHIEVER"
+  },
+  {
+   "id": "science_business",
+   "in": 418.8,
+   "out": 479.9,
+   "hook": "Government support for science was not always taken for granted.",
+   "scores": {
+    "hook": 3,
+    "coherence": 4,
+    "value": 5,
+    "energy": 3,
+    "platform_fit": 3
+   },
+   "total": 18,
+   "selected": true,
+   "hook_card": "SCIENCE HAD TO BE GOOD FOR BUSINESS"
+  },
+  {
+   "id": "civil_war_inventors",
+   "in": 599.4,
+   "out": 653.5,
+   "hook": "All manner of inventors flocked to the Capitol...",
+   "scores": {
+    "hook": 4,
+    "coherence": 3,
+    "value": 4,
+    "energy": 3,
+    "platform_fit": 3
+   },
+   "total": 17,
+   "selected": false,
+   "reject_reason": "ends mid-list of names (Bache/Agassiz/Davis), payoff after 653 s, too long"
+  },
+  {
+   "id": "intro",
+   "in": 0.6,
+   "out": 120,
+   "scores": {
+    "hook": 1,
+    "coherence": 2,
+    "value": 1,
+    "energy": 2,
+    "platform_fit": 1
+   },
+   "total": 7,
+   "selected": false,
+   "reject_reason": "host introduction, thanks, no standalone point"
+  }
+ ],
+ "selected_clip_ids": [
+  "smithson",
+  "bush",
+  "science_business"
+ ]
+}

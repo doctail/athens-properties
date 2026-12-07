@@ -1,0 +1,140 @@
+{
+ "clip1_smithson": {
+  "cut": [
+   true,
+   null
+  ],
+  "faces": [
+   true,
+   null,
+   286,
+   "opencv_haar"
+  ],
+  "reframe": [
+   true,
+   null,
+   {
+    "method": "face_tracked"
+   }
+  ],
+  "captions": [
+   true,
+   null,
+   "remotion"
+  ],
+  "probe": [
+   true,
+   null,
+   {
+    "operation": "probe",
+    "input": "/home/user/athens-properties/studio/test-openmontage/clips/clip1_smithson.mp4",
+    "duration": 57.514667,
+    "file_size_mb": 44.4,
+    "has_audio": true,
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuvj420p",
+    "video_codec": "h264",
+    "frame_rate": "30/1",
+    "audio_codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "validation_issues": [],
+    "validation_passed": true
+   }
+  ],
+  "wall_s": 180.4
+ },
+ "clip2_bush": {
+  "cut": [
+   true,
+   null
+  ],
+  "faces": [
+   true,
+   null,
+   297,
+   "opencv_haar"
+  ],
+  "reframe": [
+   true,
+   null,
+   {
+    "method": "face_tracked"
+   }
+  ],
+  "captions": [
+   true,
+   null,
+   "remotion"
+  ],
+  "probe": [
+   true,
+   null,
+   {
+    "operation": "probe",
+    "input": "/home/user/athens-properties/studio/test-openmontage/clips/clip2_bush.mp4",
+    "duration": 49.877333,
+    "file_size_mb": 35.1,
+    "has_audio": true,
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuvj420p",
+    "video_codec": "h264",
+    "frame_rate": "30/1",
+    "audio_codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "validation_issues": [],
+    "validation_passed": true
+   }
+  ],
+  "wall_s": 154.5
+ },
+ "clip3_science_business": {
+  "cut": [
+   true,
+   null
+  ],
+  "faces": [
+   true,
+   null,
+   256,
+   "opencv_haar"
+  ],
+  "reframe": [
+   true,
+   null,
+   {
+    "method": "face_tracked"
+   }
+  ],
+  "captions": [
+   true,
+   null,
+   "remotion"
+  ],
+  "probe": [
+   true,
+   null,
+   {
+    "operation": "probe",
+    "input": "/home/user/athens-properties/studio/test-openmontage/clips/clip3_science_business.mp4",
+    "duration": 61.184,
+    "file_size_mb": 41.2,
+    "has_audio": true,
+    "width": 1080,
+    "height": 1920,
+    "pixel_format": "yuvj420p",
+    "video_codec": "h264",
+    "frame_rate": "30/1",
+    "audio_codec": "aac",
+    "sample_rate": "48000",
+    "channels": 2,
+    "validation_issues": [],
+    "validation_passed": true
+   }
+  ],
+  "wall_s": 183.1
+ }
+}

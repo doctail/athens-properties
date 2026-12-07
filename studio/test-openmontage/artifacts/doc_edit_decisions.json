@@ -1,0 +1,92 @@
+{
+ "version": "1.0",
+ "render_runtime": "ffmpeg",
+ "renderer_family": "documentary-montage",
+ "cuts": [
+  {
+   "id": "s1",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694408.mp4",
+   "in_seconds": 30.0,
+   "out_seconds": 35.0,
+   "reason": "hook: Market Street 1906 from the cable car"
+  },
+  {
+   "id": "s2a",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694408.mp4",
+   "in_seconds": 140.0,
+   "out_seconds": 143.3,
+   "reason": "cable car crossing, crowd"
+  },
+  {
+   "id": "s2b",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694408.mp4",
+   "in_seconds": 290.0,
+   "out_seconds": 293.3,
+   "reason": "Market Street traffic, Ferry Building"
+  },
+  {
+   "id": "s3",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694426.mp4",
+   "in_seconds": 16.0,
+   "out_seconds": 21.0,
+   "reason": "quake: collapsed gas works"
+  },
+  {
+   "id": "s4",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694425.mp4",
+   "in_seconds": 124.0,
+   "out_seconds": 129.5,
+   "reason": "fire: burning walls, smoke"
+  },
+  {
+   "id": "s5a",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694433.mp4",
+   "in_seconds": 50.0,
+   "out_seconds": 52.5,
+   "reason": "ruins, standing columns"
+  },
+  {
+   "id": "s5b",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694433.mp4",
+   "in_seconds": 76.0,
+   "out_seconds": 78.4,
+   "reason": "ruins, broken arches"
+  },
+  {
+   "id": "s6a",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694429.mp4",
+   "in_seconds": 70.0,
+   "out_seconds": 72.8,
+   "reason": "army mule train with supplies"
+  },
+  {
+   "id": "s6b",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694433.mp4",
+   "in_seconds": 398.0,
+   "out_seconds": 400.8,
+   "reason": "tent camp in a park"
+  },
+  {
+   "id": "s7",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694426.mp4",
+   "in_seconds": 74.0,
+   "out_seconds": 80.3,
+   "reason": "new steel frames rising over the ruins"
+  },
+  {
+   "id": "s8",
+   "source": "/tmp/claude-0/s/384565725617/scratchpad/om/doc/loc/00694408.mp4",
+   "in_seconds": 470.0,
+   "out_seconds": 473.6,
+   "reason": "end card background: Ferry Building"
+  }
+ ],
+ "metadata": {
+  "compose_target": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 24,
+   "fit": "cover"
+  }
+ }
+}
