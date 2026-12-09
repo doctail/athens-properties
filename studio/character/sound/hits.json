@@ -1,0 +1,115 @@
+{
+ "fps": 24,
+ "frames": 264,
+ "hits": [
+  {
+   "frame": 141,
+   "name": "whoosh plane",
+   "gain": -6
+  },
+  {
+   "frame": 140,
+   "name": "pop word",
+   "gain": -6
+  },
+  {
+   "frame": 165,
+   "name": "bonk"
+  },
+  {
+   "frame": 168,
+   "name": "whoosh turn",
+   "gain": -10
+  },
+  {
+   "frame": 211,
+   "name": "stinger",
+   "gain": -4
+  },
+  {
+   "frame": 216,
+   "name": "pop word",
+   "gain": -4
+  },
+  {
+   "frame": 0,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 8,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 16,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 24,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 32,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 40,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 48,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 56,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 64,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 72,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 80,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 88,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 96,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 104,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 112,
+   "name": "step",
+   "gain": -12
+  },
+  {
+   "frame": 120,
+   "name": "step",
+   "gain": -12
+  }
+ ]
+}
