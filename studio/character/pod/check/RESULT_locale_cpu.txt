@@ -1,0 +1,13 @@
+GPU: nessuna (CPU)
+dispositivo Cycles: CPU
+QUICK: 0 (240 fotogrammi)
+qualita: 216x384 samples=8 volume=1
+tempo installazione: 0 s
+tempo sprite: 17 s
+tempo costruzione scena: 9.8 s
+secondi per fotogramma: mediana 1.80, min 0.75, max 2.62
+tempo totale di render: 408.9 s (fase render completa 421 s)
+tempo post+suono+mux: 14 s
+tempo totale: 453 s
+file: /tmp/claude-0/s/384565725617/scratchpad/full10/nico_reel_1080x1920.mp4 (2.60 MB)
+audio: -14.0 LUFS

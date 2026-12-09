@@ -26,3 +26,7 @@ Personaggio e nicchia sono lavori separati: Nico non e' legato a nessun canale, 
 
 ## Tempi misurati (CPU locale)
 - Sprite SVG 264 fotogrammi: 31 s. Mondo 576x1024 12 spp: ~10.5 s/fotogramma. Pipeline completa (sprite, mondo, passata Nico 1080x1920, post, suono, master): 3590 s.
+
+## Reel 10 s "DO NOT PRESS" con le dinamiche SEGMENT ZERO (09/12/2026)
+- Codice `src/reel_*.py` (timeline, sprite, scena Blender, post, suono), pod in `pod/` (`pod_run.sh`, `POD_GO.md`), voce Piper in `pod/assets/` (rifare con `pod/make_voice.py`).
+- 10 inquadrature con camera sempre in moto, controllo automatico `pod/camera_check.py` (camera ferma, Nico tagliato, testo nel mondo sotto i sottotitoli). Fogli locali in `pod/check/`.

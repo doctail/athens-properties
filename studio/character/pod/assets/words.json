@@ -1,0 +1,159 @@
+{
+ "text": "This button has one rule: do not press it. Nico pressed it. Silence. Then the whole park exploded in confetti. He's visitor number one million!",
+ "voice": "en_US-ryan-high.onnx",
+ "length_scale": 0.95,
+ "lead_s": 0.12,
+ "duration_s": 8.603,
+ "words": [
+  {
+   "w": "This",
+   "key": "this",
+   "t": 0.12,
+   "end": 0.36
+  },
+  {
+   "w": "button",
+   "key": "button",
+   "t": 0.36,
+   "end": 0.68
+  },
+  {
+   "w": "has",
+   "key": "has",
+   "t": 0.68,
+   "end": 0.84
+  },
+  {
+   "w": "one",
+   "key": "one",
+   "t": 0.84,
+   "end": 1.0
+  },
+  {
+   "w": "rule",
+   "key": "rule",
+   "t": 1.0,
+   "end": 1.56
+  },
+  {
+   "w": "do",
+   "key": "do",
+   "t": 1.56,
+   "end": 1.72
+  },
+  {
+   "w": "not",
+   "key": "not",
+   "t": 1.72,
+   "end": 1.88
+  },
+  {
+   "w": "press",
+   "key": "press",
+   "t": 1.88,
+   "end": 2.12
+  },
+  {
+   "w": "it",
+   "key": "it",
+   "t": 2.12,
+   "end": 2.44
+  },
+  {
+   "w": "Nico",
+   "key": "nico",
+   "t": 2.44,
+   "end": 2.92
+  },
+  {
+   "w": "pressed",
+   "key": "pressed",
+   "t": 2.92,
+   "end": 3.24
+  },
+  {
+   "w": "it",
+   "key": "it2",
+   "t": 3.24,
+   "end": 3.56
+  },
+  {
+   "w": "Silence",
+   "key": "silence",
+   "t": 3.56,
+   "end": 4.74
+  },
+  {
+   "w": "Then",
+   "key": "then",
+   "t": 4.74,
+   "end": 4.98
+  },
+  {
+   "w": "the",
+   "key": "the",
+   "t": 4.98,
+   "end": 5.06
+  },
+  {
+   "w": "whole",
+   "key": "whole",
+   "t": 5.06,
+   "end": 5.3
+  },
+  {
+   "w": "park",
+   "key": "park",
+   "t": 5.3,
+   "end": 5.62
+  },
+  {
+   "w": "exploded",
+   "key": "exploded",
+   "t": 5.62,
+   "end": 6.1
+  },
+  {
+   "w": "in",
+   "key": "in",
+   "t": 6.1,
+   "end": 6.26
+  },
+  {
+   "w": "confetti",
+   "key": "confetti",
+   "t": 6.26,
+   "end": 6.98
+  },
+  {
+   "w": "He's",
+   "key": "he's",
+   "t": 6.98,
+   "end": 7.3
+  },
+  {
+   "w": "visitor",
+   "key": "visitor",
+   "t": 7.3,
+   "end": 7.62
+  },
+  {
+   "w": "number",
+   "key": "number",
+   "t": 7.62,
+   "end": 7.94
+  },
+  {
+   "w": "one",
+   "key": "one2",
+   "t": 7.94,
+   "end": 8.18
+  },
+  {
+   "w": "million",
+   "key": "million",
+   "t": 8.18,
+   "end": 8.603
+  }
+ ]
+}

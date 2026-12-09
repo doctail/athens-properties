@@ -1,0 +1,13 @@
+S1 macro button + plaque               macro   0.00- 1.35s (1.35s) percorso  0.22 m, moto tot   43.3 gradi, min/fot 0.346, fermi 0
+S2 wide park, Nico walks in            wide    1.35- 2.35s (1.00s) percorso  1.84 m, moto tot   32.6 gradi, min/fot 0.378, fermi 0
+S3 medium Nico eyes the button         medium  2.35- 2.98s (0.63s) percorso  0.88 m, moto tot   53.3 gradi, min/fot 1.212, fermi 0
+S4 POV the press                       pov     2.98- 3.55s (0.57s) percorso  0.15 m, moto tot   40.0 gradi, min/fot 1.500, fermi 0
+S5 eye ECU, silence                    ecu     3.55- 4.68s (1.13s) percorso  0.16 m, moto tot   27.1 gradi, min/fot 0.910, fermi 0
+S6 wide aerial rise                    wide    4.68- 5.44s (0.76s) percorso  5.16 m, moto tot   78.4 gradi, min/fot 0.929, fermi 0
+S7 close low, boom + white flash       close   5.44- 6.25s (0.81s) percorso  0.15 m, moto tot   71.9 gradi, min/fot 0.078, fermi 0
+S8 medium low, confetti jump           medium  6.25- 7.03s (0.78s) percorso  2.27 m, moto tot  176.3 gradi, min/fot 2.927, fermi 0
+S9 board flips: VISITOR #1,000,000     wide    7.03- 8.40s (1.37s) percorso  0.51 m, moto tot   11.2 gradi, min/fot 0.101, fermi 0
+S10 CU cheer                           cu      8.40-10.00s (1.60s) percorso  0.22 m, moto tot   20.0 gradi, min/fot 0.178, fermi 0
+Nico intero nei piani S2/S3/S6/S8/S9: si; testo nel mondo libero dai sottotitoli: si
+sottotitoli: 16 gruppi, max 2 parole; hook entro 2 s: "THIS BUTTON" a 0.12 s
+ESITO: OK
