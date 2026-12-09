@@ -16,7 +16,7 @@ Storia (Dave vs History: sopravvivenza antica/preistorica, outlier Through the A
   Implicazione: il personaggio con voce e copione umano e variazione reale di formato e' un vantaggio, non un rischio.
 - RPM: mediana Education 10,22 USD su 300 canali, mediana tutte le nicchie circa 2,30; Gaming circa 2,05 (AIR Media-Tech). [Certain] [AIR](https://air.io/en/air-data-findings/how-much-does-youtube-really-pay-in-2026-real-rpm-data-from-300-channels). Finanza 12-28 USD: stime vendor, poco affidabili. [Likely]
 
-## Candidate (11)
+## Candidate (12, inclusa Dave da rivalidare)
 
 ### 1. Economia/soldi comici ("perche' costa cosi' tanto", affitti, stipendi, prezzi)
 - Esempi: Middle Class Matt (Now What!?, serie animata dal dic 2024, creatore Adam Lustick, "milioni di views" su piu' piattaforme, fonte secondaria) [Certain sull'esistenza, Likely sui numeri] [Animation Magazine](https://animationmagazine.net/2024/12/now-what-launches-animated-guide-to-hedge-funds-housing-crisis-middle-class-matt), [Bubbleblabber](https://www.bubbleblabber.com/2026/03/middle-class-matt-viral-animation-hits-childcare-crisis/); canali finanza animata piccoli appena nati (898 iscritti, creato 2026) su Social Blade [Certain, ma e' un solo dato] .
@@ -79,6 +79,13 @@ Storia (Dave vs History: sopravvivenza antica/preistorica, outlier Through the A
 ### 11. Contenuti per bambini (filastrocche, Cocomelon, Pencilmation)
 - Pencilmation (20,4M) e Cocomelon dimostrano il valore di un cast ricorrente [Certain], ma "made for kids" ha RPM basso e il proprietario ha gia' scartato le filastrocche. Scartata.
 
+### 12. Dave vs History: sopravvivenza umana nel passato (DA RIVALIDARE, alla pari delle altre)
+- Stato: validata il 9/11 con vidIQ (40 crediti, Nodum `CH Dave/research/niche-validation-2026-11-09` e `CH Dave/CARD Dave`). Dati di allora, non rimisurati: "how long would you survive in every era of earth" circa 131K ricerche/mese, +6864%, concorrenza 38; "how did ancient humans get any privacy" circa 113K/mese, +1855%; "can 2 people really restart humanity" circa 387K/mese, +333%; outlier Through the Ages (3,7K iscritti, video da 690K/583K/168K) e Primordia (358K, 86x). Pubblico soprattutto PK/IN/VN. [Certain, Nodum]
+- Cambiato dal 9/11 (gratis): quasi nulla di verificabile. Depth Theory: Social Blade 31,9K iscritti e 12,99M views, canale creato 18/4/2026; OutlierKit 16,2K e 6,1M (fonti in disaccordo, senza data) [Certain come dato, Likely come ordine di grandezza] [Social Blade](https://socialblade.com/youtube/handle/depththeoryofficial), [OutlierKit](https://outlierkit.com/channel/depththeoryofficial). Una pagina OutlierKit dava "15 iscritti" per un canale "Through the Ages": quasi certamente omonimo sbagliato o dato vecchio, non usabile [Guessing]. Primordia, Archive in Minutes, StickOrbit, Squire Explains: nessun dato trovato. Segnali di saturazione: compaiono altri canali di "storia umana" animata (History of Humankind, Epimetheus, Worlds Before Us, Wild Epochs, PastMorph) trovati solo come nomi, senza numeri [Likely: la nicchia si sta affollando].
+- Rischio: RPM basso (pubblico PK/IN/VN), saturazione crescente, titoli "survive in every era" copiabili; il personaggio nuovo sarebbe un secondo canale in competizione con Dave per la stessa domanda.
+- Fattibilita': gia' provata (stack di Dave).
+- vidIQ deve rimisurare (CARD + nuove): "how long would you survive in every era", "how did ancient humans get privacy", "could 2 people restart humanity", "survive in every era" (volume e trend oggi vs 9/11); nuove: "life 20,000 years ago", "what if you woke up in [anno]", "how did humans survive the ice age"; per i 6 canali di formato: iscritti e views ultimi 28 giorni, outlier recenti, quota di pubblico US/UK/CA/AU rispetto a PK/IN/VN, RPM stimato; numero di canali nuovi dal 9/11 con outlier sulle stesse keyword.
+
 ## Classifica prime 3
 1. **Economia/soldi comici con il personaggio (nicchia 1).** Perche': domanda alta, RPM potenzialmente il piu' alto, formato ripetibile con numeri veri, personaggio che "subisce" i prezzi = comicita' naturale; distinto da Dave e dai canali citta'. Rischio: concorrenza, serve rigore sui dati.
    vidIQ deve misurare: volume e trend delle 3 keyword; outlier (video con views >10x gli iscritti) in canali sotto 50K iscritti; quota di animati vs talking head nella top 20; RPM/earnings stimati (vidiq_earnings_calculate) per finanza; paese del pubblico (US/UK/CA/AU).
@@ -90,3 +97,6 @@ Storia (Dave vs History: sopravvivenza antica/preistorica, outlier Through the A
 ## Decisioni per la chat
 - Per tutte: verificare in vidIQ canali piccoli con crescita recente (non trovati qui) prima di scegliere.
 - Per l'anti-"inauthentic": copione scritto con variazione di struttura, voce coerente, il personaggio con una personalita' ricorrente; mai template identici.
+
+## Nota sulla classifica
+La nicchia 12 (Dave) non e' in classifica per scelta: con i dati gratuiti non si puo' dire se sia migliore o peggiore delle prime 3; va misurata da vidIQ con lo stesso metro (outlier sotto 50K iscritti, RPM stimato, pubblico per paese) e confrontata alla pari.
