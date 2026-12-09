@@ -1,0 +1,1 @@
+bash src/pipeline.sh /tmp/claude-0/s/384565725617/scratchpad/full /tmp/claude-0/s/384565725617/scratchpad/bpyenv/bin/python /tmp/claude-0/s/384565725617/scratchpad/ad/animation-director/scripts/sound_kit.py
