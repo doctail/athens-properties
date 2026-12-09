@@ -16,7 +16,7 @@ for p in frames[:3]:
 last = Image.open(frames[-1]).convert('RGB')
 W, H = last.size
 crop = last.crop((int(W * 0.2), int(H * 0.40), int(W * 0.8), int(H * 0.80)))
-d.text((20, 862), 'Dave @300 px / @100 px (from the frame)', font=FB, fill='white')
+d.text((20, 862), 'Nico @300 px / @100 px (from the frame)', font=FB, fill='white')
 B.paste(crop.resize((300, 200)), (20, 896)); B.paste(crop.resize((100, 67)), (340, 896))
 rc = Image.open(REF).convert('RGB').crop((250, 1100, 900, 1560))
 B.paste(rc.resize((300, 212)), (460, 896)); B.paste(rc.resize((100, 71)), (780, 896)); d.text((460, 1112), 'ref crop @300 / @100', font=FS, fill='#aaa')

@@ -1,0 +1,245 @@
+{
+ "file": "renders/nico_test_1080x1920.mp4",
+ "info": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 11.0,
+  "channels": 2,
+  "sample_rate": 48000,
+  "width": 1080,
+  "height": 1920,
+  "fps": 24.0,
+  "frames": 264,
+  "codec": "h264"
+ },
+ "blank_frames": [],
+ "flashes": [],
+ "frozen": [],
+ "low_motion": [],
+ "cuts": [],
+ "shots": [
+  [
+   0,
+   263
+  ]
+ ],
+ "look_hints": [
+  {
+   "frame": 0,
+   "tonal_range": 214.8,
+   "flat_fill": 0.009,
+   "saturation": 0.437
+  },
+  {
+   "frame": 24,
+   "tonal_range": 218.5,
+   "flat_fill": 0.005,
+   "saturation": 0.446
+  },
+  {
+   "frame": 48,
+   "tonal_range": 218.9,
+   "flat_fill": 0.005,
+   "saturation": 0.437
+  },
+  {
+   "frame": 72,
+   "tonal_range": 217.6,
+   "flat_fill": 0.003,
+   "saturation": 0.418
+  },
+  {
+   "frame": 96,
+   "tonal_range": 218.8,
+   "flat_fill": 0.002,
+   "saturation": 0.424
+  },
+  {
+   "frame": 120,
+   "tonal_range": 217.8,
+   "flat_fill": 0.002,
+   "saturation": 0.43
+  },
+  {
+   "frame": 143,
+   "tonal_range": 219.5,
+   "flat_fill": 0.002,
+   "saturation": 0.427
+  },
+  {
+   "frame": 167,
+   "tonal_range": 219.0,
+   "flat_fill": 0.001,
+   "saturation": 0.44
+  },
+  {
+   "frame": 191,
+   "tonal_range": 219.7,
+   "flat_fill": 0.0,
+   "saturation": 0.439
+  },
+  {
+   "frame": 215,
+   "tonal_range": 223.9,
+   "flat_fill": 0.0,
+   "saturation": 0.439
+  },
+  {
+   "frame": 239,
+   "tonal_range": 227.6,
+   "flat_fill": 0.005,
+   "saturation": 0.44
+  },
+  {
+   "frame": 263,
+   "tonal_range": 227.6,
+   "flat_fill": 0.006,
+   "saturation": 0.442
+  }
+ ],
+ "sound": {
+  "present": true,
+  "peak_db": -2.6,
+  "loudness_lufs": -15.5,
+  "silent_start_s": 0.0,
+  "silent_end_s": 0.0,
+  "silent_stretches": [],
+  "clipped_samples": 0,
+  "hits": [
+   {
+    "name": "whoosh plane",
+    "frame": 141.0,
+    "sound_apart_frames": -1.1,
+    "ok": true
+   },
+   {
+    "name": "pop word",
+    "frame": 140.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "bonk",
+    "frame": 165.0,
+    "sound_apart_frames": 0.5,
+    "ok": true
+   },
+   {
+    "name": "whoosh turn",
+    "frame": 168.0,
+    "sound_apart_frames": -2.5,
+    "ok": false
+   },
+   {
+    "name": "stinger",
+    "frame": 211.0,
+    "sound_apart_frames": 0.2,
+    "ok": true
+   },
+   {
+    "name": "pop word",
+    "frame": 216.0,
+    "sound_apart_frames": 3.2,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 0.0,
+    "sound_apart_frames": 8.0,
+    "ok": false
+   },
+   {
+    "name": "step",
+    "frame": 8.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 16.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 24.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 32.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 40.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 48.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 56.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 64.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 72.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 80.0,
+    "sound_apart_frames": -0.1,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 88.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 96.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 104.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 112.0,
+    "sound_apart_frames": 0.0,
+    "ok": true
+   },
+   {
+    "name": "step",
+    "frame": 120.0,
+    "sound_apart_frames": -0.0,
+    "ok": true
+   }
+  ]
+ },
+ "problems": [],
+ "failed": []
+}

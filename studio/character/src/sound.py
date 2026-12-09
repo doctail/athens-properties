@@ -99,12 +99,13 @@ d = 1.05; n = int(d * SR); t = np.arange(n) / SR
 w_ = np.zeros(n)
 for i, (lo, hi) in enumerate(((400, 1200), (800, 2400), (1500, 4500), (2500, 7000))):
     seg = bandnoise(n, lo, hi); w_ += seg * np.exp(-((t / d - (0.2 + 0.25 * i)) / 0.22) ** 2)
-w_ *= np.minimum(1, t / 0.4) * (t / d) ** 1.2
+w_ *= np.minimum(1, t / 0.4) * (t / d) ** 1.2 * np.clip((d - t) / 0.18, 0, 1)   # dips just before the hit so the bonk lands clean
 add(w_, TL.T_HIT - d, 0.22, 0.35)
 # bonk: wood block + falling pitch "boink" + a few dizzy tweets
 n = int(0.25 * SR); t = np.arange(n) / SR
 wb = (np.sin(2 * np.pi * 820 * t) + 0.5 * np.sin(2 * np.pi * 1650 * t)) * env(n, 0.0008, 0.035)
-add(wb, TL.T_HIT, 0.55)
+add(wb, TL.T_HIT, 0.75)
+n = int(0.03 * SR); add(bandnoise(n, 1500, 9000) * env(n, 0.0005, 0.006), TL.T_HIT, 0.5)   # click transient
 n = int(0.45 * SR); t = np.arange(n) / SR
 add(np.sin(2 * np.pi * np.cumsum(620 * np.exp(-t * 3.2) + 120) / SR) * env(n, 0.002, 0.18), TL.T_HIT + 0.01, 0.22)
 for i in range(4):

@@ -23,3 +23,6 @@ Personaggio e nicchia sono lavori separati: Nico non e' legato a nessun canale, 
 - Nico = billboard nella scena Blender (Cycles CPU), texture a sequenza da `src/char_frames.py`, posizione x dai piedi bloccati (`walk.json`).
 - Mondo (parco all'ora d'oro, aereo di carta 3D) a 576x1024 12 spp + denoise, ingrandito; Nico nitido a 1080x1920 (passata solo-billboard, l'aereo fa da holdout) sopra; post: pulviscolo caldo, stella d'impatto, bloom, vignetta, grade del primo piano, grana, testi.
 - Suono sintetizzato (`src/sound.py`): musica pizzicata a 90 BPM sui passi, whoosh dell'aereo, bonk, cinguettii, stinger e coda allegra sul saluto.
+
+## Tempi misurati (CPU locale)
+- Sprite SVG 264 fotogrammi: 31 s. Mondo 576x1024 12 spp: ~10.5 s/fotogramma. Pipeline completa (sprite, mondo, passata Nico 1080x1920, post, suono, master): 3590 s.
