@@ -8,7 +8,7 @@ Tempo e costo: NON misurati su GPU. Stima [Guessing]: 10-15 min installazione + 
 ## (a) Lancio (incolla tutto nel terminale del pod)
 ```bash
 bash <<'EOF'
-COMMIT=__COMMIT__
+COMMIT=c8e18782856a3d734c6895f5131f8a77c0f8380b
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader || { echo "ERRORE: nvidia-smi non risponde"; exit 1; }
 python3 -c "import ctypes,sys; r=ctypes.CDLL('libcuda.so.1').cuInit(0); print('cuInit =', r); sys.exit(r)" || { echo "ERRORE: cuInit fallito (driver CUDA)"; exit 1; }
 cd /workspace || exit 1
