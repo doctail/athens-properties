@@ -226,7 +226,7 @@ def cam(frame):
     if i == 1:   # wide: crane down while tracking Nico walking in
         p = lerp((nx - 1.9, -3.3, 1.55), (nx - 0.9, -2.8, 0.85), e)
         g = lerp((nx + 0.1, 0.9, 0.45), (nx + 0.35, 0.8, 0.50), e)
-        return dict(pos=p, tgt=g, lens=lerp((32,), (36,), e)[0], roll=lerp((3,), (0,), e)[0], focus=(nx, 0, 0.5), fstop=5.6)
+        return dict(pos=p, tgt=g, lens=lerp((34,), (37,), e)[0], roll=lerp((3,), (0,), e)[0], focus=(nx, 0, 0.5), fstop=5.6)
     if i == 2:   # medium: orbit around Nico and the pedestal
         M = ((nx + PED[0]) / 2, 0.1, 0.48)
         p = lerp(add(M, (-1.05, -1.55, 0.30)), add(M, (-0.25, -1.75, 0.18)), e)
@@ -286,11 +286,11 @@ CAP_YS = (0.79, 0.72, 0.86, 0.64, 0.30, 0.22)   # preferred centre heights, in o
 
 
 def face_box(frame):
-    """screen box of Nico's eyes + mouth (x +-0.14 m, z 0.56..0.78 m above the feet, following the jump), or None"""
+    """screen box of Nico's eyes + mouth (x +-0.14 m, z 0.57..0.745 m above the feet: brows to mouth, measured on the S5 frame, following the jump), or None"""
     t = frame / FPS
     if not nico_visible(t): return None
     nx = nico_x(frame); j = pose(frame).get('jump', 0) * UNIT_M
-    pts = [project(frame, (nx + dx, 0.0, z + j)) for dx in (-0.14, 0.14) for z in (0.56, 0.78)]
+    pts = [project(frame, (nx + dx, 0.0, z + j)) for dx in (-0.14, 0.14) for z in (0.57, 0.745)]
     if any(q is None for q in pts): return None
     xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
     b = (min(xs), min(ys), max(xs), max(ys))
@@ -309,6 +309,8 @@ def caption_layout():
             hit = sum(1 for b in boxes if b[1] < y + CAP_HALF_H and y - CAP_HALF_H < b[3] and b[0] < CAP_X[1] and CAP_X[0] < b[2])
             if best is None or hit < best[0]: best = (hit, y)
             if hit == 0: break
+        if best[1] != CAP_YS[0]:          # moved off its usual band: it ends at the next cut (the new shot may have text there)
+            t1 = min([t1] + [c for c in SHOT_T if t0 < c < t1])
         out_.append((txt, t0, t1, acc, best[1]))
     return out_
 

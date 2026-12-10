@@ -2,6 +2,9 @@
 # Nico reel "DO NOT PRESS" (10 s, 1080x1920, 24 fps = 240 frames) on a RunPod GPU pod. ONE command:
 #   bash studio/character/pod/pod_run.sh [OUT_DIR]          (default OUT_DIR=/workspace/nico_reel)
 #   QUICK=1 bash studio/character/pod/pod_run.sh            (12 frames, one every 20, + contact sheet; no video)
+#   PRESET=ee WORLD=q3 bash studio/character/pod/pod_run.sh (benchmark skipped: production launch)
+# PRESET=auto reuses $OUT/bench/CHOICE.env when it was written by the same commit (REBENCH=1 forces a new benchmark).
+# WORLD = world quality q1..q4 (src/reel_world.py): objects, particles, shadow resolution, samples.
 # Budget architecture (see DIAGNOSI_74S.md): PRESET=auto runs pod_bench.sh first (~3-4 min), which measures the presets on
 # this GPU and chooses PRESET / SPARSE (1 frame in N in the slow shots, the rest rebuilt by reprojection) / PAR (2 render
 # processes on the GPU if it is under-used). Then: Blender renders the world (EXR colour+depth) while reel_post.py, in
@@ -14,9 +17,11 @@ W=${W:-1080}; H=${H:-1920}
 PRESET=${PRESET:-auto}           # auto = benchmark + choice; or one of src/reel_presets.py (cy64v cy64 ee cy32 cy16 legacy)
 SPARSE=${SPARSE:-}               # empty = from the benchmark (or 1 with a fixed PRESET)
 PAR=${PAR:-}                     # render processes on the GPU (empty = from the benchmark, or 1)
+WORLD=${WORLD:-}                 # q1..q4 (empty = from the benchmark, or q2 with a fixed PRESET)
+REBENCH=${REBENCH:-0}
 DEVICE=${DEVICE:-GPU}
 QUICK=${QUICK:-0}
-BUDGET=${BUDGET:-600}; TOL=${TOL:-900}
+BUDGET=${BUDGET:-580}             # production budget (benchmark excluded): 2.4 s per final frame
 
 HERE=$(cd "$(dirname "$0")" && pwd); CH=$(cd "$HERE/.." && pwd)
 OUT=${1:-/workspace/nico_reel}
@@ -27,7 +32,8 @@ die() { echo "ERRORE: $*"; echo "ERRORE: $*" > "$OUT/RESULT.txt"; exit 1; }
 now() { date +%s; }
 KIDS=""
 trap '[ -n "$KIDS" ] && kill $KIDS 2>/dev/null' EXIT
-log "avvio $(date '+%F %T') commit=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?) QUICK=$QUICK ${W}x${H} PRESET=$PRESET"
+COMMIT=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?)
+log "avvio $(date '+%F %T') commit=$COMMIT QUICK=$QUICK ${W}x${H} PRESET=$PRESET WORLD=${WORLD:-auto}"
 
 # ------------------------------------------------------------------ 0. regia: controllo automatico della camera (prima di tutto)
 python3 "$HERE/camera_check.py" "$OUT/camera_check.txt" > /dev/null || die "controllo camera fallito: $(tail -1 "$OUT/camera_check.txt")"
@@ -42,12 +48,18 @@ log "installazione: fine in ${T_INSTALL} s"
 # ------------------------------------------------------------------ 2. benchmark e scelta (PRESET=auto)
 TB=$(now)
 if [ "$PRESET" = auto ]; then
-  W=$W H=$H DEVICE=$DEVICE BUDGET=$BUDGET TOL=$TOL QUICK=$QUICK PY=$PY bash "$HERE/pod_bench.sh" "$OUT" || die "benchmark fallito"
+  if [ "$REBENCH" != 1 ] && [ -f "$OUT/bench/CHOICE.env" ] && grep -q "^COMMIT=$COMMIT\$" "$OUT/bench/CHOICE.env"; then
+    log "benchmark saltato: riuso $OUT/bench/CHOICE.env dello stesso commit ($(tr '\n' ' ' < "$OUT/bench/CHOICE.env"))"
+  else
+    W=$W H=$H DEVICE=$DEVICE BUDGET=$BUDGET QUICK=$QUICK PY=$PY bash "$HERE/pod_bench.sh" "$OUT" || die "benchmark fallito"
+  fi
   [ -f "$OUT/bench/CHOICE.env" ] || die "benchmark senza scelta"
-  . "$OUT/bench/CHOICE.env"
+  WSET=$WORLD; . "$OUT/bench/CHOICE.env"; WORLD=${WSET:-$WORLD}
   SPARSE=${SPARSE_OVERRIDE:-$SPARSE}
+else
+  log "benchmark saltato: PRESET=$PRESET WORLD=${WORLD:-q2} fissati"
 fi
-SPARSE=${SPARSE:-1}; PAR=${PAR:-1}; [ "$QUICK" = 1 ] && SPARSE=1
+SPARSE=${SPARSE:-1}; PAR=${PAR:-1}; WORLD=${WORLD:-q2}; [ "$QUICK" = 1 ] && SPARSE=1
 T_BENCH=$(( $(now) - TB ))
 
 # ------------------------------------------------------------------ 3. piano: quali fotogrammi rende Blender
@@ -55,20 +67,20 @@ if [ "$QUICK" = 1 ]; then FRAMES=$(seq -s, 1 20 240); POSTF="$FRAMES"
 else FRAMES=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(','.join(map(str, T.render_plan($SPARSE))))"); POSTF="1-240"; fi
 NR=$(echo "$FRAMES" | tr ',' '\n' | grep -c .)
 NF=$([ "$QUICK" = 1 ] && echo 12 || echo 240)
-log "piano: $NR fotogrammi da rendere su $NF (PRESET=$PRESET SPARSE=$SPARSE PAR=$PAR), il resto ricostruito"
+log "piano: $NR fotogrammi da rendere su $NF (PRESET=$PRESET WORLD=$WORLD SPARSE=$SPARSE PAR=$PAR), il resto ricostruito"
 echo "$NR" > "$OUT/n_render.txt"
 
 # ------------------------------------------------------------------ 4. render (GPU) + post in parallelo (CPU)
 TR=$(now)
-rm -rf "$OUT/world" "$OUT/post"; mkdir -p "$OUT/world" "$OUT/post"
+rm -rf "$OUT/world" "$OUT/post" "$OUT/base"; mkdir -p "$OUT/world" "$OUT/post" "$OUT/base"
 JOBS=$(( $(nproc) - 1 - PAR )); [ "$JOBS" -ge 1 ] || JOBS=1
 "$PY" -u "$CH/src/reel_post.py" --world "$OUT/world" --out "$OUT/post" --w "$W" --h "$H" --frames "$POSTF" --sparse "$SPARSE" \
-  --follow 1 --jobs "$JOBS" > "$OUT/post.log" 2>&1 &
+  --base "$OUT/base" --follow 1 --jobs "$JOBS" > "$OUT/post.log" 2>&1 &
 POSTPID=$!; KIDS="$POSTPID"
 RPIDS=""
 for i in $(seq 0 $(( PAR - 1 ))); do
   FL=$(echo "$FRAMES" | tr ',' '\n' | awk -v n="$PAR" -v i="$i" 'NR % n == i' | paste -sd,)
-  ( "$PY" -u "$CH/src/reel_scene.py" --out "$OUT/world" --preset "$PRESET" --w "$W" --h "$H" --device "$DEVICE" --frames "$FL" \
+  ( "$PY" -u "$CH/src/reel_scene.py" --out "$OUT/world" --preset "$PRESET" --world "$WORLD" --w "$W" --h "$H" --device "$DEVICE" --frames "$FL" \
       --timing "$OUT/timing_$i.json" 2>&1 | grep --line-buffered -E '^\[|ERRORE|Error|error|Traceback|File "|CUDA|OptiX|OPTIX'
     exit ${PIPESTATUS[0]} ) &
   RPIDS="$RPIDS $!"
@@ -113,9 +125,9 @@ T_POST=$(( $(now) - TP ))
 # ------------------------------------------------------------------ 6. RESULT.txt
 T_TOT=$(( $(now) - T0 ))
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1); GPU=${GPU:-nessuna (CPU)}
-"$PY" - "$OUT" "$GPU" "$T_INSTALL" "$T_BENCH" "$T_RENDER_PHASE" "$T_POSTWAIT" "$T_POST" "$T_TOT" "$FILE" "${LUFS:-n/d}" "$QUICK" "$PRESET" "$SPARSE" "$PAR" "$NR" "$NF" "$BUDGET" <<'EOF'
+"$PY" - "$OUT" "$GPU" "$T_INSTALL" "$T_BENCH" "$T_RENDER_PHASE" "$T_POSTWAIT" "$T_POST" "$T_TOT" "$FILE" "${LUFS:-n/d}" "$QUICK" "$PRESET" "$SPARSE" "$PAR" "$NR" "$NF" "$BUDGET" "$WORLD" <<'EOF'
 import glob, json, os, statistics, sys
-o, gpu, ti, tb, trp, tpw, tp, tt, fi, lufs, quick, preset, sparse, par, nr, nf, budget = sys.argv[1:18]
+o, gpu, ti, tb, trp, tpw, tp, tt, fi, lufs, quick, preset, sparse, par, nr, nf, budget, world = sys.argv[1:19]
 Ts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(o, 'timing_*.json')))]
 fs = [x for T in Ts for x in T['frame_s']]; T = Ts[0]
 pred = ''
@@ -123,12 +135,13 @@ if os.path.exists(os.path.join(o, 'bench', 'CHOICE.env')):
     d = dict(l.strip().split('=', 1) for l in open(os.path.join(o, 'bench', 'CHOICE.env')) if '=' in l)
     pred = f' (previsto dal benchmark {d.get("PRED_TOTAL")} s, {d.get("PRED_SPF")} s/fotogramma reso)'
 r = [f'GPU: {gpu}', f'motore/dispositivo: {T["engine"]} {T["device"]}', f'QUICK: {quick} ({nf} fotogrammi finali)',
-     f'configurazione: PRESET={preset} SPARSE={sparse} PAR={par}, {T["w"]}x{T["h"]} samples={T["samples"]} volume={T["volume"]}',
+     f'configurazione: PRESET={preset} WORLD={world} SPARSE={sparse} PAR={par}, {T["w"]}x{T["h"]} samples={T["samples"]} volume={T["volume"]}',
      f'fotogrammi resi da Blender: {nr} su {nf} (il resto ricostruito per riproiezione)',
      f'tempo installazione: {ti} s', f'tempo benchmark: {tb} s', f'tempo costruzione scena: {T["build_s"]:.1f} s, primo render {T["warm_s"]:.1f} s',
      f'secondi per fotogramma reso: mediana {statistics.median(fs):.2f}, min {min(fs):.2f}, max {max(fs):.2f}',
      f'fase render: {trp} s (+{tpw} s di coda del post in parallelo)', f'tempo suono+mux+fogli: {tp} s',
-     f'tempo totale: {tt} s = {int(tt) / int(nf):.2f} s per fotogramma finale{pred}; budget {budget} s: {"OK" if int(tt) <= int(budget) else "SFORATO"}',
+     f'tempo totale: {tt} s = {int(tt) / int(nf):.2f} s per fotogramma finale{pred}',
+     f'tempo senza benchmark (produzione): {int(tt) - int(tb)} s = {(int(tt) - int(tb)) / int(nf):.2f} s per fotogramma finale; budget {budget} s: {"OK" if int(tt) - int(tb) <= int(budget) else "SFORATO"}',
      f'file: {fi} ({os.path.getsize(fi) / 1e6:.2f} MB)' if os.path.exists(fi) else f'file: {fi} MANCANTE', f'audio: {lufs} LUFS']
 bt = os.path.join(o, 'bench', 'BENCH.txt')
 if os.path.exists(bt): r += ['', '--- benchmark ---'] + open(bt).read().strip().split('\n')
