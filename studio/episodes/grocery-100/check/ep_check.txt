@@ -24,8 +24,8 @@ S23 wide: the diner, 100 coins on the table          wide   36.10-38.70s (2.60s)
 S24 macro: 8 coins to farms, the rest to the kitchen macro  38.70-41.90s (3.20s) moto   21.4 gradi, min/fot 0.078, fermi 0
 S25 medium: Nico at the diner, cooking and serving   medium 41.90-44.40s (2.50s) moto   20.1 gradi, min/fot 0.096, fermi 0; altezza nico 33%
 S26 CU: Nico points: how much did you think?         cu     44.40-46.60s (2.20s) moto   18.1 gradi, min/fot 0.099, fermi 0
-S27 close: the comment box types the answer          close  46.60-48.90s (2.30s) moto   15.7 gradi, min/fot 0.083, fermi 0
-S28 wide: crane up, Nico, the box, the diner (loop)  wide   48.90-51.00s (2.10s) moto   41.5 gradi, min/fot 0.212, fermi 0; altezza nico 23%
+S27 close: the comment box types the answer          close  46.60-48.90s (2.30s) moto   14.3 gradi, min/fot 0.076, fermi 0
+S28 wide: crane up, Nico, the box, the diner (loop)  wide   48.90-51.00s (2.10s) moto   31.2 gradi, min/fot 0.168, fermi 0; altezza nico 33%
 inquadrature 28, durata media 1.82 s (min 0.70, max 3.20), cambi di scala 27/27; video 51.00 s = 1224 fotogrammi
 sottotitoli: 77 gruppi, max 2 parole; hook entro 2 s: "WHERE" a 0.10 s
 ESITO: OK

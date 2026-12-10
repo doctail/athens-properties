@@ -47,7 +47,7 @@ panel('barproc', R, (-6.35, 4.3, 1.68), '$26.60', 'PROCESSING', 0.13, 29.3, 31.2
 panel('barfarm', R, (-5.45, 4.3, 1.26), 'UNDER $19', 'FARMS', 0.1, 28.7, 31.2)
 panel('bar2023', R, (-5.95, 4.3, 2.1), '2023', 'FOOD AT HOME', 0.1, 28.2, 31.2, fg='#FBF7EE', bg='#3F4660')
 panel('diner750', R, (20.9, 4.6, 0.85), '$7.50', 'TO FARMS', 0.14, 39.2, 44.4, count=['just', 1.4])
-panel('comment', R, (22.55, 4.35, 1.25), 'I guessed $50', 'COMMENT', 0.11, 46.4, 60, fg='#2A1D17', bg='#FBF7EE', subc='#F2645A',
+panel('comment', R, (22.55, 4.35, 1.25), 'I guessed $50', 'COMMENT', 0.14, 46.4, 60, fg='#2A1D17', bg='#FBF7EE', subc='#F2645A',
       rim='#2A9D8F', type_=['comment', 1.4], yaw=-15, emit=0.2)
 BARS = [dict(at=W(R, (-5.45, 4.3, 0.08)), w=0.34, d=0.34, h=0.925, color='#F2B630', t0=28.0, grow=[28.1, 0.6], t1=31.2),
         dict(at=W(R, (-6.35, 4.3, 0.08)), w=0.34, d=0.34, h=1.33, color='#F2645A', t0=28.0, grow=[28.5, 0.8], t1=31.2)]
@@ -149,10 +149,10 @@ shot('S26 CU: Nico points: how much did you think?', 'cu', 44.4, 'road',
      mv('nico', [-0.3, -0.95, 0.8], [0, 0, 0.7], 40, [-0.22, -0.85, 0.76], [0, 0, 0.7], 42, -3, 2, fstop=2.8, focus='nico'),
      chars=dict(nico=NI(21.95, 4.2, 'point')))
 shot('S27 close: the comment box types the answer', 'close', 46.6, 'road',
-     mv([22.4, 4.3, 0], [-0.45, -1.9, 1.3], [0.15, 0, 1.1], 30, [-0.3, -1.7, 1.25], [0.15, 0, 1.12], 32, 2, -1, fstop=4.0, focus=[0.15, 0, 1.2]),
+     mv([22.4, 4.3, 0], [-0.55, -2.4, 1.3], [0.15, 0, 1.1], 30, [-0.4, -2.15, 1.25], [0.15, 0, 1.12], 32, 2, -1, fstop=4.0, focus=[0.15, 0, 1.2]),
      chars=dict(nico=NI(21.95, 4.2, 'point')), text=['comment'])
 shot('S28 wide: crane up, Nico, the box, the diner (loop)', 'wide', 48.9, 'road',
-     mv([22.2, 4.4, 0], [-0.8, -2.6, 1.0], [0, 0.4, 0.85], 26, [-1.3, -3.4, 2.0], [0, 0.5, 0.8], 28, -2, 2, fstop=5.6, focus='nico'),
+     mv([22.2, 4.4, 0], [-0.45, -2.3, 1.05], [0.3, 0.2, 0.95], 28, [-0.75, -2.75, 1.6], [0.3, 0.3, 0.9], 30, -2, 2, fstop=5.6, focus='nico'),
      chars=dict(nico=NI(21.95, 4.2, 'cheer')), full=['nico'], text=['comment', 'diner'])
 
 MERGE = [[["a", "hundred", "dollars"], "$100"], [["hundred", "dollars"], "$100"],
