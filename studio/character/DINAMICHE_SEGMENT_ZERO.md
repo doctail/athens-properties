@@ -21,3 +21,13 @@ Nico: personaggio piu' curato, ma 1 ambiente, camera quasi fissa, ~8 inquadratur
 
 ## Vincolo di produzione
 Il test Nico costa circa 10,5 s di CPU per fotogramma di mondo 3D (render 3590 s per 11 s). Un reel di 60 s con 20+ ambienti e profondita' di campo non e' fattibile su CPU: serve GPU (pod, come per i timelapse) o un motore piu' leggero. Da decidere dal proprietario. [Likely]
+
+## Reel 4 (SnapReels, 31.9 s, 720x1280, 30 fps, -14.1 LUFS): il metodo dichiarato dal canale (2026-12-10)
+Reel promozionale del canale di riferimento: "tutti i miei video sono 3D scritti con Claude, strato per strato". Letto dai fotogrammi e dai sottotitoli (audio non trascritto).
+- **Strati in sequenza, ognuno in un file di codice**: world, camera, paint, light, color (badge "LAYER 02/06 PAINT", "04/06 LIGHT", "06/06 COLOR"). Si parte da un mondo grigio/clay con la camera, poi vernice, luce, colore. Ogni passo si guarda da solo.
+- **Ciclo di regia**: l'IA guarda il montaggio (monitor "CUT 12" nel mondo), cerchia in rosso cio' che non va e lo corregge (spunta verde).
+- **Pannelli dati dentro il mondo** (schermate, numeri 3D gialli "53.4M", card prodotto) con prospettiva e parallasse, non sovrapposti in 2D.
+- **Personaggi secondari piccoli e sempre presenti** (il soldato sul carro) con espressioni proprie: danno vita allo sfondo.
+- **Sottotitoli**: 1-3 parole, la parola chiave in giallo, mai sul volto.
+- **CTA**: casella commento nel mondo che scrive "ZERO" + "Follow first so the DM can reach you" (meccanismo commento -> DM).
+- Avvertenza: i numeri (53,4 M visualizzazioni, 9.000+ $, 100 acquirenti in 3 giorni) sono dichiarazioni di vendita di una skill a pagamento, non verificate. Nessun asset da copiare (bandiera, carro, personaggio): restano suoi.
