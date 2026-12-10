@@ -1,0 +1,24 @@
+GPU: NVIDIA A40
+motore/dispositivo: EEVEE EEVEE
+QUICK: 0 (240 fotogrammi finali)
+configurazione: PRESET=ee SPARSE=1 PAR=2, 1080x1920 samples=32 volume=0
+fotogrammi resi da Blender: 240 su 240 (il resto ricostruito per riproiezione)
+tempo installazione: 18 s
+tempo benchmark: 341 s
+tempo costruzione scena: 11.0 s, primo render 2.1 s
+secondi per fotogramma reso: mediana 1.02, min 0.58, max 10.66
+fase render: 172 s (+2 s di coda del post in parallelo)
+tempo suono+mux+fogli: 46 s
+tempo totale: 580 s = 2.42 s per fotogramma finale (previsto dal benchmark 594 s, 0.70 s/fotogramma reso); budget 600 s: OK
+file: /workspace/nico_reel/nico_reel_1080x1920.mp4 (62.27 MB)
+audio: -14.0 LUFS
+
+--- benchmark ---
+BENCHMARK reel Nico (2026-12-10 07:04:38), tempo gia' trascorso 359 s, budget 600 s (tolleranza 900 s), post 2.20 s/fotogramma su 1 core x 94 processi
+preset  | s/fotogramma (max) | compilazione | scena | GPU media % | VRAM MiB | qualita' N=2 / N=3 (PSNR dB, SSIM) | fotogrammi da rendere e totale previsto N=1 / N=2 / N=3
+cy64v   | 5.11 (24.52) | 16.4 s | 10.7 s | 80 | 2781.0 | 30.7 0.915 / 28.6 0.883 | 240 -> 1648 s / 200 -> 1444 s (no) / 187 -> 1377 s (no)
+cy64    | 17.84 (34.79) | 42.1 s | 10.7 s | 20 | 2605.0 | 36.6 0.990 / 34.2 0.985 | 240 -> 4729 s / 200 -> 4015 s / 187 -> 3783 s
+ee      | 0.70 (0.80) | 21.1 s | 10.5 s | 13 | 1593.0 | 37.1 0.990 / 34.5 0.985 | 240 -> 594 s / 200 -> 566 s / 187 -> 557 s
+cy32    | 1.85 (2.18) | 2.2 s | 10.7 s | 53 | 2605.0 | 36.5 0.990 / 34.2 0.985 | 240 -> 850 s / 200 -> 776 s / 187 -> 752 s
+cy16    | 1.11 (1.31) stima | 2.2 s | 10.7 s | 53 | 2605.0 | n/d / n/d | 240 -> 673 s / 200 -> 628 s / 187 -> 614 s
+SCELTA: PRESET=ee (EEVEE 32 campioni TAA) SPARSE=1 PAR=2: 240 fotogrammi resi su 240, render 200 s, post 6 s in parallelo, totale previsto 594 s (2.48 s per fotogramma finale)
