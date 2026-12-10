@@ -1,0 +1,879 @@
+{
+ "text": "What if you could feel your crush's feelings for twenty-four hours? Nico just strapped on the Feel-Link. Eight AM: Juno is bored in math class. Nico yawns so hard, he falls asleep standing up. Noon: she's starving. His stomach roars like a lion. Two PM: she meets a puppy. Pure joy. Nico hugs a vending machine. But every time he walks near her... Total panic. Pounding heart. Sweaty hands. The band beeps like a smoke alarm. He thinks: she's scared of me. So he hides all afternoon, and her feeling turns... sad. Sunset: Juno finds him. She rolls up her sleeve. She's wearing one too, linked to Nico. Her screen says one word. Freeze it and comment that word. First right answer gets pinned!",
+ "voice": "en_US-ryan-high",
+ "length_scale": 1.2,
+ "lead_s": 0.1,
+ "speech_end_s": 50.184,
+ "duration_s": 52.783,
+ "n_words": 124,
+ "words": [
+  {
+   "w": "What",
+   "t": 0.1,
+   "end": 0.34,
+   "chunk": 0,
+   "key": "what"
+  },
+  {
+   "w": "if",
+   "t": 0.34,
+   "end": 0.42,
+   "chunk": 0,
+   "key": "if"
+  },
+  {
+   "w": "you",
+   "t": 0.42,
+   "end": 0.58,
+   "chunk": 0,
+   "key": "you"
+  },
+  {
+   "w": "could",
+   "t": 0.58,
+   "end": 0.74,
+   "chunk": 0,
+   "key": "could"
+  },
+  {
+   "w": "feel",
+   "t": 0.74,
+   "end": 0.98,
+   "chunk": 0,
+   "key": "feel"
+  },
+  {
+   "w": "your",
+   "t": 0.98,
+   "end": 1.14,
+   "chunk": 0,
+   "key": "your"
+  },
+  {
+   "w": "crush's",
+   "t": 1.14,
+   "end": 1.86,
+   "chunk": 0,
+   "key": "crushs"
+  },
+  {
+   "w": "feelings",
+   "t": 1.86,
+   "end": 2.34,
+   "chunk": 0,
+   "key": "feelings"
+  },
+  {
+   "w": "for",
+   "t": 2.34,
+   "end": 2.5,
+   "chunk": 0,
+   "key": "for"
+  },
+  {
+   "w": "twenty-four",
+   "t": 2.5,
+   "end": 3.14,
+   "chunk": 0,
+   "key": "twentyfour"
+  },
+  {
+   "w": "hours?",
+   "t": 3.14,
+   "end": 3.769,
+   "chunk": 0,
+   "key": "hours"
+  },
+  {
+   "w": "Nico",
+   "t": 4.269,
+   "end": 4.829,
+   "chunk": 1,
+   "key": "nico"
+  },
+  {
+   "w": "just",
+   "t": 4.829,
+   "end": 4.989,
+   "chunk": 1,
+   "key": "just"
+  },
+  {
+   "w": "strapped",
+   "t": 4.989,
+   "end": 5.389,
+   "chunk": 1,
+   "key": "strapped"
+  },
+  {
+   "w": "on",
+   "t": 5.389,
+   "end": 5.549,
+   "chunk": 1,
+   "key": "on"
+  },
+  {
+   "w": "the",
+   "t": 5.549,
+   "end": 5.629,
+   "chunk": 1,
+   "key": "the"
+  },
+  {
+   "w": "Feel-Link.",
+   "t": 5.629,
+   "end": 6.277,
+   "chunk": 1,
+   "key": "feellink"
+  },
+  {
+   "w": "Eight",
+   "t": 6.887,
+   "end": 7.127,
+   "chunk": 2,
+   "key": "eight"
+  },
+  {
+   "w": "AM:",
+   "t": 7.127,
+   "end": 7.687,
+   "chunk": 2,
+   "key": "am"
+  },
+  {
+   "w": "Juno",
+   "t": 7.687,
+   "end": 8.167,
+   "chunk": 2,
+   "key": "juno"
+  },
+  {
+   "w": "is",
+   "t": 8.167,
+   "end": 8.327,
+   "chunk": 2,
+   "key": "is"
+  },
+  {
+   "w": "bored",
+   "t": 8.327,
+   "end": 8.807,
+   "chunk": 2,
+   "key": "bored"
+  },
+  {
+   "w": "in",
+   "t": 8.807,
+   "end": 8.967,
+   "chunk": 2,
+   "key": "in"
+  },
+  {
+   "w": "math",
+   "t": 8.967,
+   "end": 9.367,
+   "chunk": 2,
+   "key": "math"
+  },
+  {
+   "w": "class.",
+   "t": 9.367,
+   "end": 9.908,
+   "chunk": 2,
+   "key": "class"
+  },
+  {
+   "w": "Nico",
+   "t": 10.158,
+   "end": 10.718,
+   "chunk": 3,
+   "key": "nico2"
+  },
+  {
+   "w": "yawns",
+   "t": 10.718,
+   "end": 11.198,
+   "chunk": 3,
+   "key": "yawns"
+  },
+  {
+   "w": "so",
+   "t": 11.198,
+   "end": 11.438,
+   "chunk": 3,
+   "key": "so"
+  },
+  {
+   "w": "hard,",
+   "t": 11.438,
+   "end": 11.918,
+   "chunk": 3,
+   "key": "hard"
+  },
+  {
+   "w": "he",
+   "t": 11.918,
+   "end": 12.158,
+   "chunk": 3,
+   "key": "he"
+  },
+  {
+   "w": "falls",
+   "t": 12.158,
+   "end": 12.558,
+   "chunk": 3,
+   "key": "falls"
+  },
+  {
+   "w": "asleep",
+   "t": 12.558,
+   "end": 12.958,
+   "chunk": 3,
+   "key": "asleep"
+  },
+  {
+   "w": "standing",
+   "t": 12.958,
+   "end": 13.278,
+   "chunk": 3,
+   "key": "standing"
+  },
+  {
+   "w": "up.",
+   "t": 13.278,
+   "end": 13.641,
+   "chunk": 3,
+   "key": "up"
+  },
+  {
+   "w": "Noon:",
+   "t": 14.201,
+   "end": 14.681,
+   "chunk": 4,
+   "key": "noon"
+  },
+  {
+   "w": "she's",
+   "t": 14.681,
+   "end": 15.001,
+   "chunk": 4,
+   "key": "shes"
+  },
+  {
+   "w": "starving.",
+   "t": 15.001,
+   "end": 15.574,
+   "chunk": 4,
+   "key": "starving"
+  },
+  {
+   "w": "His",
+   "t": 15.774,
+   "end": 16.014,
+   "chunk": 5,
+   "key": "his"
+  },
+  {
+   "w": "stomach",
+   "t": 16.014,
+   "end": 16.414,
+   "chunk": 5,
+   "key": "stomach"
+  },
+  {
+   "w": "roars",
+   "t": 16.414,
+   "end": 16.814,
+   "chunk": 5,
+   "key": "roars"
+  },
+  {
+   "w": "like",
+   "t": 16.814,
+   "end": 16.974,
+   "chunk": 5,
+   "key": "like"
+  },
+  {
+   "w": "a",
+   "t": 16.974,
+   "end": 17.054,
+   "chunk": 5,
+   "key": "a"
+  },
+  {
+   "w": "lion.",
+   "t": 17.054,
+   "end": 17.539,
+   "chunk": 5,
+   "key": "lion"
+  },
+  {
+   "w": "Two",
+   "t": 18.019,
+   "end": 18.259,
+   "chunk": 6,
+   "key": "two"
+  },
+  {
+   "w": "PM:",
+   "t": 18.259,
+   "end": 18.819,
+   "chunk": 6,
+   "key": "pm"
+  },
+  {
+   "w": "she",
+   "t": 18.819,
+   "end": 18.979,
+   "chunk": 6,
+   "key": "she"
+  },
+  {
+   "w": "meets",
+   "t": 18.979,
+   "end": 19.219,
+   "chunk": 6,
+   "key": "meets"
+  },
+  {
+   "w": "a",
+   "t": 19.219,
+   "end": 19.379,
+   "chunk": 6,
+   "key": "a2"
+  },
+  {
+   "w": "puppy.",
+   "t": 19.379,
+   "end": 19.808,
+   "chunk": 6,
+   "key": "puppy"
+  },
+  {
+   "w": "Pure",
+   "t": 20.008,
+   "end": 20.328,
+   "chunk": 7,
+   "key": "pure"
+  },
+  {
+   "w": "joy.",
+   "t": 20.328,
+   "end": 20.681,
+   "chunk": 7,
+   "key": "joy"
+  },
+  {
+   "w": "Nico",
+   "t": 20.881,
+   "end": 21.441,
+   "chunk": 8,
+   "key": "nico3"
+  },
+  {
+   "w": "hugs",
+   "t": 21.441,
+   "end": 21.761,
+   "chunk": 8,
+   "key": "hugs"
+  },
+  {
+   "w": "a",
+   "t": 21.761,
+   "end": 21.841,
+   "chunk": 8,
+   "key": "a3"
+  },
+  {
+   "w": "vending",
+   "t": 21.841,
+   "end": 22.241,
+   "chunk": 8,
+   "key": "vending"
+  },
+  {
+   "w": "machine.",
+   "t": 22.241,
+   "end": 22.843,
+   "chunk": 8,
+   "key": "machine"
+  },
+  {
+   "w": "But",
+   "t": 23.393,
+   "end": 23.633,
+   "chunk": 9,
+   "key": "but"
+  },
+  {
+   "w": "every",
+   "t": 23.633,
+   "end": 23.873,
+   "chunk": 9,
+   "key": "every"
+  },
+  {
+   "w": "time",
+   "t": 23.873,
+   "end": 24.113,
+   "chunk": 9,
+   "key": "time"
+  },
+  {
+   "w": "he",
+   "t": 24.113,
+   "end": 24.273,
+   "chunk": 9,
+   "key": "he2"
+  },
+  {
+   "w": "walks",
+   "t": 24.273,
+   "end": 24.593,
+   "chunk": 9,
+   "key": "walks"
+  },
+  {
+   "w": "near",
+   "t": 24.593,
+   "end": 24.833,
+   "chunk": 9,
+   "key": "near"
+  },
+  {
+   "w": "her...",
+   "t": 24.833,
+   "end": 25.193,
+   "chunk": 9,
+   "key": "her"
+  },
+  {
+   "w": "Total",
+   "t": 25.543,
+   "end": 25.943,
+   "chunk": 10,
+   "key": "total"
+  },
+  {
+   "w": "panic.",
+   "t": 25.943,
+   "end": 26.437,
+   "chunk": 10,
+   "key": "panic"
+  },
+  {
+   "w": "Pounding",
+   "t": 26.777,
+   "end": 27.257,
+   "chunk": 11,
+   "key": "pounding"
+  },
+  {
+   "w": "heart.",
+   "t": 27.257,
+   "end": 27.737,
+   "chunk": 11,
+   "key": "heart"
+  },
+  {
+   "w": "Sweaty",
+   "t": 27.737,
+   "end": 28.377,
+   "chunk": 11,
+   "key": "sweaty"
+  },
+  {
+   "w": "hands.",
+   "t": 28.377,
+   "end": 28.91,
+   "chunk": 11,
+   "key": "hands"
+  },
+  {
+   "w": "The",
+   "t": 29.11,
+   "end": 29.27,
+   "chunk": 12,
+   "key": "the2"
+  },
+  {
+   "w": "band",
+   "t": 29.27,
+   "end": 29.51,
+   "chunk": 12,
+   "key": "band"
+  },
+  {
+   "w": "beeps",
+   "t": 29.51,
+   "end": 29.99,
+   "chunk": 12,
+   "key": "beeps"
+  },
+  {
+   "w": "like",
+   "t": 29.99,
+   "end": 30.07,
+   "chunk": 12,
+   "key": "like2"
+  },
+  {
+   "w": "a",
+   "t": 30.07,
+   "end": 30.23,
+   "chunk": 12,
+   "key": "a4"
+  },
+  {
+   "w": "smoke",
+   "t": 30.23,
+   "end": 30.63,
+   "chunk": 12,
+   "key": "smoke"
+  },
+  {
+   "w": "alarm.",
+   "t": 30.63,
+   "end": 31.049,
+   "chunk": 12,
+   "key": "alarm"
+  },
+  {
+   "w": "He",
+   "t": 31.449,
+   "end": 31.689,
+   "chunk": 13,
+   "key": "he3"
+  },
+  {
+   "w": "thinks:",
+   "t": 31.689,
+   "end": 32.169,
+   "chunk": 13,
+   "key": "thinks"
+  },
+  {
+   "w": "she's",
+   "t": 32.169,
+   "end": 32.409,
+   "chunk": 13,
+   "key": "shes2"
+  },
+  {
+   "w": "scared",
+   "t": 32.409,
+   "end": 32.729,
+   "chunk": 13,
+   "key": "scared"
+  },
+  {
+   "w": "of",
+   "t": 32.729,
+   "end": 32.889,
+   "chunk": 13,
+   "key": "of"
+  },
+  {
+   "w": "me.",
+   "t": 32.889,
+   "end": 33.213,
+   "chunk": 13,
+   "key": "me"
+  },
+  {
+   "w": "So",
+   "t": 33.463,
+   "end": 33.783,
+   "chunk": 14,
+   "key": "so2"
+  },
+  {
+   "w": "he",
+   "t": 33.783,
+   "end": 33.863,
+   "chunk": 14,
+   "key": "he4"
+  },
+  {
+   "w": "hides",
+   "t": 33.863,
+   "end": 34.343,
+   "chunk": 14,
+   "key": "hides"
+  },
+  {
+   "w": "all",
+   "t": 34.343,
+   "end": 34.583,
+   "chunk": 14,
+   "key": "all"
+  },
+  {
+   "w": "afternoon,",
+   "t": 34.583,
+   "end": 35.383,
+   "chunk": 14,
+   "key": "afternoon"
+  },
+  {
+   "w": "and",
+   "t": 35.383,
+   "end": 35.543,
+   "chunk": 14,
+   "key": "and"
+  },
+  {
+   "w": "her",
+   "t": 35.543,
+   "end": 35.703,
+   "chunk": 14,
+   "key": "her2"
+  },
+  {
+   "w": "feeling",
+   "t": 35.703,
+   "end": 36.103,
+   "chunk": 14,
+   "key": "feeling"
+  },
+  {
+   "w": "turns...",
+   "t": 36.103,
+   "end": 36.423,
+   "chunk": 14,
+   "key": "turns"
+  },
+  {
+   "w": "sad.",
+   "t": 36.423,
+   "end": 36.865,
+   "chunk": 14,
+   "key": "sad"
+  },
+  {
+   "w": "Sunset:",
+   "t": 37.545,
+   "end": 38.265,
+   "chunk": 15,
+   "key": "sunset"
+  },
+  {
+   "w": "Juno",
+   "t": 38.265,
+   "end": 38.745,
+   "chunk": 15,
+   "key": "juno2"
+  },
+  {
+   "w": "finds",
+   "t": 38.745,
+   "end": 39.065,
+   "chunk": 15,
+   "key": "finds"
+  },
+  {
+   "w": "him.",
+   "t": 39.065,
+   "end": 39.323,
+   "chunk": 15,
+   "key": "him"
+  },
+  {
+   "w": "She",
+   "t": 39.573,
+   "end": 39.893,
+   "chunk": 16,
+   "key": "she2"
+  },
+  {
+   "w": "rolls",
+   "t": 39.893,
+   "end": 40.293,
+   "chunk": 16,
+   "key": "rolls"
+  },
+  {
+   "w": "up",
+   "t": 40.293,
+   "end": 40.453,
+   "chunk": 16,
+   "key": "up2"
+  },
+  {
+   "w": "her",
+   "t": 40.453,
+   "end": 40.613,
+   "chunk": 16,
+   "key": "her3"
+  },
+  {
+   "w": "sleeve.",
+   "t": 40.613,
+   "end": 41.21,
+   "chunk": 16,
+   "key": "sleeve"
+  },
+  {
+   "w": "She's",
+   "t": 41.51,
+   "end": 41.91,
+   "chunk": 17,
+   "key": "shes3"
+  },
+  {
+   "w": "wearing",
+   "t": 41.91,
+   "end": 42.39,
+   "chunk": 17,
+   "key": "wearing"
+  },
+  {
+   "w": "one",
+   "t": 42.39,
+   "end": 42.71,
+   "chunk": 17,
+   "key": "one"
+  },
+  {
+   "w": "too,",
+   "t": 42.71,
+   "end": 43.19,
+   "chunk": 17,
+   "key": "too"
+  },
+  {
+   "w": "linked",
+   "t": 43.19,
+   "end": 43.51,
+   "chunk": 17,
+   "key": "linked"
+  },
+  {
+   "w": "to",
+   "t": 43.51,
+   "end": 43.67,
+   "chunk": 17,
+   "key": "to"
+  },
+  {
+   "w": "Nico.",
+   "t": 43.67,
+   "end": 44.18,
+   "chunk": 17,
+   "key": "nico4"
+  },
+  {
+   "w": "Her",
+   "t": 44.73,
+   "end": 45.05,
+   "chunk": 18,
+   "key": "her4"
+  },
+  {
+   "w": "screen",
+   "t": 45.05,
+   "end": 45.45,
+   "chunk": 18,
+   "key": "screen"
+  },
+  {
+   "w": "says",
+   "t": 45.45,
+   "end": 45.77,
+   "chunk": 18,
+   "key": "says"
+  },
+  {
+   "w": "one",
+   "t": 45.77,
+   "end": 45.93,
+   "chunk": 18,
+   "key": "one2"
+  },
+  {
+   "w": "word.",
+   "t": 45.93,
+   "end": 46.413,
+   "chunk": 18,
+   "key": "word"
+  },
+  {
+   "w": "Freeze",
+   "t": 46.663,
+   "end": 47.143,
+   "chunk": 19,
+   "key": "freeze"
+  },
+  {
+   "w": "it",
+   "t": 47.143,
+   "end": 47.303,
+   "chunk": 19,
+   "key": "it"
+  },
+  {
+   "w": "and",
+   "t": 47.303,
+   "end": 47.463,
+   "chunk": 19,
+   "key": "and2"
+  },
+  {
+   "w": "comment",
+   "t": 47.463,
+   "end": 47.863,
+   "chunk": 19,
+   "key": "comment"
+  },
+  {
+   "w": "that",
+   "t": 47.863,
+   "end": 48.023,
+   "chunk": 19,
+   "key": "that"
+  },
+  {
+   "w": "word.",
+   "t": 48.023,
+   "end": 48.416,
+   "chunk": 19,
+   "key": "word2"
+  },
+  {
+   "w": "First",
+   "t": 48.616,
+   "end": 48.936,
+   "chunk": 20,
+   "key": "first"
+  },
+  {
+   "w": "right",
+   "t": 48.936,
+   "end": 49.176,
+   "chunk": 20,
+   "key": "right"
+  },
+  {
+   "w": "answer",
+   "t": 49.176,
+   "end": 49.496,
+   "chunk": 20,
+   "key": "answer"
+  },
+  {
+   "w": "gets",
+   "t": 49.496,
+   "end": 49.736,
+   "chunk": 20,
+   "key": "gets"
+  },
+  {
+   "w": "pinned!",
+   "t": 49.736,
+   "end": 50.184,
+   "chunk": 20,
+   "key": "pinned"
+  }
+ ]
+}

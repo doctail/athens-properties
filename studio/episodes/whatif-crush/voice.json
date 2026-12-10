@@ -1,0 +1,92 @@
+{
+ "model": "en_US-ryan-high",
+ "length_scale": 1.2,
+ "lead_s": 0.1,
+ "tail_s": 2.6,
+ "chunks": [
+  [
+   "What if you could feel your crush's feelings for twenty-four hours?",
+   0.5
+  ],
+  [
+   "Nico just strapped on the Feel-Link.",
+   0.45
+  ],
+  [
+   "Eight AM: Juno is bored in math class.",
+   0.25
+  ],
+  [
+   "Nico yawns so hard, he falls asleep standing up.",
+   0.4
+  ],
+  [
+   "Noon: she's starving.",
+   0.2
+  ],
+  [
+   "His stomach roars like a lion.",
+   0.4
+  ],
+  [
+   "Two PM: she meets a puppy.",
+   0.2
+  ],
+  [
+   "Pure joy.",
+   0.2
+  ],
+  [
+   "Nico hugs a vending machine.",
+   0.55
+  ],
+  [
+   "But every time he walks near her...",
+   0.35
+  ],
+  [
+   "Total panic.",
+   0.18
+  ],
+  [
+   "Pounding heart. Sweaty hands.",
+   0.2
+  ],
+  [
+   "The band beeps like a smoke alarm.",
+   0.4
+  ],
+  [
+   "He thinks: she's scared of me.",
+   0.25
+  ],
+  [
+   "So he hides all afternoon, and her feeling turns... sad.",
+   0.6
+  ],
+  [
+   "Sunset: Juno finds him.",
+   0.25
+  ],
+  [
+   "She rolls up her sleeve.",
+   0.3
+  ],
+  [
+   "She's wearing one too, linked to Nico.",
+   0.55
+  ],
+  [
+   "Her screen says one word.",
+   0.25
+  ],
+  [
+   "Freeze it and comment that word.",
+   0.2
+  ],
+  [
+   "First right answer gets pinned!",
+   0.0
+  ]
+ ]
+}

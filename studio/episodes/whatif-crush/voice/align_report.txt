@@ -1,0 +1,21 @@
+ 0  3.67s 11 parole / 11 riconosciute, 1 blocchi non identici: What if you could feel your crush's feelings for 24 hours?
+ 1  2.01s 6 parole / 6 riconosciute, 1 blocchi non identici: Nico just strapped on the feelink.
+ 2  3.18s 8 parole / 8 riconosciute, 1 blocchi non identici: 8 a.m. Juno is bored in math class.
+ 3  3.48s 9 parole / 9 riconosciute, 0 blocchi non identici: Nico yawns so hard he falls asleep standing up.
+ 4  1.53s 3 parole / 3 riconosciute, 0 blocchi non identici: Noon, she's starving.
+ 5  1.76s 6 parole / 6 riconosciute, 0 blocchi non identici: His stomach roars like a lion.
+ 6  1.87s 6 parole / 6 riconosciute, 1 blocchi non identici: 2 p.m. She meets a puppy.
+ 7  0.67s 2 parole / 2 riconosciute, 0 blocchi non identici: Pure Joy
+ 8  1.96s 5 parole / 5 riconosciute, 1 blocchi non identici: Nico hugs a bending machine.
+ 9  1.80s 7 parole / 7 riconosciute, 0 blocchi non identici: But every time he walks near her.
+10  0.89s 2 parole / 2 riconosciute, 0 blocchi non identici: Total panic.
+11  2.29s 4 parole / 5 riconosciute, 1 blocchi non identici: Pound in part, sweaty hands.
+12  1.94s 7 parole / 7 riconosciute, 0 blocchi non identici: The band beeps like a smoke alarm.
+13  1.76s 6 parole / 6 riconosciute, 0 blocchi non identici: He thinks she's scared of me.
+14  3.40s 10 parole / 10 riconosciute, 0 blocchi non identici: So he hides all afternoon and her feeling turns sad.
+15  1.86s 4 parole / 4 riconosciute, 0 blocchi non identici: Sunset, Juno finds him.
+16  1.64s 5 parole / 5 riconosciute, 0 blocchi non identici: She rolls up her sleeve.
+17  2.67s 7 parole / 7 riconosciute, 0 blocchi non identici: She's wearing one too, linked to Nico.
+18  1.68s 5 parole / 5 riconosciute, 0 blocchi non identici: Her screen says one word.
+19  1.75s 6 parole / 6 riconosciute, 0 blocchi non identici: Freeze it and comment that word.
+20  1.57s 5 parole / 5 riconosciute, 0 blocchi non identici: First right answer gets pinned.
