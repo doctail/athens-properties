@@ -27,7 +27,13 @@ ap.add_argument('--samples', type=int, default=0); ap.add_argument('--device', d
 ap.add_argument('--frames', default=f'1-{TL.FRAMES}'); ap.add_argument('--timing', default='')
 ap.add_argument('--font', default=os.path.join(TL.ASSETS, 'InterDisplay-Black.otf'))
 ap.add_argument('--sprites', default='')   # ignored (Nico is composited in post); kept for old command lines
+ap.add_argument('--world', default=os.environ.get('WORLD', 'q2'))   # world quality q1..q4 (reel_world.py)
+ap.add_argument('--worlds', default='')    # benchmark: q1,q2,q3,q4 measured in one process (scene built at the highest)
+ap.add_argument('--check', type=int, default=0)   # 1 = report objects under/over the terrain and exit
 A = ap.parse_args(argv)
+WORLDS = [int(w.strip().lstrip('q')) for w in (A.worlds or A.world).split(',') if w.strip()]
+if any(w not in (1, 2, 3, 4) for w in WORLDS): print(f'ERRORE: livello mondo sconosciuto {A.worlds or A.world}', flush=True); sys.exit(2)
+WMAX = max(WORLDS)
 CONFIGS = [c for c in A.configs.split(',') if c] or [A.preset]
 for c in CONFIGS:
     if c not in PRESETS: print(f'ERRORE: preset sconosciuto {c}', flush=True); sys.exit(2)
@@ -37,6 +43,8 @@ random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES' if ENGINE == 'CYCLES' else 'BLENDER_EEVEE'
+import reel_world as RWD
+RWD.sc = sc
 
 
 # ------------------------------------------------------------------ device: OptiX -> CUDA -> (CPU only if asked)
@@ -89,25 +97,7 @@ def lin(h):
 
 
 def mat(name, col, rough=0.9, emit=0.0, noise=0.0, scale=4.0, bump=0.0, bscale=30.0, metal=0.0, coat=0.0):
-    m = bpy.data.materials.new(name); m.use_nodes = True
-    n = m.node_tree.nodes; l = m.node_tree.links
-    bs = n['Principled BSDF']; bs.inputs['Roughness'].default_value = rough; bs.inputs['Metallic'].default_value = metal
-    if coat:
-        try: bs.inputs['Coat Weight'].default_value = coat
-        except KeyError: pass
-    if noise:
-        tx = n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value = scale; tx.inputs['Detail'].default_value = 6
-        cr = n.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].color = (*[c * (1 - noise) for c in col], 1); cr.color_ramp.elements[1].color = (*[min(1, c * (1 + noise)) for c in col], 1)
-        l.new(tx.outputs['Fac'], cr.inputs['Fac']); l.new(cr.outputs['Color'], bs.inputs['Base Color'])
-    else:
-        bs.inputs['Base Color'].default_value = (*col, 1)
-    if bump:
-        tb = n.new('ShaderNodeTexNoise'); tb.inputs['Scale'].default_value = bscale; tb.inputs['Detail'].default_value = 8
-        bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = bump
-        l.new(tb.outputs['Fac'], bp.inputs['Height']); l.new(bp.outputs['Normal'], bs.inputs['Normal'])
-    if emit:
-        bs.inputs['Emission Color'].default_value = (*col, 1); bs.inputs['Emission Strength'].default_value = emit
-    return m
+    return RWD.mat(name, col, rough, emit, noise, scale, bump, bscale, metal, coat)
 
 
 def assign(o, m): o.data.materials.clear(); o.data.materials.append(m)
@@ -170,68 +160,10 @@ mx_ = n.new('ShaderNodeMixRGB'); L.new(mr.outputs['Result'], mx_.inputs['Fac']);
 L.new(mx_.outputs['Color'], bs.inputs['Base Color'])
 tb = n.new('ShaderNodeTexNoise'); tb.inputs['Scale'].default_value = 60; tb.inputs['Detail'].default_value = 6; L.new(tco.outputs['Object'], tb.inputs['Vector'])
 bp = n.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; L.new(tb.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], bs.inputs['Normal'])
-bpy.ops.mesh.primitive_grid_add(x_subdivisions=140, y_subdivisions=90, size=1, location=(0, 0, 0)); g = bpy.context.object; g.name = 'ground'
-g.scale = (60, 40, 1); g.location = (0, 14, 0); bpy.ops.object.transform_apply(scale=True, location=True)
-for v in g.data.vertices:
-    x, y = v.co.x, v.co.y
-    flat = max(0.0, 1 - max(abs(y - 0.6), 0) / 2.2) if abs(x) < 4 else max(0.0, 1 - abs(y) / 1.6)
-    v.co.z = (0.18 * math.sin(x * 0.35 + 1.1) * math.sin(y * 0.4) + 0.10 * math.sin(x * 0.9 - y * 0.6)) * (1 - flat) * min(1, max(0, y + 2) / 3) + max(0, y - 10) * 0.03
-assign(g, M_ground); bpy.ops.object.shade_smooth()
-M_far = mat('farfield', lin('#86A24A'), 1.0, noise=0.15, scale=0.2)
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 120, 0.3)); gf = bpy.context.object; gf.scale = (420, 170, 1); assign(gf, M_far)
-
-# ------------------------------------------------------------------ trees, bushes, flowers, grass, bench, lamp
-M_leaf = mat('leaf', lin('#4E7F3A'), 0.9, noise=0.25, scale=3, bump=0.4, bscale=12)
-M_leaf2 = mat('leaf2', lin('#6E9A3E'), 0.9, noise=0.25, scale=3, bump=0.4, bscale=12)
-M_bark = mat('bark', lin('#6A4A3A'), 0.9, noise=0.2, scale=8)
-
-
-def tree(x, y, s, m):
-    limb((x, y, 0), (x, y, 1.5 * s), 0.10 * s, M_bark, 'trunk', 8)
-    blob((x, y, 2.1 * s), (1.0 * s, 1.0 * s, 0.95 * s), m, 'crown', 2)
-    blob((x + 0.55 * s, y + 0.2 * s, 1.75 * s), (0.62 * s, 0.6 * s, 0.58 * s), m, 'crown', 2)
-    blob((x - 0.5 * s, y - 0.1 * s, 1.85 * s), (0.58 * s, 0.6 * s, 0.55 * s), m, 'crown', 2)
-
-
-for (x, y, s) in ((-3.8, 3.2, 1.25), (3.6, 4.5, 1.4), (6.5, 2.6, 1.1), (-6.2, 6.5, 1.5), (-1.2, 7.5, 1.6), (-1.8, 13, 1.7), (8.5, 10, 1.8), (2.6, 9.5, 1.5)):
-    tree(x, y, s, M_leaf if (x * 7 + y) % 2 < 1 else M_leaf2)
-for i in range(26):
-    x = random.uniform(-35, 35); y = random.uniform(16, 60)
-    if abs(x) < 4 and y < 20: continue
-    tree(x, y, random.uniform(1.4, 2.4), M_leaf if i % 2 else M_leaf2)
-M_bush = mat('bush', lin('#5A8A3C'), 0.9, noise=0.3, scale=5, bump=0.3, bscale=15)
-for (x, y, s) in ((-2.6, 1.5, 0.45), (2.4, 1.7, 0.5), (4.6, 1.2, 0.35), (-5.0, 2.0, 0.6), (-1.2, -1.4, 0.25), (-0.9, 2.4, 0.4), (2.0, 3.0, 0.35)):
-    blob((x, y, 0.25 * s), (s * 1.4, s, s * 0.9), M_bush, 'bush', 2)
-M_flw = mat('flower', lin('#F2645A'), 0.6, emit=0.15); M_flw2 = mat('flower2', lin('#FFE08A'), 0.6, emit=0.15)
-for i in range(110):
-    x = random.uniform(-6, 7); y = random.uniform(0.75, 4.5)
-    if abs(x - TL.PED[0]) < 0.4 and abs(y - TL.PED[1]) < 0.4: continue
-    blob((x, y, 0.07), (0.035, 0.035, 0.03), M_flw if i % 3 else M_flw2, 'flw', 1)
-M_grass = mat('grassblade', lin('#7FA048'), 0.9, noise=0.3, scale=20)
-bpy.ops.mesh.primitive_cone_add(radius1=0.008, depth=0.2, vertices=4); blade = bpy.context.object; blade.name = 'blade'; assign(blade, M_grass)
-blade.location = (0, 0, -50)
-for i in range(170):
-    x = random.uniform(-6, 7); y = random.uniform(-1.8, 6)
-    if abs(y) < 0.62: continue
-    if abs(x - TL.PED[0]) < 0.3 and abs(y - TL.PED[1]) < 0.3: continue
-    for k_ in range(random.randint(4, 7)):
-        o = blade.copy(); sc.collection.objects.link(o)
-        hgt = random.uniform(0.6, 1.4)
-        o.location = (x + random.uniform(-0.05, 0.05), y + random.uniform(-0.05, 0.05), 0.1 * hgt)
-        o.rotation_euler = (random.uniform(-0.45, 0.45), random.uniform(-0.4, 0.4), 0); o.scale = (1, 1, hgt)
 M_wood = mat('wood', lin('#B0703C'), 0.7, noise=0.15, scale=12); M_iron = mat('iron', lin('#3F4660'), 0.5)
-BX, BY = 2.2, 1.6
-for k_ in range(3):
-    box((BX, BY - 0.12 + 0.1 * k_, 0.45), (1.5, 0.08, 0.035), M_wood)
-for k_ in range(2):
-    box((BX, BY + 0.2, 0.62 + 0.13 * k_), (1.5, 0.035, 0.08), M_wood)
-for sx in (-0.65, 0.65):
-    limb((BX + sx, BY - 0.15, 0), (BX + sx, BY - 0.15, 0.45), 0.025, M_iron, 'bleg', 8)
-    limb((BX + sx, BY + 0.2, 0), (BX + sx, BY + 0.2, 0.85), 0.025, M_iron, 'bleg', 8)
-LX, LY = -2.0, 1.1
-limb((LX, LY, 0), (LX, LY, 2.6), 0.04, M_iron, 'lamp', 10)
-blob((LX, LY, 2.68), (0.13, 0.13, 0.16), mat('bulb', lin('#FFE3A8'), 0.3, emit=3.0), 'bulb', 2)
-bpy.ops.mesh.primitive_cone_add(radius1=0.2, depth=0.14, location=(LX, LY, 2.85), vertices=12); assign(bpy.context.object, M_iron)
+M_wood_v = RWD.vcol_mat('woodv', rough=0.7, noise=0.15, nscale=12); M_iron_v = RWD.vcol_mat('ironv', rough=0.5, noise=0.0)
+sun = RWD.build(WMAX, M_ground, M_wood_v, M_iron_v, SUN_DIR, ENGINE)
+print(f'[build] mondo: livelli fino a q{WMAX}, {len(RWD.OBJS)} oggetti del parco', flush=True)
 
 # ------------------------------------------------------------------ the pedestal, the red button, the plaque (text in the world)
 M_stone = mat('stone', lin('#EDE3D3'), 0.6, noise=0.06, scale=9, bump=0.05, bscale=40)
@@ -279,39 +211,6 @@ for i in range(16):
     for zz in (0.81, -0.81):
         b_ = blob((xx, 0.0, zz), (0.03, 0.03, 0.03), M_bulb, 'bulb', 1); b_.parent = board
 
-# ------------------------------------------------------------------ mountains + haze cards + sky (from scene3d.py)
-def ridge(y, zbase, amp, col, seed, w=260, emit=1.0):
-    bpy.ops.mesh.primitive_grid_add(x_subdivisions=260, y_subdivisions=2, size=1); o = bpy.context.object
-    for v in o.data.vertices:
-        x = v.co.x * w; t = (v.co.y + 0.5); h = 0
-        for k, (fq, a) in enumerate(((0.03, 1.0), (0.08, 0.45), (0.21, 0.18), (0.55, 0.05))):
-            h += a * abs(math.sin(x * fq + seed * 3 + k * 1.7)) ** 0.9
-        v.co = (x, y, zbase + amp * (0.25 + 0.55 * h) * t)
-    m = mat('ridge%d' % seed, col, 1.0, emit); m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*[c * 0.25 for c in col], 1)
-    assign(o, m); bpy.ops.object.shade_smooth(); o.visible_shadow = False; return o
-
-
-ridge(120, -2, 14, lin('#9FAF8A'), 1, emit=0.85); ridge(170, -2, 24, lin('#B9BE98'), 2, emit=0.95)
-ridge(240, -2, 34, lin('#DCC7A2'), 3, emit=1.03); ridge(330, -2, 44, lin('#F2CFA8'), 4, emit=1.10)
-
-
-def haze_card(y, z0, z1, alpha, col=HAZE, strength=1.15):
-    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, y, (z0 + z1) / 2)); o = bpy.context.object
-    o.scale = (500, (z1 - z0), 1); o.rotation_euler = (math.radians(90), 0, 0)
-    m = bpy.data.materials.new('haze%d' % int(y)); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
-    tc = nt.nodes.new('ShaderNodeTexCoord'); sp_ = nt.nodes.new('ShaderNodeSeparateXYZ'); ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = (alpha, alpha, alpha, 1); ramp.color_ramp.elements[1].color = (0, 0, 0, 1)
-    em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*col, 1); em.inputs['Strength'].default_value = strength
-    trn = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader'); out = nt.nodes.new('ShaderNodeOutputMaterial')
-    nt.links.new(tc.outputs['Generated'], sp_.inputs[0]); nt.links.new(sp_.outputs['Y'], ramp.inputs['Fac'])
-    nt.links.new(ramp.outputs['Color'], mx.inputs['Fac']); nt.links.new(trn.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs['Surface'])
-    o.data.materials.append(m); o.visible_shadow = False; o.visible_diffuse = False
-    return o
-
-
-haze_card(100, -2, 6, 0.5); haze_card(150, -2, 12, 0.6); haze_card(210, -2, 20, 0.65); haze_card(300, -2, 28, 0.7)
-haze_card(60, -2, 2.5, 0.45); haze_card(28, -2, 1.2, 0.30)
-
 w = bpy.data.worlds.new('world'); w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
 tc = nt.nodes.new('ShaderNodeTexCoord'); nv = nt.nodes.new('ShaderNodeVectorMath'); nv.operation = 'NORMALIZE'
 dt = nt.nodes.new('ShaderNodeVectorMath'); dt.operation = 'DOT_PRODUCT'; dt.inputs[1].default_value = SUN_DIR
@@ -342,10 +241,6 @@ c2 = addc(c1, powr(dt.outputs['Value'], 60.0), lin('#FFE2AA'), 1.2)
 c3 = addc(c2, powr(dt.outputs['Value'], 2500.0), (1.0, 0.97, 0.86), 14.0)
 bgn = nt.nodes.new('ShaderNodeBackground'); bgn.inputs['Strength'].default_value = 1.0; outn = nt.nodes.new('ShaderNodeOutputWorld')
 nt.links.new(c3, bgn.inputs['Color']); nt.links.new(bgn.outputs['Background'], outn.inputs['Surface']); sc.world = w
-bpy.ops.object.light_add(type='SUN'); sun = bpy.context.object; sun.data.energy = 5.0; sun.data.color = lin('#FFA25C'); sun.data.angle = math.radians(1.5)
-sun.rotation_euler = SUN_DIR.to_track_quat('Z', 'Y').to_euler()
-bpy.ops.object.light_add(type='SUN'); fill = bpy.context.object; fill.data.energy = 1.1; fill.data.color = lin('#C4B4E4'); fill.data.angle = math.radians(45)
-fill.rotation_euler = Vector((0.3, -0.5, 1.0)).normalized().to_track_quat('Z', 'Y').to_euler()
 # warm rim/key on the pedestal side so the macro reads (small area light)
 bpy.ops.object.light_add(type='AREA', location=(px - 0.9, py - 1.0, 1.2)); key = bpy.context.object
 key.data.energy = 25; key.data.size = 0.8; key.data.color = lin('#FFD2A0')
@@ -379,11 +274,16 @@ def apply_preset(name):
         c.volume_step_rate = 2.0 if vol >= 2 else 6.0; c.volume_max_steps = 256 if vol >= 2 else 48
         try: c.use_light_tree = True
         except Exception: pass
-    else:
-        e = sc.eevee
-        e.taa_render_samples = P['samples']; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 6
-        e.use_raytracing = False; e.use_fast_gi = True
-        e.volumetric_tile_size = '8'; e.volumetric_samples = 32; e.use_volumetric_shadows = bool(vol); e.volumetric_end = 40
+    return P
+
+
+def apply_config(name, wl):
+    """engine preset + world level: EEVEE takes samples/shadows/AO/ray tracing/volume from the world level"""
+    P = apply_preset(name)
+    WL = RWD.set_level(wl, vb if ENGINE == 'EEVEE' else None)
+    if ENGINE == 'EEVEE':
+        P['samples'] = A.samples or WL['taa']; sc.eevee.taa_render_samples = P['samples']; P['volume'] = int(WL['vol'])
+    nl = int(np.sum(LEAF_LV <= wl)); P['leaves'] = nl
     return P
 
 
@@ -419,7 +319,7 @@ def quads_mesh(name, n, cols, emit=0.15):
 
 
 conf = quads_mesh('confetti', NC, CONF_COLS)
-LEAF_N = 40
+LEAF_LV = np.concatenate([np.full(RWD.LEAVES[L], L) for L in range(1, 5)]); LEAF_N = len(LEAF_LV)
 leaves = quads_mesh('leaves', LEAF_N, ['#C9822F', '#E0A33A', '#9C6A2A', '#7FA048'], emit=0.05)
 LF0 = np.stack([rng.uniform(-3.5, 3.5, LEAF_N), rng.uniform(-1.8, 3.0, LEAF_N), rng.uniform(0, 3.6, LEAF_N)], -1)
 LFP = rng.uniform(0, 6.28, (LEAF_N, 4))
@@ -469,6 +369,7 @@ def particles(t):
     z = (LF0[:, 2] - 0.32 * t) % 3.6
     LP = np.stack([LF0[:, 0] + 0.25 * np.sin(1.3 * t + LFP[:, 0]) + 0.08 * t, LF0[:, 1] + 0.12 * np.sin(1.1 * t + LFP[:, 1]), z + 0.02], -1)
     lu, lv = orient(LFP, np.full((LEAF_N, 3), 1.6), t)
+    LP[LEAF_LV > RWD.LEVEL[0]] = (0, 0, -50)
     update_quads(leaves, LP, lu, lv, np.full(LEAF_N, 0.045), np.full(LEAF_N, 0.026))
 
 
@@ -513,6 +414,7 @@ def apply(f):
     bulb_bs.inputs['Emission Color'].default_value = (*lin('#FFE6A0'), 1)
     bulb_bs.inputs['Emission Strength'].default_value = 0.0 if t < TL.T_FLIP + 0.3 else (6.0 if int(t * 6) % 2 else 2.0)
     particles(t)
+    RWD.animate(t, tuple(p))
     sc.frame_current = f
 
 
@@ -585,31 +487,36 @@ def eevee_check():
 
 
 os.makedirs(A.out, exist_ok=True)
-apply_preset(CONFIGS[0])
+if A.check:
+    bad = RWD.ground_check()
+    print(f'[build] controllo terreno: {len(bad)} oggetti fuori posto' + ''.join('\n  ' + b for b in bad), flush=True); sys.exit(1 if bad else 0)
+apply_config(CONFIGS[0], WMAX)
 apply(1)
 T_BUILD = time.time() - T_START
 print(f'[build] costruzione scena: {T_BUILD:.1f} s ({len(sc.objects)} oggetti, motore {ENGINE}, {A.w}x{A.h})', flush=True)
 device_test()
 frames = parse_frames(A.frames)
-BENCH = bool(A.configs)
-for ci, name in enumerate(CONFIGS):
-    P = apply_preset(name)
-    out = os.path.join(os.path.abspath(A.out), name) if BENCH else os.path.abspath(A.out)
+BENCH = bool(A.configs or A.worlds)
+RUNS = [(c, w) for c in CONFIGS for w in WORLDS]
+for ci, (name, wl) in enumerate(RUNS):
+    tag_ = f'{name}_q{wl}'
+    out = os.path.join(os.path.abspath(A.out), tag_) if BENCH else os.path.abspath(A.out)
     os.makedirs(out, exist_ok=True)
     warm = 0.0
-    if BENCH or ENGINE == 'EEVEE':        # first render: kernel/shader compilation, timed apart
-        apply(frames[0]); t0 = time.time(); render_to(os.path.join(out, '_warm.exr')); warm = time.time() - t0
-        print(f'[build] {name}: primo render (compilazione) {warm:.1f} s', flush=True)
-        if ENGINE == 'EEVEE' and ci == 0: eevee_check()
+    if ci == 0 and (BENCH or ENGINE == 'EEVEE'):   # first render at the highest level: every shader compiled, timed apart
+        apply_config(name, WMAX); apply(frames[0]); t0 = time.time(); render_to(os.path.join(out, '_warm.exr')); warm = time.time() - t0
+        print(f'[build] {tag_}: primo render (compilazione, livello q{WMAX}) {warm:.1f} s', flush=True)
+        if ENGINE == 'EEVEE': eevee_check()
+    P = apply_config(name, wl)
     times = []; t_apply = []; t_wall = []
-    print(f'[build] render {name} ({P["label"]}): inizio {len(frames)} fotogrammi', flush=True)
+    print(f'[build] render {tag_} ({P["label"]}, mondo q{wl}, {P["samples"]} campioni): inizio {len(frames)} fotogrammi', flush=True)
     for n_, f in enumerate(frames, 1):
         ta = time.time(); apply(f); t_apply.append(time.time() - ta)
         t0 = time.time(); render_to(os.path.join(out, f'w_{f:04d}.exr')); dt_ = time.time() - t0
         times.append(dt_); t_wall.append((t0, t0 + dt_))
-        print(f'[frame] {f}/{TL.FRAMES} secondi={dt_:.2f} preset={name} ({n_}/{len(frames)})', flush=True)
+        print(f'[frame] {f}/{TL.FRAMES} secondi={dt_:.2f} preset={name} mondo=q{wl} ({n_}/{len(frames)})', flush=True)
     tj = os.path.join(out, 'timing.json') if BENCH else A.timing
     if tj:
-        json.dump(dict(preset=name, engine=ENGINE, device=DEVICE, build_s=T_BUILD, warm_s=warm, frame_s=times, apply_s=t_apply, wall=t_wall,
+        json.dump(dict(preset=name, world=wl, engine=ENGINE, device=DEVICE, build_s=T_BUILD, warm_s=warm, frame_s=times, apply_s=t_apply, wall=t_wall,
                        frames=frames, w=A.w, h=A.h, samples=P['samples'], volume=P.get('volume', 0)), open(tj, 'w'))
-    print(f'[build] render {name}: fine, {sum(times):.1f} s', flush=True)
+    print(f'[build] render {tag_}: fine, {sum(times):.1f} s', flush=True)

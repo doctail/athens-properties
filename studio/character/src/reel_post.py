@@ -2,9 +2,11 @@
 world frame (EXR colour + depth from reel_scene.py, or rebuilt by reprojection from the two key frames around it in a slow
 shot, reel_warp.py) -> Nico composited per frame (screen-sized crop of his SVG, perspective of the camera-facing
 billboard, depth test against the world, depth of field blur, soft contact shadow) -> screen-space god rays from the sun
--> warm dust motes, white flash on the boom, whip blur, bloom, vignette, S-curve, grain -> captions (1-2 words, on the voice).
-python -u reel_post.py --world DIR --out DIR [--w 1080 --h 1920] [--frames 1-240 | 1,21,...] [--sparse N] [--follow 1]
-       [--jobs N]          writes DIR/p_####.png"""
+-> depth fog (aerial perspective from the EXR depth), camera motion blur from depth (fast shots only), god rays
+-> warm dust motes, white flash on the boom, whip blur, bloom, chromatic aberration, vignette, S-curve, grain
+-> caption-free frame BASE/b_####.png -> captions (reel_caps.py, re-runnable alone from BASE) -> DIR/p_####.png.
+python -u reel_post.py --world DIR --out DIR [--base DIR (default: OUT/../base)] [--w 1080 --h 1920] [--frames 1-240 | 1,21,...]
+       [--sparse N] [--follow 1] [--jobs N] [--fog 1.0] [--mblur 1.0]"""
 import argparse, io, math, os, re, sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -17,34 +19,18 @@ ap.add_argument('--world', required=True); ap.add_argument('--out', required=Tru
 ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920)
 ap.add_argument('--frames', default=f'1-{TL.FRAMES}'); ap.add_argument('--sparse', type=int, default=1)
 ap.add_argument('--follow', type=int, default=0); ap.add_argument('--jobs', type=int, default=0)
-ap.add_argument('--godrays', type=float, default=1.0)
+ap.add_argument('--godrays', type=float, default=1.0); ap.add_argument('--fog', type=float, default=1.0)
+ap.add_argument('--mblur', type=float, default=1.0); ap.add_argument('--base', default='')
 A = ap.parse_args()
+BASE = A.base or os.path.join(os.path.dirname(os.path.abspath(A.out)), 'base')
+import reel_caps as RC
 W, H = A.w, A.h; k = W / 1080
-FONT = os.path.join(TL.ASSETS, 'InterDisplay-Black.otf')
-INK = (20, 14, 12); YEL = (255, 214, 72)
-PUNCT = {'RULE': 'RULE:', 'PRESS IT': 'PRESS IT.', 'PRESSED IT': 'PRESSED IT.', 'SILENCE': 'SILENCE...', 'IN CONFETTI': 'IN CONFETTI!',
-         'ONE MILLION': 'ONE MILLION!', 'EXPLODED': 'EXPLODED'}
 PLAN = TL.render_plan(A.sparse)
 SUN_DIR = np.array([-0.22, 1.0, 0.13]); SUN_DIR /= np.linalg.norm(SUN_DIR)     # same as reel_scene.py
 BW, BH, FEET = 1.5 * 700 / 900, 1.5, 0.683                                       # Nico billboard (m), as before in 3D
 TINT = np.array([1.0, 0.93, 0.86], np.float32)                                   # warm multiply the billboard had
 SHADOW_COL = np.array([0.105, 0.068, 0.196], np.float32)                         # #5B4A7A linear, contact shadow
 
-
-def word_img(t, size, fill):
-    font = ImageFont.truetype(FONT, int(size * k)); st = max(2, int(size * k * 0.11))
-    l, tp, r, b = font.getbbox(t, stroke_width=st)
-    im = Image.new('RGBA', (r - l + 24, b - tp + 24 + int(8 * k)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    d.text((12 - l + int(4 * k), 12 - tp + int(7 * k)), t, font=font, fill=INK + (150,), stroke_width=st, stroke_fill=INK + (150,))
-    d.text((12 - l, 12 - tp), t, font=font, fill=fill + (255,), stroke_width=st, stroke_fill=INK + (255,))
-    if im.width > 0.9 * W:
-        s = 0.9 * W / im.width; im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
-    return im
-
-
-CAPS = [(PUNCT.get(t, t), t0, t1, acc) for (t, t0, t1, acc) in TL.captions()]
-IMGS = [word_img(c[0], 104, YEL if c[3] else (255, 255, 255)) for c in CAPS]
-CAP_Y = 0.79
 
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.45) / (H / 2)) ** 2)
@@ -168,6 +154,60 @@ def nico(f, rgb, z):
     return rgb * (1 - al) + lin_ * al
 
 
+# ------------------------------------------------------------------ depth fog and camera motion blur (world only, before Nico)
+HAZE = np.array([0.93, 0.58, 0.32], np.float32)        # #F7C99A linear
+SUNHAZE = np.array([1.0, 0.80, 0.50], np.float32)
+
+
+def fog(f, rgb, z, start=5.0, dist=45.0, amount=0.33):
+    """aerial perspective: haze grows with planar depth (sky excluded, it is already hazy), brighter toward the sun"""
+    if A.fog <= 0: return rgb
+    fr = f - 1; p = RW.cam_np(fr)[0]
+    sx, sy, sz = RW.project(fr, (p + SUN_DIR * 1e4)[None, :], W, H)
+    k_ = (1 - np.exp(-np.maximum(z - start, 0) / dist)) * amount * A.fog
+    k_ = np.where(z >= 300, 0.0, k_)[..., None].astype(np.float32)
+    if sz[0] > 0:
+        d = np.sqrt(((xx - sx[0]) / W) ** 2 + ((yy - sy[0]) / H) ** 2)
+        g = np.clip(1 - d / 0.8, 0, 1)[..., None] ** 2
+        col = HAZE * (1 - g) + SUNHAZE * 1.6 * g
+    else:
+        col = HAZE
+    return rgb * (1 - k_) + col * k_
+
+
+def motion_blur(f, rgb, z, taps=7):
+    """camera motion blur from depth: every pixel is smeared along its screen motion between this frame and half a frame
+    earlier (180-degree shutter); skipped at cuts and when the motion is under ~1.5 px"""
+    if A.mblur <= 0: return rgb
+    fr = f - 1
+    if fr < 1 or TL.shot_of(fr / TL.FPS) != TL.shot_of((fr - 1) / TL.FPS): return rgb
+    q = 2; h, w = H // q, W // q
+    zs = np.asarray(Image.fromarray(z).resize((w, h), Image.NEAREST))
+    P = RW.unproject(fr, zs, w, h)
+    px, py, pz = RW.project(fr - 1, P, w, h)
+    gy, gx = np.mgrid[0:h, 0:w].astype(np.float32)
+    vx = (gx - px) * 0.5 * q * A.mblur; vy = (gy - py) * 0.5 * q * A.mblur
+    bad = (pz <= 1e-3) | ~np.isfinite(vx) | ~np.isfinite(vy)
+    vx[bad] = 0; vy[bad] = 0
+    lim = 40 * k; vx = np.clip(vx, -lim, lim); vy = np.clip(vy, -lim, lim)
+    if np.percentile(np.hypot(vx, vy), 90) < 1.5 * k: return rgb
+    vx = np.asarray(Image.fromarray(vx.astype(np.float32)).resize((W, H), Image.BILINEAR)); vy = np.asarray(Image.fromarray(vy.astype(np.float32)).resize((W, H), Image.BILINEAR))
+    acc = np.zeros_like(rgb)
+    for i in range(taps):
+        s_ = i / (taps - 1) - 0.5
+        acc += RW.sample(rgb, xx + vx * s_, yy + vy * s_)
+    return acc / taps
+
+
+def aberration(a, amt=0.0022):
+    """lateral chromatic aberration: red scaled out, blue scaled in, from the centre (display space)"""
+    cx, cy = W / 2, H / 2
+    out_ = a.copy()
+    out_[..., 0] = RW.sample(a[..., 0:1], cx + (xx - cx) / (1 + amt), cy + (yy - cy) / (1 + amt))[..., 0]
+    out_[..., 2] = RW.sample(a[..., 2:3], cx + (xx - cx) / (1 - amt), cy + (yy - cy) / (1 - amt))[..., 0]
+    return out_
+
+
 # ------------------------------------------------------------------ god rays: radial blur of the bright sky toward the sun
 def godrays(f, rgb, z, strength=0.30):
     fr = f - 1
@@ -217,6 +257,8 @@ def whip(a, t):
 def frame(f):
     t0_ = time.time(); t = (f - 1) / TL.FPS
     rgb, z, src = world(f)
+    rgb = motion_blur(f, rgb, z)
+    rgb = fog(f, rgb, z)
     rgb = godrays(f, rgb, z)
     rgb = nico(f, rgb, z)
     a = np.clip(rgb, 0, 1); a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(a, 1 / 2.4) - 0.055)
@@ -235,17 +277,13 @@ def frame(f):
         glow = np.clip(1.25 - rad, 0, 1)[..., None] ** 1.5
         k_ = np.clip(fl * (0.55 + 0.6 * glow), 0, 1)
         a = a * (1 - k_) + k_ * np.array([1.0, 0.98, 0.93], np.float32)
+    a = aberration(a)
     a = a * burn
     a = np.clip(a, 0, 1); a = a + 0.20 * (a - a * a) * (2 * a - 1) * 2
     a = a + np.random.default_rng(f).normal(0, 0.010, (H, W, 1)).astype(np.float32)
     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
-    for i, (txt, T0, T1, acc) in enumerate(CAPS):
-        if t < T0 or t >= T1: continue
-        u = (t - T0) / 0.12
-        s = 0.75 + 0.25 * TL.outback(u, 2.2) if u < 1 else 1.0
-        wi = IMGS[i]
-        wimg = wi.resize((max(1, int(wi.width * s)), max(1, int(wi.height * s))), Image.LANCZOS)
-        im.paste(wimg, (int(W / 2 - wimg.width / 2), int(CAP_Y * H - wimg.height / 2)), wimg)
+    im.save(os.path.join(BASE, f'b_{f:04d}.png'), compress_level=1)       # caption-free: reel_caps.py can redo captions alone
+    RC.draw(im, t)
     im.save(os.path.join(A.out, f'p_{f:04d}.png'), compress_level=1)
     return f, src, time.time() - t0_
 
@@ -257,7 +295,7 @@ def parse_frames(s):
 
 
 if __name__ == '__main__':
-    os.makedirs(A.out, exist_ok=True)
+    os.makedirs(A.out, exist_ok=True); os.makedirs(BASE, exist_ok=True)
     t0 = time.time(); fs = parse_frames(A.frames)
     jobs = A.jobs or max(1, (os.cpu_count() or 2) - 1)
     print(f'[build] post: inizio {len(fs)} fotogrammi, {jobs} processi, sparso N={A.sparse} '

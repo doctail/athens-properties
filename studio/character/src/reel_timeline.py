@@ -224,9 +224,9 @@ def cam(frame):
         g = lerp(add(BTN, (0, -0.10, -0.25)), add(BTN, (0.01, -0.12, -0.24)), e)
         return dict(pos=p, tgt=g, lens=lerp((34,), (38,), e)[0], roll=lerp((-5,), (2,), e)[0], focus=add(BTN, (0, -0.15, -0.16)), fstop=4.0)
     if i == 1:   # wide: crane down while tracking Nico walking in
-        p = lerp((-2.2, -4.4, 2.1), (-1.0, -3.5, 1.0), e)
-        g = lerp((-0.6, 1.2, 0.5), (0.1, 1.0, 0.55), e)
-        return dict(pos=p, tgt=g, lens=26, roll=lerp((3,), (0,), e)[0], focus=(nx, 0, 0.5), fstop=5.6)
+        p = lerp((nx - 1.9, -3.3, 1.55), (nx - 0.9, -2.8, 0.85), e)
+        g = lerp((nx + 0.1, 0.9, 0.45), (nx + 0.35, 0.8, 0.50), e)
+        return dict(pos=p, tgt=g, lens=lerp((32,), (36,), e)[0], roll=lerp((3,), (0,), e)[0], focus=(nx, 0, 0.5), fstop=5.6)
     if i == 2:   # medium: orbit around Nico and the pedestal
         M = ((nx + PED[0]) / 2, 0.1, 0.48)
         p = lerp(add(M, (-1.05, -1.55, 0.30)), add(M, (-0.25, -1.75, 0.18)), e)
@@ -241,9 +241,9 @@ def cam(frame):
         p = lerp((N[0] - 0.03, -0.62, EYE_Z + 0.02), (N[0] + 0.02, -0.46, EYE_Z + 0.01), u)
         return dict(pos=p, tgt=g, lens=50, roll=lerp((0,), (-5,), u)[0], focus=g, fstop=2.8)
     if i == 5:   # wide aerial: crane up and back, the whole park
-        p = lerp((-1.6, -2.8, 1.0), (-3.4, -6.2, 4.6), e)
-        g = lerp((0.3, 0.6, 0.45), (0.4, 1.2, 0.3), e)
-        return dict(pos=p, tgt=g, lens=lerp((24,), (28,), e)[0], roll=lerp((-4,), (2,), e)[0], focus=(nx, 0, 0.5), fstop=8)
+        p = lerp((-1.3, -2.5, 0.9), (-2.3, -4.3, 2.9), e)
+        g = lerp((0.3, 0.5, 0.45), (0.35, 0.8, 0.35), e)
+        return dict(pos=p, tgt=g, lens=lerp((30,), (46,), e)[0], roll=lerp((-4,), (2,), e)[0], focus=(nx, 0, 0.5), fstop=8)
     if i == 6:   # close low angle on the button: it fires, whip up toward the sun (white flash in post)
         p = lerp(add(BTN, (0.62, 0.30, -0.36)), add(BTN, (0.50, 0.38, -0.42)), e)
         w = inout((t - T_BOOM) / 0.24)
@@ -276,6 +276,40 @@ def captions():
         t1 = min(nxt, ws[g[-1]]['end'] + 0.35)
         txt = ' '.join(ws[k]['w'] for k in g).upper()
         out_.append((txt, t0, t1, any(k in accent for k in g)))
+    return out_
+
+
+# ------------------------------------------------------------------ caption placement: never on Nico's face
+CAP_HALF_H = 0.035                     # half height of a caption line (frame fraction, uniform size in reel_caps.py)
+CAP_X = (0.08, 0.92)                   # conservative horizontal extent of the widest caption
+CAP_YS = (0.79, 0.72, 0.86, 0.64, 0.30, 0.22)   # preferred centre heights, in order (0.79 = above the reels UI band)
+
+
+def face_box(frame):
+    """screen box of Nico's eyes + mouth (x +-0.14 m, z 0.56..0.78 m above the feet, following the jump), or None"""
+    t = frame / FPS
+    if not nico_visible(t): return None
+    nx = nico_x(frame); j = pose(frame).get('jump', 0) * UNIT_M
+    pts = [project(frame, (nx + dx, 0.0, z + j)) for dx in (-0.14, 0.14) for z in (0.56, 0.78)]
+    if any(q is None for q in pts): return None
+    xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
+    b = (min(xs), min(ys), max(xs), max(ys))
+    return b if b[2] > 0 and b[0] < 1 and b[3] > 0 and b[1] < 1 else None
+
+
+def caption_layout():
+    """[(text, t0, t1, accent, y_centre)]: for each caption the first height of CAP_YS whose band never touches the face
+    during the caption (the band of a caption stays fixed: no jumping); if none is free, the least covered one"""
+    out_ = []
+    for (txt, t0, t1, acc) in captions():
+        fs = range(int(math.ceil(t0 * FPS)), min(FRAMES, int(math.ceil(t1 * FPS))))
+        boxes = [b for b in (face_box(f) for f in fs) if b]
+        best = None
+        for y in CAP_YS:
+            hit = sum(1 for b in boxes if b[1] < y + CAP_HALF_H and y - CAP_HALF_H < b[3] and b[0] < CAP_X[1] and CAP_X[0] < b[2])
+            if best is None or hit < best[0]: best = (hit, y)
+            if hit == 0: break
+        out_.append((txt, t0, t1, acc, best[1]))
     return out_
 
 
