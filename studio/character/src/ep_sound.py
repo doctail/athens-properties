@@ -201,6 +201,27 @@ def s_cheer(t, L):
         m = int(0.025 * SR); put(sfx, bandnoise(m, 1000, 6000) * env(m, 0.0005, 0.006), t + rng.uniform(0, L), 0.06, rng.uniform(-0.9, 0.9))
 
 
+def s_coins(t, L):                 # a stream of small metallic clinks (coins landing / flying)
+    n = int(L * 26)
+    for j in range(n):
+        tj = t + L * (j / max(1, n)) ** 0.9 + rng.uniform(0, 0.03); f0 = rng.uniform(2600, 4200)
+        put(sfx, tone(f0, 0.12, (1, .6, .35, .2), 0.0005, 0.035) + tone(f0 * 1.51, 0.1, (1,), 0.0005, 0.02) * 0.4, tj, 0.05, rng.uniform(-0.6, 0.6))
+def s_register(t, L):              # drawer thunk + bell (cha-ching)
+    put(sfx, sweep(180, 60, 0.15, 0.05), t, 0.35); m = int(0.06 * SR); put(sfx, bandnoise(m, 800, 5000) * env(m, 0.001, 0.02), t, 0.3)
+    for j, f in enumerate((2093.0, 2637.0)): put(sfx, tone(f, 0.9, (1, .3, .15), 0.001, 0.35), t + 0.12 + 0.08 * j, 0.12)
+def s_engine(t, L):                # diesel idle -> pull away
+    n = int(L * SR); tr = np.arange(n) / SR
+    f0 = 38 + 22 * np.clip(tr / L, 0, 1)
+    sig = np.sin(2 * np.pi * np.cumsum(f0) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * f0 * 0.5 * tr)) + bandnoise(n, 60, 500) * 0.4
+    put(sfx, sig * np.minimum(1, tr / 0.3) * np.clip((L - tr) / 0.6, 0, 1), t, 0.22)
+def s_horn(t, L):                  # two-tone friendly honk
+    for j in range(2): put(sfx, saw(311.1, 0.22, 0.01, 0.2, 8) + saw(392.0, 0.22, 0.01, 0.2, 8), t + 0.3 * j, 0.06)
+def s_type(t, L):                  # keyboard taps
+    n = int(L * 9)
+    for j in range(n):
+        m = int(0.02 * SR); put(sfx, bandnoise(m, 2500, 9000) * env(m, 0.0003, 0.006), t + j / 9 + rng.uniform(0, 0.03), 0.25, 0.2)
+
+
 SFX = {k[2:]: v for k, v in globals().items() if k.startswith('s_')}
 missing = sorted({nm for _, nm, _ in C['sfx'] if nm not in SFX})
 if missing: print(f'[build] suono: effetti sconosciuti ignorati: {missing}', flush=True)

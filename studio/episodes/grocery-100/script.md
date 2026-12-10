@@ -8,26 +8,28 @@ Sets (3 of max 3): supermarket checkout · farm (field + barn) · road (truck, f
 The $100 IS the scene: 100 gold coins on the checkout belt that physically split, fly and stack under 3D number signs.
 
 ## Voice (narrator, American English, Piper en_US-ryan-high, voice.json)
+Spoken amounts are written out for Piper; captions show the digits ($18.90 etc.) via `cap_merge` in shots.json. Final lines = `voice.json`.
+
 | # | line | step / picture |
 |---|---|---|
-| 1 | Where does $100 of groceries actually go? | HOOK 0-2 s: macro on 100 coins on the belt, register screen $100.00 |
+| 1 | Where does a hundred dollars of groceries actually go? | HOOK 0-2 s: macro on 100 coins on the belt, register screen $100.00 |
 | 2 | Let's follow every dollar. | Nico at the checkout |
-| 3 | Beep. $100 leaves your card. | STEP 1 ($100): card tap, coins slide into the register |
+| 3 | A hundred dollars leaves your card. | STEP 1 ($100): coins slide into the register |
 | 4 | First stop: the farm. | whip to the farm |
-| 5 | Farms get $18.90. | STEP 2 ($18.90): 19 coins fly to Walt's crate, 3D sign "$18.90" |
+| 5 | Farms get eighteen dollars and ninety cents. | STEP 2 ($18.90): 19 coins fly to Walt's crate, 3D sign "$18.90" |
 | 6 | That's USDA data, from 2025. | sign "USDA 2025" on the barn |
-| 7 | So where's the other $81.10? | STEP 3 ($81.10): the big pile, sign "$81.10" |
+| 7 | So where's the other eighty-one dollars and ten cents? | STEP 3 ($81.10): the big pile, sign "$81.10" |
 | 8 | Everything after the farm: | truck drives out |
 | 9 | processing, trucking, storage, wholesale, and the store. | road: food plant, truck, warehouse, store (one word each = one place) |
-| 10 | In 2023, processing alone took $26.60. | STEP 4 ($26.60): coins pour into the food plant, bar grows over the farm bar |
+| 10 | In 2023, processing alone took twenty-six dollars and sixty cents. | STEP 4 ($26.60): coins pour into the food plant, bar grows over the farm bar |
 | 11 | That's more than the farm got. | two 3D bars side by side, the plant bar taller |
 | 12 | Every truck, warehouse and shelf takes its slice. | Dee the trucker, coins peel off |
 | 13 | Now the twist. | white flash |
-| 14 | Spend the same $100 at a restaurant... | TWIST: the diner, 100 coins on the table |
-| 15 | and farms get just $7.50. | only 8 coins roll to the farm sign "$7.50" |
+| 14 | Spend the same hundred dollars at a restaurant... | TWIST: the diner, 100 coins on the table |
+| 15 | and farms get just seven dollars and fifty cents. | only 8 coins roll to the farm sign "$7.50"; 92 go into the diner |
 | 16 | The rest pays for cooking and serving it. | Nico at the diner, plate |
 | 17 | So: how much did you think farms got? | Nico points at the camera |
-| 18 | Comment your guess! | CTA: comment box in the world types "I guessed $50" |
+| 18 | Comment your guess below! | CTA: comment box in the world types "I guessed $50" |
 
 ## Editor pass (what was cut and why)
 - Cut "the supermarket keeps only 1-2 cents": industry figure (FMI), not federal, and the FAH retail share was not verifiable -> no number for the store.

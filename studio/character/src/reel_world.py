@@ -666,7 +666,7 @@ def ground_check(extra=()):
         co = np.zeros(len(o.data.vertices) * 3); o.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
         if not len(co): continue
         mw = np.array(o.matrix_world); co = co @ mw[:3, :3].T + mw[:3, 3]
-        if co[:, 0].mean() < -100: continue          # episode sets far from the park (hallway): not on the terrain
+        if co[:, 0].mean() < -100 or co[:, 0].mean() > 300: continue   # episode sets far from the park (hallway, farm, road): own floor
         top = co[:, 2].max(); h = height(co[:, 0], co[:, 1])
         under = (co[:, 2] < h - 0.25).mean()
         if top < float(np.max(h)) - 0.01 or under > 0.02: bad.append(f'{o.name}: {under * 100:.1f}% vertici > 25 cm sotto il terreno')

@@ -1,0 +1,844 @@
+{
+ "text": "Where does a hundred dollars of groceries actually go? Let's follow every dollar. A hundred dollars leaves your card. First stop: the farm. Farms get eighteen dollars and ninety cents. That's USDA data, from 2025. So where's the other eighty-one dollars and ten cents? Everything after the farm: processing, trucking, storage, wholesale, and the store. In 2023, processing alone took twenty-six dollars and sixty cents. That's more than the farm got. Every truck, warehouse and shelf takes its slice. Now the twist. Spend the same hundred dollars at a restaurant... and farms get just seven dollars and fifty cents. The rest pays for cooking and serving it. So: how much did you think farms got? Comment your guess below!",
+ "voice": "en_US-ryan-high",
+ "length_scale": 1.12,
+ "lead_s": 0.1,
+ "speech_end_s": 48.734,
+ "duration_s": 51.134,
+ "n_words": 119,
+ "words": [
+  {
+   "w": "Where",
+   "t": 0.1,
+   "end": 0.34,
+   "chunk": 0,
+   "key": "where"
+  },
+  {
+   "w": "does",
+   "t": 0.34,
+   "end": 0.5,
+   "chunk": 0,
+   "key": "does"
+  },
+  {
+   "w": "a",
+   "t": 0.5,
+   "end": 0.66,
+   "chunk": 0,
+   "key": "a"
+  },
+  {
+   "w": "hundred",
+   "t": 0.66,
+   "end": 0.9,
+   "chunk": 0,
+   "key": "hundred"
+  },
+  {
+   "w": "dollars",
+   "t": 0.9,
+   "end": 1.22,
+   "chunk": 0,
+   "key": "dollars"
+  },
+  {
+   "w": "of",
+   "t": 1.22,
+   "end": 1.38,
+   "chunk": 0,
+   "key": "of"
+  },
+  {
+   "w": "groceries",
+   "t": 1.38,
+   "end": 2.1,
+   "chunk": 0,
+   "key": "groceries"
+  },
+  {
+   "w": "actually",
+   "t": 2.1,
+   "end": 2.34,
+   "chunk": 0,
+   "key": "actually"
+  },
+  {
+   "w": "go?",
+   "t": 2.34,
+   "end": 2.805,
+   "chunk": 0,
+   "key": "go"
+  },
+  {
+   "w": "Let's",
+   "t": 3.105,
+   "end": 3.425,
+   "chunk": 1,
+   "key": "lets"
+  },
+  {
+   "w": "follow",
+   "t": 3.425,
+   "end": 3.825,
+   "chunk": 1,
+   "key": "follow"
+  },
+  {
+   "w": "every",
+   "t": 3.825,
+   "end": 4.065,
+   "chunk": 1,
+   "key": "every"
+  },
+  {
+   "w": "dollar.",
+   "t": 4.065,
+   "end": 4.556,
+   "chunk": 1,
+   "key": "dollar"
+  },
+  {
+   "w": "A",
+   "t": 4.906,
+   "end": 5.146,
+   "chunk": 2,
+   "key": "a2"
+  },
+  {
+   "w": "hundred",
+   "t": 5.146,
+   "end": 5.386,
+   "chunk": 2,
+   "key": "hundred2"
+  },
+  {
+   "w": "dollars",
+   "t": 5.386,
+   "end": 5.786,
+   "chunk": 2,
+   "key": "dollars2"
+  },
+  {
+   "w": "leaves",
+   "t": 5.786,
+   "end": 6.186,
+   "chunk": 2,
+   "key": "leaves"
+  },
+  {
+   "w": "your",
+   "t": 6.186,
+   "end": 6.346,
+   "chunk": 2,
+   "key": "your"
+  },
+  {
+   "w": "card.",
+   "t": 6.346,
+   "end": 6.752,
+   "chunk": 2,
+   "key": "card"
+  },
+  {
+   "w": "First",
+   "t": 7.152,
+   "end": 7.552,
+   "chunk": 3,
+   "key": "first"
+  },
+  {
+   "w": "stop:",
+   "t": 7.552,
+   "end": 8.032,
+   "chunk": 3,
+   "key": "stop"
+  },
+  {
+   "w": "the",
+   "t": 8.032,
+   "end": 8.192,
+   "chunk": 3,
+   "key": "the"
+  },
+  {
+   "w": "farm.",
+   "t": 8.192,
+   "end": 8.662,
+   "chunk": 3,
+   "key": "farm"
+  },
+  {
+   "w": "Farms",
+   "t": 8.912,
+   "end": 9.392,
+   "chunk": 4,
+   "key": "farms"
+  },
+  {
+   "w": "get",
+   "t": 9.392,
+   "end": 9.632,
+   "chunk": 4,
+   "key": "get"
+  },
+  {
+   "w": "eighteen",
+   "t": 9.632,
+   "end": 10.019,
+   "chunk": 4,
+   "key": "eighteen"
+  },
+  {
+   "w": "dollars",
+   "t": 10.019,
+   "end": 10.407,
+   "chunk": 4,
+   "key": "dollars3"
+  },
+  {
+   "w": "and",
+   "t": 10.407,
+   "end": 10.795,
+   "chunk": 4,
+   "key": "and"
+  },
+  {
+   "w": "ninety",
+   "t": 10.795,
+   "end": 11.183,
+   "chunk": 4,
+   "key": "ninety"
+  },
+  {
+   "w": "cents.",
+   "t": 11.183,
+   "end": 11.57,
+   "chunk": 4,
+   "key": "cents"
+  },
+  {
+   "w": "That's",
+   "t": 11.87,
+   "end": 12.11,
+   "chunk": 5,
+   "key": "thats"
+  },
+  {
+   "w": "USDA",
+   "t": 12.11,
+   "end": 12.83,
+   "chunk": 5,
+   "key": "usda"
+  },
+  {
+   "w": "data,",
+   "t": 12.83,
+   "end": 13.23,
+   "chunk": 5,
+   "key": "data"
+  },
+  {
+   "w": "from",
+   "t": 13.23,
+   "end": 13.47,
+   "chunk": 5,
+   "key": "from"
+  },
+  {
+   "w": "2025.",
+   "t": 13.47,
+   "end": 14.808,
+   "chunk": 5,
+   "key": "2025"
+  },
+  {
+   "w": "So",
+   "t": 15.208,
+   "end": 15.448,
+   "chunk": 6,
+   "key": "so"
+  },
+  {
+   "w": "where's",
+   "t": 15.448,
+   "end": 15.768,
+   "chunk": 6,
+   "key": "wheres"
+  },
+  {
+   "w": "the",
+   "t": 15.768,
+   "end": 15.928,
+   "chunk": 6,
+   "key": "the2"
+  },
+  {
+   "w": "other",
+   "t": 15.928,
+   "end": 16.168,
+   "chunk": 6,
+   "key": "other"
+  },
+  {
+   "w": "eighty-one",
+   "t": 16.168,
+   "end": 16.561,
+   "chunk": 6,
+   "key": "eightyone"
+  },
+  {
+   "w": "dollars",
+   "t": 16.561,
+   "end": 16.954,
+   "chunk": 6,
+   "key": "dollars4"
+  },
+  {
+   "w": "and",
+   "t": 16.954,
+   "end": 17.347,
+   "chunk": 6,
+   "key": "and2"
+  },
+  {
+   "w": "ten",
+   "t": 17.347,
+   "end": 17.74,
+   "chunk": 6,
+   "key": "ten"
+  },
+  {
+   "w": "cents?",
+   "t": 17.74,
+   "end": 18.133,
+   "chunk": 6,
+   "key": "cents2"
+  },
+  {
+   "w": "Everything",
+   "t": 18.483,
+   "end": 18.963,
+   "chunk": 7,
+   "key": "everything"
+  },
+  {
+   "w": "after",
+   "t": 18.963,
+   "end": 19.203,
+   "chunk": 7,
+   "key": "after"
+  },
+  {
+   "w": "the",
+   "t": 19.203,
+   "end": 19.283,
+   "chunk": 7,
+   "key": "the3"
+  },
+  {
+   "w": "farm:",
+   "t": 19.283,
+   "end": 19.795,
+   "chunk": 7,
+   "key": "farm2"
+  },
+  {
+   "w": "processing,",
+   "t": 19.945,
+   "end": 20.665,
+   "chunk": 8,
+   "key": "processing"
+  },
+  {
+   "w": "trucking,",
+   "t": 20.665,
+   "end": 21.385,
+   "chunk": 8,
+   "key": "trucking"
+  },
+  {
+   "w": "storage,",
+   "t": 21.385,
+   "end": 22.105,
+   "chunk": 8,
+   "key": "storage"
+  },
+  {
+   "w": "wholesale,",
+   "t": 22.105,
+   "end": 22.905,
+   "chunk": 8,
+   "key": "wholesale"
+  },
+  {
+   "w": "and",
+   "t": 22.905,
+   "end": 23.065,
+   "chunk": 8,
+   "key": "and3"
+  },
+  {
+   "w": "the",
+   "t": 23.065,
+   "end": 23.225,
+   "chunk": 8,
+   "key": "the4"
+  },
+  {
+   "w": "store.",
+   "t": 23.225,
+   "end": 23.695,
+   "chunk": 8,
+   "key": "store"
+  },
+  {
+   "w": "In",
+   "t": 24.095,
+   "end": 24.415,
+   "chunk": 9,
+   "key": "in"
+  },
+  {
+   "w": "2023,",
+   "t": 24.415,
+   "end": 25.855,
+   "chunk": 9,
+   "key": "2023"
+  },
+  {
+   "w": "processing",
+   "t": 25.855,
+   "end": 26.495,
+   "chunk": 9,
+   "key": "processing2"
+  },
+  {
+   "w": "alone",
+   "t": 26.495,
+   "end": 26.895,
+   "chunk": 9,
+   "key": "alone"
+  },
+  {
+   "w": "took",
+   "t": 26.895,
+   "end": 27.135,
+   "chunk": 9,
+   "key": "took"
+  },
+  {
+   "w": "twenty-six",
+   "t": 27.135,
+   "end": 27.575,
+   "chunk": 9,
+   "key": "twentysix"
+  },
+  {
+   "w": "dollars",
+   "t": 27.575,
+   "end": 28.014,
+   "chunk": 9,
+   "key": "dollars5"
+  },
+  {
+   "w": "and",
+   "t": 28.014,
+   "end": 28.453,
+   "chunk": 9,
+   "key": "and4"
+  },
+  {
+   "w": "sixty",
+   "t": 28.453,
+   "end": 28.892,
+   "chunk": 9,
+   "key": "sixty"
+  },
+  {
+   "w": "cents.",
+   "t": 28.892,
+   "end": 29.331,
+   "chunk": 9,
+   "key": "cents3"
+  },
+  {
+   "w": "That's",
+   "t": 29.711,
+   "end": 29.951,
+   "chunk": 10,
+   "key": "thats2"
+  },
+  {
+   "w": "more",
+   "t": 29.951,
+   "end": 30.111,
+   "chunk": 10,
+   "key": "more"
+  },
+  {
+   "w": "than",
+   "t": 30.111,
+   "end": 30.271,
+   "chunk": 10,
+   "key": "than"
+  },
+  {
+   "w": "the",
+   "t": 30.271,
+   "end": 30.351,
+   "chunk": 10,
+   "key": "the5"
+  },
+  {
+   "w": "farm",
+   "t": 30.351,
+   "end": 30.671,
+   "chunk": 10,
+   "key": "farm3"
+  },
+  {
+   "w": "got.",
+   "t": 30.671,
+   "end": 31.036,
+   "chunk": 10,
+   "key": "got"
+  },
+  {
+   "w": "Every",
+   "t": 31.436,
+   "end": 31.756,
+   "chunk": 11,
+   "key": "every2"
+  },
+  {
+   "w": "truck,",
+   "t": 31.756,
+   "end": 32.236,
+   "chunk": 11,
+   "key": "truck"
+  },
+  {
+   "w": "warehouse",
+   "t": 32.236,
+   "end": 32.956,
+   "chunk": 11,
+   "key": "warehouse"
+  },
+  {
+   "w": "and",
+   "t": 32.956,
+   "end": 33.196,
+   "chunk": 11,
+   "key": "and5"
+  },
+  {
+   "w": "shelf",
+   "t": 33.196,
+   "end": 33.516,
+   "chunk": 11,
+   "key": "shelf"
+  },
+  {
+   "w": "takes",
+   "t": 33.516,
+   "end": 33.836,
+   "chunk": 11,
+   "key": "takes"
+  },
+  {
+   "w": "its",
+   "t": 33.836,
+   "end": 34.076,
+   "chunk": 11,
+   "key": "its"
+  },
+  {
+   "w": "slice.",
+   "t": 34.076,
+   "end": 34.571,
+   "chunk": 11,
+   "key": "slice"
+  },
+  {
+   "w": "Now",
+   "t": 35.071,
+   "end": 35.471,
+   "chunk": 12,
+   "key": "now"
+  },
+  {
+   "w": "the",
+   "t": 35.471,
+   "end": 35.711,
+   "chunk": 12,
+   "key": "the6"
+  },
+  {
+   "w": "twist.",
+   "t": 35.711,
+   "end": 36.278,
+   "chunk": 12,
+   "key": "twist"
+  },
+  {
+   "w": "Spend",
+   "t": 36.578,
+   "end": 36.978,
+   "chunk": 13,
+   "key": "spend"
+  },
+  {
+   "w": "the",
+   "t": 36.978,
+   "end": 37.138,
+   "chunk": 13,
+   "key": "the7"
+  },
+  {
+   "w": "same",
+   "t": 37.138,
+   "end": 37.378,
+   "chunk": 13,
+   "key": "same"
+  },
+  {
+   "w": "hundred",
+   "t": 37.378,
+   "end": 37.698,
+   "chunk": 13,
+   "key": "hundred3"
+  },
+  {
+   "w": "dollars",
+   "t": 37.698,
+   "end": 38.098,
+   "chunk": 13,
+   "key": "dollars6"
+  },
+  {
+   "w": "at",
+   "t": 38.098,
+   "end": 38.258,
+   "chunk": 13,
+   "key": "at"
+  },
+  {
+   "w": "a",
+   "t": 38.258,
+   "end": 38.338,
+   "chunk": 13,
+   "key": "a3"
+  },
+  {
+   "w": "restaurant...",
+   "t": 38.338,
+   "end": 38.924,
+   "chunk": 13,
+   "key": "restaurant"
+  },
+  {
+   "w": "and",
+   "t": 39.124,
+   "end": 39.364,
+   "chunk": 14,
+   "key": "and6"
+  },
+  {
+   "w": "farms",
+   "t": 39.364,
+   "end": 39.764,
+   "chunk": 14,
+   "key": "farms2"
+  },
+  {
+   "w": "get",
+   "t": 39.764,
+   "end": 39.924,
+   "chunk": 14,
+   "key": "get2"
+  },
+  {
+   "w": "just",
+   "t": 39.924,
+   "end": 40.084,
+   "chunk": 14,
+   "key": "just"
+  },
+  {
+   "w": "seven",
+   "t": 40.084,
+   "end": 40.46,
+   "chunk": 14,
+   "key": "seven"
+  },
+  {
+   "w": "dollars",
+   "t": 40.46,
+   "end": 40.837,
+   "chunk": 14,
+   "key": "dollars7"
+  },
+  {
+   "w": "and",
+   "t": 40.837,
+   "end": 41.214,
+   "chunk": 14,
+   "key": "and7"
+  },
+  {
+   "w": "fifty",
+   "t": 41.214,
+   "end": 41.591,
+   "chunk": 14,
+   "key": "fifty"
+  },
+  {
+   "w": "cents.",
+   "t": 41.591,
+   "end": 41.968,
+   "chunk": 14,
+   "key": "cents4"
+  },
+  {
+   "w": "The",
+   "t": 42.318,
+   "end": 42.478,
+   "chunk": 15,
+   "key": "the8"
+  },
+  {
+   "w": "rest",
+   "t": 42.478,
+   "end": 42.718,
+   "chunk": 15,
+   "key": "rest"
+  },
+  {
+   "w": "pays",
+   "t": 42.718,
+   "end": 42.958,
+   "chunk": 15,
+   "key": "pays"
+  },
+  {
+   "w": "for",
+   "t": 42.958,
+   "end": 43.118,
+   "chunk": 15,
+   "key": "for"
+  },
+  {
+   "w": "cooking",
+   "t": 43.118,
+   "end": 43.518,
+   "chunk": 15,
+   "key": "cooking"
+  },
+  {
+   "w": "and",
+   "t": 43.518,
+   "end": 43.678,
+   "chunk": 15,
+   "key": "and8"
+  },
+  {
+   "w": "serving",
+   "t": 43.678,
+   "end": 43.998,
+   "chunk": 15,
+   "key": "serving"
+  },
+  {
+   "w": "it.",
+   "t": 43.998,
+   "end": 44.303,
+   "chunk": 15,
+   "key": "it"
+  },
+  {
+   "w": "So:",
+   "t": 44.803,
+   "end": 45.443,
+   "chunk": 16,
+   "key": "so2"
+  },
+  {
+   "w": "how",
+   "t": 45.443,
+   "end": 45.603,
+   "chunk": 16,
+   "key": "how"
+  },
+  {
+   "w": "much",
+   "t": 45.603,
+   "end": 45.843,
+   "chunk": 16,
+   "key": "much"
+  },
+  {
+   "w": "did",
+   "t": 45.843,
+   "end": 46.083,
+   "chunk": 16,
+   "key": "did"
+  },
+  {
+   "w": "you",
+   "t": 46.083,
+   "end": 46.243,
+   "chunk": 16,
+   "key": "you"
+  },
+  {
+   "w": "think",
+   "t": 46.243,
+   "end": 46.403,
+   "chunk": 16,
+   "key": "think"
+  },
+  {
+   "w": "farms",
+   "t": 46.403,
+   "end": 46.883,
+   "chunk": 16,
+   "key": "farms3"
+  },
+  {
+   "w": "got?",
+   "t": 46.883,
+   "end": 47.241,
+   "chunk": 16,
+   "key": "got2"
+  },
+  {
+   "w": "Comment",
+   "t": 47.491,
+   "end": 47.891,
+   "chunk": 17,
+   "key": "comment"
+  },
+  {
+   "w": "your",
+   "t": 47.891,
+   "end": 47.971,
+   "chunk": 17,
+   "key": "your2"
+  },
+  {
+   "w": "guess",
+   "t": 47.971,
+   "end": 48.291,
+   "chunk": 17,
+   "key": "guess"
+  },
+  {
+   "w": "below!",
+   "t": 48.291,
+   "end": 48.734,
+   "chunk": 17,
+   "key": "below"
+  }
+ ]
+}

@@ -28,7 +28,7 @@ UNIT_M = 1.5 / 900
 W = {w['key']: w['t'] for w in WORDS}
 WEND = {w['key']: w['end'] for w in WORDS}
 SPEECH_END = WORDS[-1]['end']
-CHAR_NAMES = ('nico', 'juno')
+CHAR_NAMES = tuple(SPEC.get('cast', ['nico', 'juno']))      # drawable characters of the episode (nico.py CHARS)
 
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
@@ -145,6 +145,10 @@ BASE = {
     'raise': dict(view='q34', expr='happy', armR=(112, 40), reachR=1.25, armL=(16, 30), head_tilt=-6, look=(10, -4)),
     'shy': dict(view='q34', expr='happy', armR=(40, 110), reachR=0.95, armL=(30, 100), reachL=0.95, head_tilt=-10, look=(8, 6)),
     'cheer': dict(view='front', expr='happy', armR=(145, 10), armL=(145, 10), reachR=1.4, reachL=1.4, legL=(10, 8), legR=(10, 8)),
+    'point': dict(view='front', expr='happy', armR=(95, 10), reachR=1.4, armL=(14, 20), head_tilt=-4),
+    'wave': dict(view='front', expr='happy', armR=(150, 40), reachR=1.3, armL=(12, 16)),
+    'pay': dict(view='q34', expr='happy', armR=(80, 20), reachR=1.35, armL=(14, 20), look=(10, 4)),
+    'shrug': dict(view='front', expr='happy', armL=(60, 120), armR=(60, 120), reachL=1.0, reachR=1.0, head_tilt=8),
 }
 BLINK_EVERY = 2.7
 
@@ -198,6 +202,12 @@ def act_pose(name, c, t, u, f):
         p['lean'] = -9 + 4 * math.sin(ts * 1.5)
     if act == 'think':
         p['head_tilt'] = 10 + 3 * math.sin(ts * 2)
+    if act == 'wave':
+        p['armR'] = (150 + 18 * math.sin(ts * 9), 40 + 25 * math.sin(ts * 9))
+    if act == 'point':
+        p['armR'] = (95 + 4 * math.sin(ts * 6), 10)
+    if act == 'shrug':
+        k = abs(math.sin(ts * 3)); p['head_dy'] = p.get('head_dy', 0) - 8 * k
     if act == 'raise':
         k = out(u / 0.4); p['armR'] = (16 + (112 - 16) * k, 30 + 10 * k)
     if act == 'surprised':
@@ -426,15 +436,40 @@ SHORT = {'a', 'an', 'the', 'of', 'to', 'in', 'on', 'so', 'he', 'she', 'his', 'he
 def _clean(w): return w.strip()
 
 
+def _norm(w): return ''.join(ch for ch in w.lower() if ch.isalnum())
+
+
+def _merged_words():
+    """WORDS with the spoken phrases listed in shots.json 'cap_merge' [[["eighteen","dollars",...], "$18.90"], ...] joined into ONE
+    caption word (text = the written form, time = first word, end = last word); the voice says the words, the caption shows the number"""
+    M = [([_norm(x) for x in seq], txt) for seq, txt in SPEC.get('cap_merge', [])]
+    out_, k = [], 0
+    while k < len(WORDS):
+        hit = None
+        for seq, txt in M:
+            n = len(seq)
+            if [_norm(w['w']) for w in WORDS[k:k + n]] == seq and len({w['chunk'] for w in WORDS[k:k + n]}) == 1:
+                hit = (n, txt); break
+        if hit:
+            n, txt = hit; g = WORDS[k:k + n]
+            tail = ''.join(ch for ch in g[-1]['w'] if ch in '.,!?:;')
+            out_.append(dict(w=txt + tail, t=g[0]['t'], end=g[-1]['end'], chunk=g[0]['chunk'], key=g[0]['key'], keys=[w['key'] for w in g], merged=True))
+            k += n
+        else:
+            out_.append(dict(WORDS[k], keys=[WORDS[k]['key']])); k += 1
+    return out_
+
+
 def captions():
     """[(text, t0, t1, accent)]: groups of 1-2 words, never across a chunk or after a word ending with punctuation"""
     acc = set(SPEC.get('accent', []))
+    WORDS = _merged_words()
     groups, cur = [], []
     for k, w in enumerate(WORDS):
         cur.append(k)
         nxt = WORDS[k + 1] if k + 1 < len(WORDS) else None
         end_p = w['w'][-1] in '.,!?:;' or w['w'].endswith('...')
-        joinable = (len(cur) == 1 and nxt is not None and nxt['chunk'] == w['chunk'] and not end_p
+        joinable = (len(cur) == 1 and nxt is not None and nxt['chunk'] == w['chunk'] and not end_p and not w.get('merged') and not nxt.get('merged')
                     and (w['w'].lower().strip(",.!?:") in SHORT or nxt['w'].lower().strip(",.!?:") in SHORT)
                     and len(w['w']) + len(nxt['w']) <= 14)
         if not joinable:
@@ -446,7 +481,7 @@ def captions():
         nxt = WORDS[groups[gi + 1][0]]['t'] if gi + 1 < len(groups) else WORDS[-1]['end'] + 1.2
         t1 = min(nxt, WORDS[g[-1]]['end'] + 0.35)
         txt = ' '.join(WORDS[k]['w'] for k in g).upper().replace(',', '')
-        out_.append((txt, t0, t1, any(WORDS[k]['key'] in acc for k in g)))
+        out_.append((txt, t0, t1, any(kk in acc for k in g for kk in WORDS[k]['keys'])))
     return out_
 
 
@@ -480,7 +515,7 @@ def char_face_box(frame, c):
 
 def char_box(frame, c):
     p = c['pose']; j = p.get('jump', 0) * UNIT_M
-    top = 0.95 + j + (0.12 if max(p.get('armR', (0, 0))[0], p.get('armL', (0, 0))[0]) > 120 else 0) + (0.12 if c['name'] == 'juno' else 0)
+    top = 0.95 + j + (0.12 if max(p.get('armR', (0, 0))[0], p.get('armL', (0, 0))[0]) > 120 else 0) + (0.12 if c['name'] in ('juno', 'walt', 'dee') else 0)
     return _box(frame, [(c['x'] + dx, c['y'] + dy, z) for dx in (-0.2, 0.2) for dy in (-0.05, 0.05) for z in (j, top)])
 
 

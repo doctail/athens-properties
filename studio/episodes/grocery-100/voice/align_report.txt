@@ -1,0 +1,18 @@
+ 0  2.71s 9 parole / 9 riconosciute, 0 blocchi non identici: Where does a hundred dollars of groceries actually go?
+ 1  1.45s 4 parole / 4 riconosciute, 0 blocchi non identici: Let's follow every dollar.
+ 2  1.85s 6 parole / 6 riconosciute, 0 blocchi non identici: A hundred dollars leaves your card.
+ 3  1.51s 4 parole / 4 riconosciute, 0 blocchi non identici: First stop, the farm.
+ 4  2.66s 7 parole / 3 riconosciute, 1 blocchi non identici: Farms get $18.90.
+ 5  2.94s 5 parole / 5 riconosciute, 0 blocchi non identici: That's USDA data from 2025.
+ 6  2.93s 9 parole / 5 riconosciute, 1 blocchi non identici: So where's the other $81.10?
+ 7  1.31s 4 parole / 4 riconosciute, 0 blocchi non identici: Everything after the farm.
+ 8  3.75s 7 parole / 7 riconosciute, 0 blocchi non identici: processing, trucking, storage, wholesale, and the store.
+ 9  5.24s 10 parole / 6 riconosciute, 1 blocchi non identici: In 2023, processing alone took $26.60.
+10  1.40s 6 parole / 6 riconosciute, 0 blocchi non identici: That's more than the farm got.
+11  3.13s 8 parole / 8 riconosciute, 0 blocchi non identici: Every truck, warehouse, and shelf takes its slice.
+12  1.21s 3 parole / 3 riconosciute, 0 blocchi non identici: Now the twist.
+13  2.35s 8 parole / 8 riconosciute, 0 blocchi non identici: Spend the same hundred dollars at a restaurant.
+14  2.84s 9 parole / 5 riconosciute, 1 blocchi non identici: And farms get just $7.50.
+15  1.99s 8 parole / 8 riconosciute, 0 blocchi non identici: The rest pays for cooking and serving it.
+16  2.44s 8 parole / 8 riconosciute, 0 blocchi non identici: So, how much did you think farms got?
+17  1.24s 4 parole / 4 riconosciute, 0 blocchi non identici: Comment your guess below.

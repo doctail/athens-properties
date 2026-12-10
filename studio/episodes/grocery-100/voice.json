@@ -4,23 +4,77 @@
  "lead_s": 0.1,
  "tail_s": 2.4,
  "chunks": [
-  ["Where does $100 of groceries actually go?", 0.3],
-  ["Let's follow every dollar.", 0.35],
-  ["Beep. $100 leaves your card.", 0.4],
-  ["First stop: the farm.", 0.25],
-  ["Farms get $18.90.", 0.3],
-  ["That's USDA data, from 2025.", 0.4],
-  ["So where's the other $81.10?", 0.35],
-  ["Everything after the farm:", 0.15],
-  ["processing, trucking, storage, wholesale, and the store.", 0.4],
-  ["In 2023, processing alone took $26.60.", 0.3],
-  ["That's more than the farm got.", 0.4],
-  ["Every truck, warehouse and shelf takes its slice.", 0.5],
-  ["Now the twist.", 0.3],
-  ["Spend the same $100 at a restaurant...", 0.2],
-  ["and farms get just $7.50.", 0.35],
-  ["The rest pays for cooking and serving it.", 0.5],
-  ["So: how much did you think farms got?", 0.25],
-  ["Comment your guess!", 0.0]
+  [
+   "Where does a hundred dollars of groceries actually go?",
+   0.3
+  ],
+  [
+   "Let's follow every dollar.",
+   0.35
+  ],
+  [
+   "A hundred dollars leaves your card.",
+   0.4
+  ],
+  [
+   "First stop: the farm.",
+   0.25
+  ],
+  [
+   "Farms get eighteen dollars and ninety cents.",
+   0.3
+  ],
+  [
+   "That's USDA data, from 2025.",
+   0.4
+  ],
+  [
+   "So where's the other eighty-one dollars and ten cents?",
+   0.35
+  ],
+  [
+   "Everything after the farm:",
+   0.15
+  ],
+  [
+   "processing, trucking, storage, wholesale, and the store.",
+   0.4
+  ],
+  [
+   "In 2023, processing alone took twenty-six dollars and sixty cents.",
+   0.3
+  ],
+  [
+   "That's more than the farm got.",
+   0.4
+  ],
+  [
+   "Every truck, warehouse and shelf takes its slice.",
+   0.5
+  ],
+  [
+   "Now the twist.",
+   0.3
+  ],
+  [
+   "Spend the same hundred dollars at a restaurant...",
+   0.2
+  ],
+  [
+   "and farms get just seven dollars and fifty cents.",
+   0.35
+  ],
+  [
+   "The rest pays for cooking and serving it.",
+   0.5
+  ],
+  [
+   "So: how much did you think farms got?",
+   0.25
+  ],
+  [
+   "Comment your guess below!",
+   0.0
+  ]
  ]
 }

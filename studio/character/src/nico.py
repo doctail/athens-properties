@@ -83,6 +83,7 @@ def rot(x, y, a):
 # ------------------------------------------------------------------ head
 def hair(cx, cy, r, view):
     if CHAR[0] == 'juno': return hair_juno(cx, cy, r, view)
+    if CHAR[0] in HATS: return hair_cast(cx, cy, r, view)
     """short slate hair cap swept to the right in 3 soft waves + ONE tall sprout curl on the crown (the silhouette hook)"""
     if view == 'front':
         a0, a1, sx, sprx = 200, 340, 0.0, 0.08
@@ -354,6 +355,7 @@ def scarf_back(hip, view, wave=0.0, lift=0.0):
 
 def scarf_front(hip, view, wave=0.0):
     """the wrap around the neck (over the jacket collar) and, in front view, a tail hanging down the chest"""
+    if CHAR[0] in HATS: return cast_collar(hip, view)
     if CHAR[0] != 'nico': return hood_collar(hip, view)
     hx, hy = hip; top = hy - 140
     w = {'front': 82, 'q34': 76, 'side': 60}[view]
@@ -624,4 +626,79 @@ def band(el, ha, col, glow=0.0, far=False):
         s += f'<circle cx="{f(mx)}" cy="{f(my)}" r="{f(30 + 22 * glow)}" fill="{col}" opacity="{0.25 + 0.35 * glow:.2f}"/>'
     s += f'<circle cx="{f(mx)}" cy="{f(my)}" r="17" fill="{col}" stroke="{INK}" stroke-width="6"/>'
     s += f'<circle cx="{f(mx - 5)}" cy="{f(my - 5)}" r="5" fill="#FFFFFF" opacity="0.8"/>'
+    return s
+
+
+# ------------------------------------------------------------------ SMALL CAST (economy reels): same construction as Nico, own palette + ONE
+# headwear hook readable at 100 px (no scarf). Rosa the cashier (green visor + ponytail), Walt the farmer (straw hat, denim),
+# Dee the trucker (red cap, hi-vis orange vest). Sheet: sheets/grocery_cast_sheet.png (src/cast_sheet.py).
+CHARS.update({
+    'rosa': dict(MUST='#3FA34D', MUST_SH='#2C7A37', DEN='#3F4660', DEN_SH='#2B3045', AUB='#FFD25A', AUB_SH='#C9A12E', HAIR='#5A3A2A', HAIR_SH='#3E271B', MOUTH='#F07F86'),
+    'walt': dict(MUST='#C84B3C', MUST_SH='#93342A', DEN='#3D6FA8', DEN_SH='#2A4F7A', AUB='#E8C46A', AUB_SH='#B8923A', HAIR='#8A8F98', HAIR_SH='#62666E', MOUTH='#F2645A'),
+    'dee': dict(MUST='#F28C28', MUST_SH='#C0661A', DEN='#3B4A5E', DEN_SH='#283342', AUB='#D94A3A', AUB_SH='#A3342A', HAIR='#2A1D17', HAIR_SH='#120C09', MOUTH='#F2645A'),
+})
+HATS = {'rosa': 'visor', 'walt': 'straw', 'dee': 'cap'}
+
+
+def hair_cast(cx, cy, r, view):
+    """short hair cap (Nico's waves, no sprout) + the character's headwear"""
+    a0, a1, sx = {'front': (200, 340, 0.0), 'q34': (188, 334, -0.08), 'side': (168, 330, -0.10)}[view]
+    ox = cx + r * sx
+    pts = [(ox + 1.03 * r * math.cos(math.radians(a0 + (a1 - a0) * i / 4)), cy + 1.03 * r * math.sin(math.radians(a0 + (a1 - a0) * i / 4))) for i in range(5)]
+    d = f'M{f(pts[0][0])},{f(pts[0][1])}'
+    for i in range(4):
+        (x0, y0), (x1, y1) = pts[i], pts[i + 1]; mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        nx, ny = mx - ox, my - cy; L = math.hypot(nx, ny) or 1
+        d += f' Q{f(mx + nx / L * 0.2 * r)},{f(my + ny / L * 0.2 * r)} {f(x1)},{f(y1)}'
+    d += f' Q{f(cx)},{f(cy - 0.30 * r)} {f(pts[0][0])},{f(pts[0][1])} Z'
+    out = ''
+    hat = HATS[CHAR[0]]
+    if hat == 'visor':          # ponytail behind (drawn first), hair, green visor band + brim toward the view direction
+        px = cx - (0.95 if view != 'front' else 0.0) * r
+        if view != 'front':
+            pt = (f'M{f(px + 0.1 * r)},{f(cy - 0.5 * r)} C{f(px - 0.45 * r)},{f(cy - 0.45 * r)} {f(px - 0.55 * r)},{f(cy + 0.25 * r)} {f(px - 0.25 * r)},{f(cy + 0.55 * r)} '
+                  f'C{f(px - 0.15 * r)},{f(cy + 0.15 * r)} {f(px)},{f(cy - 0.15 * r)} {f(px + 0.2 * r)},{f(cy - 0.25 * r)} Z')
+            out += shape(pt, HAIR, HAIR_SH, off=(-6, -6))
+        out += shape(d, HAIR, HAIR_SH, off=(-12, -12))
+        bd = f'M{f(cx - 1.0 * r)},{f(cy - 0.42 * r)} Q{f(cx)},{f(cy - 0.62 * r)} {f(cx + 1.0 * r)},{f(cy - 0.42 * r)} L{f(cx + 0.98 * r)},{f(cy - 0.26 * r)} Q{f(cx)},{f(cy - 0.46 * r)} {f(cx - 0.98 * r)},{f(cy - 0.26 * r)} Z'
+        out += shape(bd, MUST, MUST_SH, off=(-4, -4))
+        bx = {'front': 0.0, 'q34': 0.45, 'side': 0.75}[view] * r
+        br = f'M{f(cx + bx - 0.55 * r)},{f(cy - 0.36 * r)} Q{f(cx + bx)},{f(cy - 0.10 * r)} {f(cx + bx + 0.62 * r)},{f(cy - 0.34 * r)} Z'
+        out += shape(br, MUST_SH, '#1E5A27', off=(-4, -4))
+        return out
+    out += shape(d, HAIR, HAIR_SH, off=(-12, -12))
+    if hat == 'straw':          # wide straw brim + round crown + coral band
+        crown = f'M{f(cx - 0.78 * r)},{f(cy - 0.62 * r)} C{f(cx - 0.80 * r)},{f(cy - 1.45 * r)} {f(cx + 0.80 * r)},{f(cy - 1.45 * r)} {f(cx + 0.78 * r)},{f(cy - 0.62 * r)} Z'
+        brim = f'M{f(cx - 1.55 * r)},{f(cy - 0.52 * r)} Q{f(cx)},{f(cy - 0.95 * r)} {f(cx + 1.55 * r)},{f(cy - 0.52 * r)} Q{f(cx)},{f(cy - 0.30 * r)} {f(cx - 1.55 * r)},{f(cy - 0.52 * r)} Z'
+        out += shape(crown, AUB, AUB_SH, off=(-10, -8))
+        out += f'<path d="M{f(cx - 0.79 * r)},{f(cy - 0.74 * r)} Q{f(cx)},{f(cy - 0.92 * r)} {f(cx + 0.79 * r)},{f(cy - 0.74 * r)}" fill="none" stroke="#F2645A" stroke-width="16"/>'
+        out += shape(brim, AUB, AUB_SH, off=(-8, -6))
+        return out
+    # cap: red dome + bill toward the view direction + white button
+    dome = f'M{f(cx - 1.0 * r)},{f(cy - 0.38 * r)} C{f(cx - 1.0 * r)},{f(cy - 1.35 * r)} {f(cx + 1.0 * r)},{f(cy - 1.35 * r)} {f(cx + 1.0 * r)},{f(cy - 0.38 * r)} Q{f(cx)},{f(cy - 0.52 * r)} {f(cx - 1.0 * r)},{f(cy - 0.38 * r)} Z'
+    out += shape(dome, AUB, AUB_SH, off=(-10, -8))
+    bx = {'front': 0.0, 'q34': 0.55, 'side': 0.95}[view] * r
+    bill = f'M{f(cx + bx - 0.6 * r)},{f(cy - 0.42 * r)} Q{f(cx + bx + 0.2 * r)},{f(cy - 0.30 * r)} {f(cx + bx + 0.85 * r)},{f(cy - 0.40 * r)} Q{f(cx + bx + 0.2 * r)},{f(cy - 0.56 * r)} {f(cx + bx - 0.6 * r)},{f(cy - 0.42 * r)} Z'
+    out += shape(bill, AUB_SH, '#7A241C', off=(-4, -4))
+    out += shape(circ(cx, cy - 1.08 * r, 0.09 * r), WHITE, WHITE_SH, off=(-2, -2), lw=LW - 3)
+    return out
+
+
+def cast_collar(hip, view):
+    """plain shirt collar (darker jacket tone) + a detail: Rosa name tag, Walt overall straps, Dee reflective stripe"""
+    hx, hy = hip; top = hy - 140
+    w = {'front': 74, 'q34': 68, 'side': 52}[view]; ox = {'front': 0, 'q34': 8, 'side': 6}[view]
+    d = (f'M{f(hx + ox - w)},{f(top - 2)} C{f(hx + ox - w)},{f(top - 26)} {f(hx + ox + w)},{f(top - 26)} {f(hx + ox + w)},{f(top - 2)} '
+         f'C{f(hx + ox + w)},{f(top + 16)} {f(hx + ox - w)},{f(top + 16)} {f(hx + ox - w)},{f(top - 2)} Z')
+    s = shape(d, MUST_SH, MUST_SH, off=(-6, -6))
+    if view == 'side': return s
+    c = CHAR[0]
+    if c == 'rosa':
+        s += f'<rect x="{f(hx + ox + 14)}" y="{f(top + 34)}" width="40" height="22" rx="4" fill="{WHITE}" stroke="{INK}" stroke-width="5"/>'
+    elif c == 'walt':
+        for dx in (-30, 30):
+            s += f'<path d="M{f(hx + ox + dx)},{f(top + 6)} L{f(hx + ox + dx * 0.8)},{f(top + 110)}" stroke="{INK}" stroke-width="22" stroke-linecap="round"/>'
+            s += f'<path d="M{f(hx + ox + dx)},{f(top + 6)} L{f(hx + ox + dx * 0.8)},{f(top + 110)}" stroke="{DEN}" stroke-width="12" stroke-linecap="round"/>'
+    elif c == 'dee':
+        s += f'<path d="M{f(hx + ox - 60)},{f(top + 70)} L{f(hx + ox + 60)},{f(top + 70)}" stroke="#E8ECEF" stroke-width="12" stroke-linecap="round"/>'
     return s

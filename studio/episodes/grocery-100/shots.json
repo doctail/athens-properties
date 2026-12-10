@@ -1,0 +1,2370 @@
+{
+ "episode": "grocery-100",
+ "title": "Where Does $100 of Groceries Actually Go?",
+ "duration_s": 51.0,
+ "rules": {
+  "shots": [
+   24,
+   28
+  ],
+  "max_shot_s": 3.3,
+  "min_char_h": 0.22,
+  "need": [
+   "macro",
+   "ecu|cu",
+   "flash"
+  ]
+ },
+ "cast": [
+  "nico",
+  "rosa",
+  "walt",
+  "dee"
+ ],
+ "sets": {
+  "market": {
+   "kind": "market",
+   "origin": [
+    -600.0,
+    0.0,
+    0.0
+   ],
+   "fx": {
+    "godrays": 0,
+    "fog": 0.0
+   }
+  },
+  "farm": {
+   "kind": "farm",
+   "origin": [
+    600.0,
+    0.0,
+    0.0
+   ],
+   "fx": {
+    "godrays": 1,
+    "fog": 0.7
+   }
+  },
+  "road": {
+   "kind": "road",
+   "origin": [
+    1400.0,
+    0.0,
+    0.0
+   ],
+   "fx": {
+    "godrays": 1,
+    "fog": 0.7
+   }
+  }
+ },
+ "anchors": {},
+ "texts": {
+  "grocery": {
+   "c": [
+    -600.0,
+    1.3,
+    2.75
+   ],
+   "half": [
+    0.976,
+    0.288
+   ]
+  },
+  "farm": {
+   "c": [
+    604.2,
+    4.53,
+    2.0
+   ],
+   "half": [
+    0.482,
+    0.224
+   ]
+  },
+  "plant": {
+   "c": [
+    1396.0,
+    6.12,
+    2.75
+   ],
+   "half": [
+    1.184,
+    0.256
+   ]
+  },
+  "warehouse": {
+   "c": [
+    1405.5,
+    6.22,
+    2.3
+   ],
+   "half": [
+    1.415,
+    0.336
+   ]
+  },
+  "store": {
+   "c": [
+    1413.5,
+    6.15,
+    2.4
+   ],
+   "half": [
+    1.03,
+    0.304
+   ]
+  },
+  "diner": {
+   "c": [
+    1422.0,
+    5.82,
+    2.05
+   ],
+   "half": [
+    0.697,
+    0.272
+   ]
+  },
+  "reg": {
+   "c": [
+    -599.05,
+    0.585,
+    1.02
+   ],
+   "half": [
+    0.16,
+    0.06
+   ]
+  },
+  "farm1890": {
+   "c": [
+    600.6,
+    1.0,
+    0.85
+   ],
+   "half": [
+    0.326,
+    0.14
+   ]
+  },
+  "usda": {
+   "c": [
+    602.0,
+    1.3,
+    1.25
+   ],
+   "half": [
+    0.478,
+    0.16
+   ]
+  },
+  "rest8110": {
+   "c": [
+    598.75,
+    1.35,
+    0.62
+   ],
+   "half": [
+    0.326,
+    0.14
+   ]
+  },
+  "proc2660": {
+   "c": [
+    1397.0,
+    6.0,
+    1.95
+   ],
+   "half": [
+    0.411,
+    0.16
+   ]
+  },
+  "barproc": {
+   "c": [
+    1393.65,
+    4.3,
+    1.68
+   ],
+   "half": [
+    0.303,
+    0.13
+   ]
+  },
+  "barfarm": {
+   "c": [
+    1394.55,
+    4.3,
+    1.26
+   ],
+   "half": [
+    0.332,
+    0.1
+   ]
+  },
+  "bar2023": {
+   "c": [
+    1394.05,
+    4.3,
+    2.1
+   ],
+   "half": [
+    0.201,
+    0.1
+   ]
+  },
+  "diner750": {
+   "c": [
+    1420.9,
+    4.6,
+    0.85
+   ],
+   "half": [
+    0.28,
+    0.14
+   ]
+  },
+  "comment": {
+   "c": [
+    1422.55,
+    4.35,
+    1.25
+   ],
+   "half": [
+    0.51,
+    0.11
+   ]
+  }
+ },
+ "cap_merge": [
+  [
+   [
+    "a",
+    "hundred",
+    "dollars"
+   ],
+   "$100"
+  ],
+  [
+   [
+    "hundred",
+    "dollars"
+   ],
+   "$100"
+  ],
+  [
+   [
+    "eighteen",
+    "dollars",
+    "and",
+    "ninety",
+    "cents"
+   ],
+   "$18.90"
+  ],
+  [
+   [
+    "eighty-one",
+    "dollars",
+    "and",
+    "ten",
+    "cents"
+   ],
+   "$81.10"
+  ],
+  [
+   [
+    "twenty-six",
+    "dollars",
+    "and",
+    "sixty",
+    "cents"
+   ],
+   "$26.60"
+  ],
+  [
+   [
+    "seven",
+    "dollars",
+    "and",
+    "fifty",
+    "cents"
+   ],
+   "$7.50"
+  ]
+ ],
+ "accent": [
+  "hundred",
+  "groceries",
+  "dollar",
+  "farm",
+  "eighteen",
+  "usda",
+  "2025",
+  "eightyone",
+  "processing",
+  "trucking",
+  "storage",
+  "wholesale",
+  "store",
+  "2023",
+  "twentysix",
+  "more",
+  "slice",
+  "twist",
+  "restaurant",
+  "seven",
+  "cooking",
+  "serving",
+  "guess",
+  "comment"
+ ],
+ "flashes": [
+  {
+   "t": 6.38
+  },
+  {
+   "t": 34.98,
+   "color": "#FFF3C8",
+   "amount": 0.8
+  }
+ ],
+ "whips": [
+  {
+   "t": 18.02,
+   "dur": 0.22,
+   "px": 55
+  },
+  {
+   "t": 36.02,
+   "dur": 0.22,
+   "px": 50
+  }
+ ],
+ "shakes": [
+  {
+   "t": 8.55,
+   "dur": 0.8,
+   "amp": 0.004
+  }
+ ],
+ "coins": {
+  "n": 100,
+  "r": 0.045,
+  "thick": 0.012,
+  "keys": [
+   {
+    "t": 0.0,
+    "snap": true,
+    "groups": [
+     {
+      "ids": [
+       0,
+       100
+      ],
+      "at": [
+       -600.35,
+       0.47,
+       0.656
+      ],
+      "layout": "stacks",
+      "per": 10,
+      "cols": 5,
+      "dx": 0.105
+     }
+    ]
+   },
+   {
+    "t": "leaves-0.4",
+    "dur": 0.45,
+    "stagger": 1.1,
+    "arc": 0.22,
+    "groups": [
+     {
+      "ids": [
+       0,
+       100
+      ],
+      "at": [
+       -599.05,
+       0.42,
+       0.7
+      ],
+      "layout": "sink"
+     }
+    ]
+   },
+   {
+    "t": 8.55,
+    "dur": 0.75,
+    "stagger": 1.3,
+    "arc": 0.0,
+    "groups": [
+     {
+      "ids": [
+       0,
+       19
+      ],
+      "at": [
+       600.6,
+       0.7,
+       0.45
+      ],
+      "layout": "stacks",
+      "per": 10,
+      "cols": 2,
+      "dx": 0.105,
+      "last": 0.9,
+      "from": [
+       600.6,
+       0.7,
+       3.2
+      ]
+     },
+     {
+      "ids": [
+       19,
+       100
+      ],
+      "at": [
+       598.75,
+       0.85,
+       0.12
+      ],
+      "layout": "stacks",
+      "per": 9,
+      "cols": 3,
+      "dx": 0.105,
+      "from": [
+       598.75,
+       0.85,
+       3.2
+      ]
+     }
+    ]
+   },
+   {
+    "t": 18.1,
+    "snap": true,
+    "groups": [
+     {
+      "ids": [
+       19,
+       100
+      ],
+      "rel": "truck",
+      "at": [
+       0.0,
+       0.0,
+       0.56
+      ],
+      "layout": "stacks",
+      "per": 9,
+      "cols": 3,
+      "dx": 0.105
+     }
+    ]
+   },
+   {
+    "t": 24.7,
+    "dur": 0.6,
+    "stagger": 1.4,
+    "arc": 0.6,
+    "groups": [
+     {
+      "ids": [
+       19,
+       46
+      ],
+      "at": [
+       1397.0,
+       6.1,
+       0.7
+      ],
+      "layout": "sink"
+     },
+     {
+      "ids": [
+       46,
+       100
+      ],
+      "rel": "truck",
+      "at": [
+       0.0,
+       0.0,
+       0.56
+      ],
+      "layout": "stacks",
+      "per": 9,
+      "cols": 3,
+      "dx": 0.105
+     }
+    ]
+   },
+   {
+    "t": 36.0,
+    "snap": true,
+    "groups": [
+     {
+      "ids": [
+       0,
+       100
+      ],
+      "at": [
+       1421.45,
+       4.72,
+       0.571
+      ],
+      "layout": "stacks",
+      "per": 10,
+      "cols": 5,
+      "dx": 0.1
+     }
+    ]
+   },
+   {
+    "t": "seven-0.6",
+    "dur": 0.5,
+    "stagger": 1.6,
+    "arc": 0.15,
+    "groups": [
+     {
+      "ids": [
+       0,
+       8
+      ],
+      "at": [
+       1420.95,
+       4.62,
+       0.571
+      ],
+      "layout": "stacks",
+      "per": 8,
+      "cols": 1,
+      "last": 0.5
+     },
+     {
+      "ids": [
+       8,
+       100
+      ],
+      "at": [
+       1419.9,
+       5.8,
+       0.9
+      ],
+      "layout": "sink"
+     }
+    ]
+   }
+  ]
+ },
+ "truck": {
+  "set": "road",
+  "keys": [
+   [
+    18.1,
+    -16.0,
+    2.75,
+    0
+   ],
+   [
+    20.3,
+    -3.0,
+    2.75,
+    0
+   ],
+   [
+    31.3,
+    -3.0,
+    2.75,
+    0
+   ],
+   [
+    34.8,
+    9.0,
+    2.75,
+    0
+   ]
+  ]
+ },
+ "panels": [
+  {
+   "id": "reg",
+   "text": "$100.00",
+   "sub": "TOTAL",
+   "at": [
+    -599.05,
+    0.585,
+    1.02
+   ],
+   "size": 0.06,
+   "t0": 0,
+   "t1": 6.4,
+   "fg": "#7CFFB2",
+   "bg": "#14261E",
+   "yaw": 0,
+   "pop": false,
+   "emit": 2.5
+  },
+  {
+   "id": "farm1890",
+   "text": "$18.90",
+   "sub": "TO FARMS",
+   "at": [
+    600.6,
+    1.0,
+    0.85
+   ],
+   "size": 0.14,
+   "t0": "farms-0.3",
+   "t1": "thats-0.2",
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0,
+   "count": [
+    "get",
+    1.6
+   ]
+  },
+  {
+   "id": "usda",
+   "text": "USDA ERS",
+   "sub": "FOOD DOLLAR 2025",
+   "at": [
+    602.0,
+    1.3,
+    1.25
+   ],
+   "size": 0.16,
+   "t0": 11.4,
+   "t1": 13.6,
+   "fg": "#FBF7EE",
+   "bg": "#2A9D8F",
+   "yaw": 0,
+   "post": true
+  },
+  {
+   "id": "rest8110",
+   "text": "$81.10",
+   "sub": "AFTER THE FARM",
+   "at": [
+    598.75,
+    1.35,
+    0.62
+   ],
+   "size": 0.14,
+   "t0": 15.6,
+   "t1": 18.1,
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0,
+   "count": [
+    "other",
+    1.6
+   ]
+  },
+  {
+   "id": "proc2660",
+   "text": "$26.60",
+   "sub": "PROCESSING, 2023",
+   "at": [
+    1397.0,
+    6.0,
+    1.95
+   ],
+   "size": 0.16,
+   "t0": 25.6,
+   "t1": 28.0,
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0,
+   "count": [
+    "processing2",
+    1.6
+   ]
+  },
+  {
+   "id": "barproc",
+   "text": "$26.60",
+   "sub": "PROCESSING",
+   "at": [
+    1393.65,
+    4.3,
+    1.68
+   ],
+   "size": 0.13,
+   "t0": 29.3,
+   "t1": 31.2,
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0
+  },
+  {
+   "id": "barfarm",
+   "text": "UNDER $19",
+   "sub": "FARMS",
+   "at": [
+    1394.55,
+    4.3,
+    1.26
+   ],
+   "size": 0.1,
+   "t0": 28.7,
+   "t1": 31.2,
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0
+  },
+  {
+   "id": "bar2023",
+   "text": "2023",
+   "sub": "FOOD AT HOME",
+   "at": [
+    1394.05,
+    4.3,
+    2.1
+   ],
+   "size": 0.1,
+   "t0": 28.2,
+   "t1": 31.2,
+   "fg": "#FBF7EE",
+   "bg": "#3F4660",
+   "yaw": 0
+  },
+  {
+   "id": "diner750",
+   "text": "$7.50",
+   "sub": "TO FARMS",
+   "at": [
+    1420.9,
+    4.6,
+    0.85
+   ],
+   "size": 0.14,
+   "t0": 39.2,
+   "t1": 44.4,
+   "fg": "#FFD25A",
+   "bg": "#2A1D17",
+   "yaw": 0,
+   "count": [
+    "just",
+    1.4
+   ]
+  },
+  {
+   "id": "comment",
+   "text": "I guessed $50",
+   "sub": "COMMENT",
+   "at": [
+    1422.55,
+    4.35,
+    1.25
+   ],
+   "size": 0.11,
+   "t0": 46.4,
+   "t1": 60,
+   "fg": "#2A1D17",
+   "bg": "#FBF7EE",
+   "yaw": -15,
+   "subc": "#F2645A",
+   "rim": "#2A9D8F",
+   "emit": 0.2,
+   "type": [
+    "comment",
+    1.4
+   ]
+  }
+ ],
+ "bars": [
+  {
+   "at": [
+    1394.55,
+    4.3,
+    0.08
+   ],
+   "w": 0.34,
+   "d": 0.34,
+   "h": 0.925,
+   "color": "#F2B630",
+   "t0": 28.0,
+   "grow": [
+    28.1,
+    0.6
+   ],
+   "t1": 31.2
+  },
+  {
+   "at": [
+    1393.65,
+    4.3,
+    0.08
+   ],
+   "w": 0.34,
+   "d": 0.34,
+   "h": 1.33,
+   "color": "#F2645A",
+   "t0": 28.0,
+   "grow": [
+    28.5,
+    0.8
+   ],
+   "t1": 31.2
+  }
+ ],
+ "music": [
+  [
+   0,
+   "quirky"
+  ],
+  [
+   34.9,
+   "tense"
+  ],
+  [
+   39.3,
+   "sweet"
+  ],
+  [
+   44.3,
+   "party"
+  ]
+ ],
+ "sfx": [
+  [
+   0.05,
+   "sparkle"
+  ],
+  [
+   "leaves-0.4",
+   "coins",
+   1.4
+  ],
+  [
+   "leaves+0.9",
+   "register"
+  ],
+  [
+   8.55,
+   "coins",
+   1.9
+  ],
+  [
+   "eighteen",
+   "tick_spin",
+   1.3
+  ],
+  [
+   "cents+0.3",
+   "ding"
+  ],
+  [
+   11.4,
+   "pop"
+  ],
+  [
+   15.6,
+   "pop"
+  ],
+  [
+   "eightyone",
+   "tick_spin",
+   1.4
+  ],
+  [
+   18.1,
+   "engine",
+   2.3
+  ],
+  [
+   19.6,
+   "horn"
+  ],
+  [
+   24.7,
+   "coins",
+   1.9
+  ],
+  [
+   "twentysix",
+   "tick_spin",
+   1.3
+  ],
+  [
+   28.25,
+   "swell",
+   0.6
+  ],
+  [
+   28.8,
+   "swell",
+   0.8
+  ],
+  [
+   31.3,
+   "engine",
+   3.2
+  ],
+  [
+   34.98,
+   "ding"
+  ],
+  [
+   36.0,
+   "pop"
+  ],
+  [
+   "seven-0.6",
+   "coins",
+   2.0
+  ],
+  [
+   "seven",
+   "tick_spin",
+   1.2
+  ],
+  [
+   "comment",
+   "type",
+   1.5
+  ],
+  [
+   49.2,
+   "chime"
+  ]
+ ],
+ "bench_frames": [
+  60,
+  500,
+  900
+ ],
+ "shots": [
+  {
+   "name": "S01 macro: 100 coins on the belt (hook)",
+   "scale": "macro",
+   "t0": 0.0,
+   "set": "market",
+   "cam": {
+    "rel": [
+     -0.35,
+     0.47,
+     0.66
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.32,
+      -0.34,
+      0.17
+     ],
+     "tgt": [
+      0.06,
+      0.05,
+      0.0
+     ],
+     "lens": 40,
+     "roll": -6
+    },
+    "to": {
+     "pos": [
+      -0.13,
+      -0.27,
+      0.1
+     ],
+     "tgt": [
+      0.14,
+      0.05,
+      0.02
+     ],
+     "lens": 44,
+     "roll": 2
+    }
+   }
+  },
+  {
+   "name": "S02 wide: the checkout, Nico pays, Rosa waves",
+   "scale": "wide",
+   "t0": 1.55,
+   "set": "market",
+   "cam": {
+    "rel": [
+     0.5,
+     0.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.1,
+      -2.7,
+      1.4
+     ],
+     "tgt": [
+      0.3,
+      0.6,
+      0.8
+     ],
+     "lens": 28,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      -0.7,
+      -2.4,
+      1.25
+     ],
+     "tgt": [
+      0.3,
+      0.6,
+      0.82
+     ],
+     "lens": 30,
+     "roll": -1
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 0.45,
+     "y": -0.3,
+     "act": "pay"
+    },
+    "rosa": {
+     "x": 1.9,
+     "y": 0.95,
+     "act": "wave"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "grocery",
+    "reg"
+   ]
+  },
+  {
+   "name": "S03 CU: Nico, let's follow every dollar",
+   "scale": "cu",
+   "t0": 3.0,
+   "set": "market",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.36,
+      -0.95,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 40,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.26,
+      -0.85,
+      0.74
+     ],
+     "tgt": [
+      0,
+      0,
+      0.69
+     ],
+     "lens": 42,
+     "roll": 3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 0.45,
+     "y": -0.3,
+     "act": "cheer"
+    }
+   }
+  },
+  {
+   "name": "S04 macro: the register eats the coins, $100.00",
+   "scale": "macro",
+   "t0": 4.55,
+   "set": "market",
+   "cam": {
+    "rel": [
+     0.95,
+     0.5,
+     0.77
+    ],
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -1.6,
+      -1.2,
+      0.35
+     ],
+     "tgt": [
+      -0.25,
+      0.1,
+      0.05
+     ],
+     "lens": 26,
+     "roll": 5
+    },
+    "to": {
+     "pos": [
+      -1.3,
+      -1.0,
+      0.3
+     ],
+     "tgt": [
+      -0.2,
+      0.1,
+      0.07
+     ],
+     "lens": 28,
+     "roll": -2
+    }
+   },
+   "text": [
+    "reg"
+   ]
+  },
+  {
+   "name": "S05 wide aerial: the farm (white flash)",
+   "scale": "wide",
+   "t0": 6.4,
+   "set": "farm",
+   "cam": {
+    "rel": [
+     0.5,
+     1.5,
+     0
+    ],
+    "ease": "io",
+    "fstop": 8,
+    "focus": [
+     1.0,
+     0.0,
+     0.8
+    ],
+    "from": {
+     "pos": [
+      -1.6,
+      -6.2,
+      3.3
+     ],
+     "tgt": [
+      1.0,
+      3.5,
+      0.8
+     ],
+     "lens": 22,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      -0.9,
+      -4.8,
+      1.9
+     ],
+     "tgt": [
+      1.0,
+      3.5,
+      0.9
+     ],
+     "lens": 24,
+     "roll": 1
+    }
+   },
+   "chars": {
+    "walt": {
+     "x": 1.3,
+     "y": 0.95,
+     "act": "wave"
+    }
+   },
+   "text": [
+    "farm"
+   ]
+  },
+  {
+   "name": "S06 medium: coins rain on the crate and the pallet",
+   "scale": "medium",
+   "t0": 8.4,
+   "set": "farm",
+   "cam": {
+    "rel": [
+     0.25,
+     0.8,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": [
+     0.5,
+     0.0,
+     0.5
+    ],
+    "from": {
+     "pos": [
+      -0.4,
+      -3.4,
+      1.15
+     ],
+     "tgt": [
+      0.0,
+      0.6,
+      0.5
+     ],
+     "lens": 28,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      -0.2,
+      -2.9,
+      0.95
+     ],
+     "tgt": [
+      0.0,
+      0.6,
+      0.52
+     ],
+     "lens": 29,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "walt": {
+     "x": 0.95,
+     "y": 1.0,
+     "act": "surprised"
+    }
+   },
+   "full": [
+    "walt"
+   ],
+   "text": [
+    "farm1890"
+   ]
+  },
+  {
+   "name": "S07 macro: 19 coins and the $18.90 sign",
+   "scale": "macro",
+   "t0": 10.2,
+   "set": "farm",
+   "cam": {
+    "rel": [
+     0.6,
+     0.7,
+     0.45
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.35,
+      -1.15,
+      0.25
+     ],
+     "tgt": [
+      0,
+      0.1,
+      0.22
+     ],
+     "lens": 30,
+     "roll": -4
+    },
+    "to": {
+     "pos": [
+      -0.2,
+      -1.0,
+      0.2
+     ],
+     "tgt": [
+      0,
+      0.1,
+      0.25
+     ],
+     "lens": 32,
+     "roll": 2
+    }
+   },
+   "text": [
+    "farm1890"
+   ]
+  },
+  {
+   "name": "S08 close: USDA sign, Walt waves",
+   "scale": "close",
+   "t0": 11.7,
+   "set": "farm",
+   "cam": {
+    "rel": [
+     2.3,
+     1.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": [
+     0,
+     0,
+     1.0
+    ],
+    "from": {
+     "pos": [
+      -0.95,
+      -1.85,
+      1.05
+     ],
+     "tgt": [
+      -0.15,
+      0,
+      0.95
+     ],
+     "lens": 28,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      -0.65,
+      -1.65,
+      0.98
+     ],
+     "tgt": [
+      -0.12,
+      0,
+      0.95
+     ],
+     "lens": 30,
+     "roll": -1
+    }
+   },
+   "chars": {
+    "walt": {
+     "x": 2.68,
+     "y": 1.35,
+     "act": "wave"
+    }
+   },
+   "text": [
+    "usda"
+   ]
+  },
+  {
+   "name": "S09 wide: Nico walks to the big pallet",
+   "scale": "wide",
+   "t0": 13.6,
+   "set": "farm",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.0,
+      -2.7,
+      1.3
+     ],
+     "tgt": [
+      0.9,
+      0.6,
+      0.45
+     ],
+     "lens": 24,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.55,
+      -2.35,
+      1.0
+     ],
+     "tgt": [
+      1.0,
+      0.6,
+      0.5
+     ],
+     "lens": 26,
+     "roll": 1
+    },
+    "follow": true
+   },
+   "chars": {
+    "nico": {
+     "x": -3.4,
+     "y": 0.35,
+     "act": "walk"
+    }
+   },
+   "full": [
+    "nico"
+   ]
+  },
+  {
+   "name": "S10 CU: Nico thinks: where is the rest?",
+   "scale": "cu",
+   "t0": 15.1,
+   "set": "farm",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      0.42,
+      -0.95,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 40,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.3,
+      -0.84,
+      0.74
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 42,
+     "roll": -3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -2.2,
+     "y": 0.35,
+     "act": "think"
+    }
+   }
+  },
+  {
+   "name": "S11 macro: 81 coins and the $81.10 sign",
+   "scale": "macro",
+   "t0": 16.3,
+   "set": "farm",
+   "cam": {
+    "rel": [
+     -1.25,
+     0.85,
+     0.12
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.35,
+      -1.2,
+      0.35
+     ],
+     "tgt": [
+      0,
+      0.2,
+      0.3
+     ],
+     "lens": 30,
+     "roll": 4
+    },
+    "to": {
+     "pos": [
+      0.22,
+      -1.05,
+      0.3
+     ],
+     "tgt": [
+      0,
+      0.2,
+      0.32
+     ],
+     "lens": 32,
+     "roll": -2
+    }
+   },
+   "text": [
+    "rest8110"
+   ]
+  },
+  {
+   "name": "S12 wide: the truck with the coins drives in",
+   "scale": "wide",
+   "t0": 18.1,
+   "set": "road",
+   "cam": {
+    "rel": [
+     -8.0,
+     2.75,
+     0
+    ],
+    "ease": "io",
+    "fstop": 8,
+    "focus": [
+     0.5,
+     0,
+     0.8
+    ],
+    "from": {
+     "pos": [
+      -3.5,
+      -5.6,
+      2.1
+     ],
+     "tgt": [
+      -3.0,
+      2.5,
+      0.8
+     ],
+     "lens": 22,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      2.5,
+      -5.0,
+      1.7
+     ],
+     "tgt": [
+      4.5,
+      2.5,
+      0.8
+     ],
+     "lens": 24,
+     "roll": -1
+    }
+   },
+   "text": [
+    "plant"
+   ]
+  },
+  {
+   "name": "S13 medium: FOOD PLANT (processing)",
+   "scale": "medium",
+   "t0": 19.8,
+   "set": "road",
+   "cam": {
+    "rel": [
+     -4.0,
+     6.1,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      1.3,
+      -4.2,
+      1.2
+     ],
+     "tgt": [
+      0,
+      0,
+      2.2
+     ],
+     "lens": 28,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      0.7,
+      -3.7,
+      1.45
+     ],
+     "tgt": [
+      0,
+      0,
+      2.35
+     ],
+     "lens": 30,
+     "roll": 1
+    }
+   },
+   "text": [
+    "plant"
+   ]
+  },
+  {
+   "name": "S14 close: Dee the trucker (trucking)",
+   "scale": "close",
+   "t0": 20.65,
+   "set": "road",
+   "cam": {
+    "rel": "dee",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "dee",
+    "from": {
+     "pos": [
+      -0.62,
+      -1.45,
+      0.8
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 34,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.42,
+      -1.28,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 36,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "dee": {
+     "x": -0.6,
+     "y": 1.55,
+     "act": "wave"
+    }
+   }
+  },
+  {
+   "name": "S15 wide pan: warehouse, wholesale, the store",
+   "scale": "wide",
+   "t0": 21.35,
+   "set": "road",
+   "cam": {
+    "rel": [
+     9.5,
+     6.2,
+     0
+    ],
+    "ease": "io",
+    "fstop": 8,
+    "focus": [
+     0,
+     0,
+     1.5
+    ],
+    "from": {
+     "pos": [
+      -4.4,
+      -9.6,
+      2.7
+     ],
+     "tgt": [
+      -4.0,
+      0,
+      2.2
+     ],
+     "lens": 26,
+     "roll": 1
+    },
+    "to": {
+     "pos": [
+      3.6,
+      -9.6,
+      2.7
+     ],
+     "tgt": [
+      4.0,
+      0,
+      2.2
+     ],
+     "lens": 26,
+     "roll": -1
+    }
+   },
+   "text": [
+    "warehouse",
+    "store"
+   ]
+  },
+  {
+   "name": "S16 medium: 27 coins fly into the food plant",
+   "scale": "medium",
+   "t0": 23.9,
+   "set": "road",
+   "cam": {
+    "rel": [
+     -3.0,
+     4.2,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.8,
+      -4.0,
+      2.6
+     ],
+     "tgt": [
+      0.1,
+      1.0,
+      0.6
+     ],
+     "lens": 26,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.5,
+      -3.6,
+      2.3
+     ],
+     "tgt": [
+      0.1,
+      1.0,
+      0.65
+     ],
+     "lens": 28,
+     "roll": 2
+    }
+   },
+   "text": [
+    "plant"
+   ]
+  },
+  {
+   "name": "S17 macro: the $26.60 sign (2023)",
+   "scale": "macro",
+   "t0": 26.0,
+   "set": "road",
+   "cam": {
+    "rel": [
+     -3.0,
+     6.0,
+     1.6
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.7,
+      -1.9,
+      0.1
+     ],
+     "tgt": [
+      0,
+      0,
+      0.25
+     ],
+     "lens": 32,
+     "roll": 4
+    },
+    "to": {
+     "pos": [
+      0.45,
+      -1.65,
+      0.05
+     ],
+     "tgt": [
+      0,
+      0,
+      0.3
+     ],
+     "lens": 34,
+     "roll": -2
+    }
+   },
+   "text": [
+    "proc2660"
+   ]
+  },
+  {
+   "name": "S18 medium: two bars, processing taller than farms",
+   "scale": "medium",
+   "t0": 28.0,
+   "set": "road",
+   "cam": {
+    "rel": [
+     -5.95,
+     4.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -1.2,
+      -3.1,
+      1.45
+     ],
+     "tgt": [
+      0,
+      0,
+      1.15
+     ],
+     "lens": 28,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.85,
+      -2.8,
+      1.35
+     ],
+     "tgt": [
+      0,
+      0,
+      1.15
+     ],
+     "lens": 29,
+     "roll": 2
+    }
+   },
+   "text": [
+    "barproc",
+    "barfarm",
+    "bar2023"
+   ]
+  },
+  {
+   "name": "S19 CU: Nico, more than the farm?",
+   "scale": "cu",
+   "t0": 29.7,
+   "set": "road",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.4,
+      -0.95,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 40,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      -0.29,
+      -0.85,
+      0.74
+     ],
+     "tgt": [
+      0,
+      0,
+      0.69
+     ],
+     "lens": 42,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -4.9,
+     "y": 3.95,
+     "act": "surprised"
+    }
+   }
+  },
+  {
+   "name": "S20 wide aerial: the truck rolls on past warehouse and store",
+   "scale": "wide",
+   "t0": 31.2,
+   "set": "road",
+   "cam": {
+    "rel": [
+     1.5,
+     3.0,
+     0
+    ],
+    "ease": "io",
+    "fstop": 8,
+    "focus": [
+     0,
+     2,
+     0.6
+    ],
+    "from": {
+     "pos": [
+      -4.5,
+      -7.5,
+      4.6
+     ],
+     "tgt": [
+      0,
+      2.0,
+      0.6
+     ],
+     "lens": 22,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -2.4,
+      -6.4,
+      3.4
+     ],
+     "tgt": [
+      1.0,
+      2.0,
+      0.6
+     ],
+     "lens": 24,
+     "roll": 2
+    }
+   },
+   "text": [
+    "warehouse",
+    "store",
+    "plant"
+   ]
+  },
+  {
+   "name": "S21 close: Dee shrugs, every step takes a slice",
+   "scale": "close",
+   "t0": 33.1,
+   "set": "road",
+   "cam": {
+    "rel": "dee",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "dee",
+    "from": {
+     "pos": [
+      0.6,
+      -1.45,
+      0.82
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 34,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.4,
+      -1.3,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 36,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "dee": {
+     "x": 4.2,
+     "y": 1.1,
+     "act": "shrug"
+    }
+   }
+  },
+  {
+   "name": "S22 ECU: Nico, the twist (flash)",
+   "scale": "ecu",
+   "t0": 34.8,
+   "set": "road",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      0.02,
+      -0.62,
+      0.6
+     ],
+     "tgt": [
+      0,
+      0,
+      0.56
+     ],
+     "lens": 44,
+     "roll": 0
+    },
+    "to": {
+     "pos": [
+      -0.02,
+      -0.55,
+      0.6
+     ],
+     "tgt": [
+      0,
+      0,
+      0.56
+     ],
+     "lens": 47,
+     "roll": -5
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "surprised"
+    }
+   }
+  },
+  {
+   "name": "S23 wide: the diner, 100 coins on the table",
+   "scale": "wide",
+   "t0": 36.1,
+   "set": "road",
+   "cam": {
+    "rel": [
+     21.4,
+     4.6,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.3,
+      -3.0,
+      1.45
+     ],
+     "tgt": [
+      0.25,
+      1.0,
+      0.85
+     ],
+     "lens": 26,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -0.9,
+      -2.6,
+      1.2
+     ],
+     "tgt": [
+      0.25,
+      1.0,
+      0.85
+     ],
+     "lens": 28,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "happy"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "diner"
+   ]
+  },
+  {
+   "name": "S24 macro: 8 coins to farms, the rest to the kitchen",
+   "scale": "macro",
+   "t0": 38.7,
+   "set": "road",
+   "cam": {
+    "rel": [
+     21.1,
+     4.7,
+     0.66
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.2,
+      -1.35,
+      0.22
+     ],
+     "tgt": [
+      -0.05,
+      0,
+      0.05
+     ],
+     "lens": 30,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      -0.1,
+      -1.15,
+      0.18
+     ],
+     "tgt": [
+      -0.05,
+      0,
+      0.07
+     ],
+     "lens": 32,
+     "roll": -2
+    }
+   },
+   "text": [
+    "diner750"
+   ]
+  },
+  {
+   "name": "S25 medium: Nico at the diner, cooking and serving",
+   "scale": "medium",
+   "t0": 41.9,
+   "set": "road",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.25,
+      -1.95,
+      0.95
+     ],
+     "tgt": [
+      0.1,
+      0.4,
+      0.68
+     ],
+     "lens": 28,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      -0.9,
+      -1.75,
+      0.9
+     ],
+     "tgt": [
+      0.1,
+      0.4,
+      0.7
+     ],
+     "lens": 30,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "happy"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "diner750",
+    "diner"
+   ]
+  },
+  {
+   "name": "S26 CU: Nico points: how much did you think?",
+   "scale": "cu",
+   "t0": 44.4,
+   "set": "road",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.3,
+      -0.95,
+      0.8
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 40,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      -0.22,
+      -0.85,
+      0.76
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 42,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "point"
+    }
+   }
+  },
+  {
+   "name": "S27 close: the comment box types the answer",
+   "scale": "close",
+   "t0": 46.6,
+   "set": "road",
+   "cam": {
+    "rel": [
+     22.4,
+     4.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": [
+     0.15,
+     0,
+     1.2
+    ],
+    "from": {
+     "pos": [
+      -0.45,
+      -1.9,
+      1.3
+     ],
+     "tgt": [
+      0.15,
+      0,
+      1.1
+     ],
+     "lens": 30,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      -0.3,
+      -1.7,
+      1.25
+     ],
+     "tgt": [
+      0.15,
+      0,
+      1.12
+     ],
+     "lens": 32,
+     "roll": -1
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "point"
+    }
+   },
+   "text": [
+    "comment"
+   ]
+  },
+  {
+   "name": "S28 wide: crane up, Nico, the box, the diner (loop)",
+   "scale": "wide",
+   "t0": 48.9,
+   "set": "road",
+   "cam": {
+    "rel": [
+     22.2,
+     4.4,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.8,
+      -2.6,
+      1.0
+     ],
+     "tgt": [
+      0,
+      0.4,
+      0.85
+     ],
+     "lens": 26,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -1.3,
+      -3.4,
+      2.0
+     ],
+     "tgt": [
+      0,
+      0.5,
+      0.8
+     ],
+     "lens": 28,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 21.95,
+     "y": 4.2,
+     "act": "cheer"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "comment",
+    "diner"
+   ]
+  }
+ ]
+}

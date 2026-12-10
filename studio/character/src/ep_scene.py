@@ -232,6 +232,9 @@ def apply_config(name, wl):
 import ep_sets as ES
 for name, st in TL.SETS.items():
     if st.get('kind') == 'hallway': ES.hallway(tuple(st['origin']), FONT)
+import ep_props as GP                                    # economy sets (market, farm, road) + coins, panels, bars, truck
+if any(st.get('kind') in ('market', 'farm', 'road') for st in TL.SETS.values()) or TL.SPEC.get('coins') or TL.SPEC.get('panels'):
+    GP.build(FONT)
 RIG = ES.BandRig(); PUP = ES.Puppy(); FLO = ES.Floaters(); BUR = ES.Bursts()
 LEAF_LV = np.zeros(0)
 print(f'[build] episodio {TL.EPISODE}: {len(TL.SHOTS)} inquadrature, {TL.FRAMES} fotogrammi, set {", ".join(TL.SETS)}', flush=True)
@@ -250,7 +253,7 @@ def apply(f):
     cam.location = p; cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = q
     cam.data.lens = c['lens']; cam.data.dof.aperture_fstop = c['fstop']
     cam.data.dof.focus_distance = max(0.05, (Vector(c['focus']) - p).length)
-    RIG.apply(f); PUP.apply(t); FLO.apply(f); BUR.apply(f); ES.apply_hall(t)
+    RIG.apply(f); PUP.apply(t); FLO.apply(f); BUR.apply(f); ES.apply_hall(t); GP.apply(f)
     RWD.animate(t, tuple(p))
     sc.frame_current = f
 
