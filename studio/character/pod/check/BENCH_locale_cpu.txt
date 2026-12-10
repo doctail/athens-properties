@@ -1,0 +1,8 @@
+BENCHMARK reel Nico (2026-12-10 06:18:01), tempo gia' trascorso 337 s, budget 1500 s (tolleranza 2400 s), post 0.30 s/fotogramma su 1 core x 2 processi
+preset  | s/fotogramma (max) | compilazione | scena | GPU media % | VRAM MiB | qualita' N=2 / N=3 (PSNR dB, SSIM) | fotogrammi da rendere e totale previsto N=1 / N=2 / N=3
+cy64v   | 14.31 (20.31) | 19.6 s | 8.5 s | n/d | n/d | 31.7 0.939 / 28.7 0.903 | 240 -> 3830 s / 185 -> 3043 s (no) / 167 -> 2786 s (no)
+cy64    | 6.45 (9.33) | 9.5 s | 8.5 s | n/d | n/d | 35.4 0.986 / 32.8 0.978 | 240 -> 1934 s / 185 -> 1579 s / 167 -> 1463 s (no)
+ee      | 16.72 (16.94) | 16.2 s | 9.8 s | n/d | n/d | 35.9 0.987 / 33.1 0.980 | 240 -> 4407 s / 185 -> 3487 s / 167 -> 3186 s
+cy32    | 3.88 (4.98) | 4.7 s | 8.5 s | n/d | n/d | 35.3 0.985 / 32.7 0.977 | 240 -> 1311 s / 185 -> 1098 s / 167 -> 1028 s (no)
+cy16    | 2.33 (2.99) stima | 4.7 s | 8.5 s | n/d | n/d | n/d / n/d | 240 -> 939 s / 185 -> 811 s / 167 -> 769 s (no)
+SCELTA: PRESET=cy32 (Cycles 32 spp) SPARSE=1 PAR=1: 240 fotogrammi resi su 240, render 944 s, post 36 s in parallelo, totale previsto 1311 s (5.46 s per fotogramma finale)

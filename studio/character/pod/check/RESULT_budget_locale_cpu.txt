@@ -1,0 +1,14 @@
+GPU: nessuna (CPU)
+motore/dispositivo: CYCLES CPU
+QUICK: 0 (240 fotogrammi finali)
+configurazione: PRESET=cy16 SPARSE=2 PAR=1, 270x480 samples=16 volume=0
+fotogrammi resi da Blender: 200 su 240 (il resto ricostruito per riproiezione)
+tempo installazione: 0 s
+tempo benchmark: 0 s
+tempo costruzione scena: 7.5 s, primo render 0.0 s
+secondi per fotogramma reso: mediana 2.02, min 0.54, max 2.97
+fase render: 412 s (+0 s di coda del post in parallelo)
+tempo suono+mux+fogli: 8 s
+tempo totale: 420 s = 1.75 s per fotogramma finale; budget 600 s: OK
+file: /tmp/claude-0/s/384565725617/scratchpad/loc3/nico_reel_1080x1920.mp4 (3.94 MB)
+audio: -14.0 LUFS

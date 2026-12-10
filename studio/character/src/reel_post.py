@@ -144,7 +144,14 @@ def nico(f, rgb, z):
     if coc_px > 1.2:
         warped = warped.filter(ImageFilter.GaussianBlur(min(40, coc_px / 2.2))); a = np.asarray(warped).astype(np.float32) / 255
     al = a[..., 3:4]
-    al = al * (z >= zc - 0.12)[..., None]                    # world surfaces in front of Nico hide him (confetti, bushes)
+    # world surfaces just in front of Nico hide him (pedestal, confetti around him); out-of-focus things close to the lens
+    # are ignored: their depth is hard-edged while their colour is blurred, which would cut holes in him
+    zcl = np.maximum(z, 1e-3); coc_w = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * np.abs(zcl - s_) / zcl * 1000 / 36 * H
+    occ = ((z < zc - 0.12) & (coc_w < 6 * k + 2)).astype(np.float32)
+    if occ.any():
+        occ = np.asarray(Image.fromarray((occ * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))
+                         .filter(ImageFilter.GaussianBlur(1.0 * k + 0.5))).astype(np.float32) / 255
+    al = al * (1 - np.clip(occ, 0, 1))[..., None]
     col = np.where(al > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0)
     lin_ = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) * TINT
     # contact shadow on the ground, under the feet (soft ellipse 0.5 x 0.24 m), only where the world is the ground
