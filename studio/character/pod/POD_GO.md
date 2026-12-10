@@ -11,7 +11,7 @@ Tempo e costo [Guessing, finche' il benchmark non misura]: 10-15 min in tutto, c
 ## (a) Lancio (incolla tutto nel terminale del pod)
 ```bash
 bash <<'EOF'
-COMMIT=__COMMIT__
+COMMIT=3617330798364cd8c121a4665bc747a71c4ef9bd
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader || { echo "ERRORE: nvidia-smi non risponde"; exit 1; }
 python3 -c "import ctypes,sys; r=ctypes.CDLL('libcuda.so.1').cuInit(0); print('cuInit =', r); sys.exit(r)" || { echo "ERRORE: cuInit fallito (driver CUDA)"; exit 1; }
 cd /workspace || exit 1
