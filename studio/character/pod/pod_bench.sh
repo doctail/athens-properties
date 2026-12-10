@@ -33,8 +33,8 @@ RC=${PIPESTATUS[0]}
 [ "$RC" = 0 ] || die "Cycles fallito (codice $RC)"
 log "Cycles misurato in $(( $(date +%s) - TB )) s"
 TE=$(date +%s)
-timeout 300 "$PY" -u "$CH/src/reel_scene.py" --out "$B" --configs ee --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
-  | grep --line-buffered -E '^\[|ERRORE|Traceback' | sed -u 's/^\[frame\]/[bench-frame]/'
+timeout 240 "$PY" -u "$CH/src/reel_scene.py" --out "$B" --configs ee --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
+  | grep --line-buffered -E '^\[|ERRORE|Traceback' | sed -u -e 's/^\[frame\]/[bench-frame]/' -e 's/^ERRORE/[build] bench: EEVEE escluso/'
 RC=${PIPESTATUS[0]}
 if [ "$RC" = 0 ]; then log "EEVEE misurato in $(( $(date +%s) - TE )) s"
 else log "EEVEE non disponibile (codice $RC: 4 = renderer software, 124 = tempo scaduto): resta Cycles"; rm -rf "$B/ee"; fi
