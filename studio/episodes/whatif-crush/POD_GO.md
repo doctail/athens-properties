@@ -14,7 +14,7 @@ Tempo e costo **[Guessing]**: base 42 s di pod per secondo di video a q4 (A40) -
 ## (a) Lancio (incolla tutto nel terminale del pod)
 ```bash
 bash <<'EOF'
-COMMIT=__COMMIT__
+COMMIT=43cafee6118444ea26525915a49c11286c33f7c8
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader || { echo "ERRORE: nvidia-smi non risponde"; exit 1; }
 python3 -c "import ctypes,sys; r=ctypes.CDLL('libcuda.so.1').cuInit(0); print('cuInit =', r); sys.exit(r)" || { echo "ERRORE: cuInit fallito (driver CUDA)"; exit 1; }
 cd /workspace || exit 1
