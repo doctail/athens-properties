@@ -148,12 +148,16 @@ def nico(f, rgb, z):
     col = np.where(al > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0)
     lin_ = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) * TINT
     # contact shadow on the ground, under the feet (soft ellipse 0.5 x 0.24 m), only where the world is the ground
-    P = RW.unproject(fr, z, W, H)
-    ex = (P[..., 0] - (nx + 0.03)) / 0.25; ey = (P[..., 1] - 0.02) / 0.12
-    rr = np.sqrt(ex * ex + ey * ey)
-    sh = 0.42 * np.clip((1 - rr) / 0.6, 0, 1) * (np.abs(P[..., 2]) < 0.06)
-    sh = sh[..., None]
-    rgb = rgb * (1 - sh) + sh * rgb * SHADOW_COL * 2.2
+    gb = np.array([[nx + 0.03 + dx, 0.02 + dy, 0.0] for dx in (-0.3, 0.3) for dy in (-0.15, 0.15)])
+    gx, gy, gz = RW.project(fr, gb, W, H)
+    if (gz > 0.02).all():
+        bx0, bx1 = int(max(0, gx.min() - 2)), int(min(W, gx.max() + 3)); by0, by1 = int(max(0, gy.min() - 2)), int(min(H, gy.max() + 3))
+        if bx1 > bx0 and by1 > by0:
+            P = RW.unproject(fr, z, W, H)[by0:by1, bx0:bx1]
+            ex = (P[..., 0] - (nx + 0.03)) / 0.25; ey = (P[..., 1] - 0.02) / 0.12
+            sh = (0.42 * np.clip((1 - np.sqrt(ex * ex + ey * ey)) / 0.6, 0, 1) * (np.abs(P[..., 2]) < 0.06))[..., None]
+            reg = rgb[by0:by1, bx0:bx1]
+            rgb = rgb.copy(); rgb[by0:by1, bx0:bx1] = reg * (1 - sh) + sh * reg * SHADOW_COL * 2.2
     return rgb * (1 - al) + lin_ * al
 
 

@@ -2,29 +2,32 @@
 # Nico reel "DO NOT PRESS" (10 s, 1080x1920, 24 fps = 240 frames) on a RunPod GPU pod. ONE command:
 #   bash studio/character/pod/pod_run.sh [OUT_DIR]          (default OUT_DIR=/workspace/nico_reel)
 #   QUICK=1 bash studio/character/pod/pod_run.sh            (12 frames, one every 20, + contact sheet; no video)
-# Installs bpy (pip, Python 3.13 via uv) in a venv, uses Cycles on OptiX (fallback CUDA) and stops with ERRORE if the
-# GPU is not used. Log lines: [build] phases, [frame] n/240 secondi=x, === FINITO at the end; RESULT.txt with times.
-# Local check overrides (not for the pod): PY=<python with bpy,cairosvg> DEVICE=CPU W=270 H=480 SAMPLES=8 VOLUME=0
+# Budget architecture (see DIAGNOSI_74S.md): PRESET=auto runs pod_bench.sh first (~3-4 min), which measures the presets on
+# this GPU and chooses PRESET / SPARSE (1 frame in N in the slow shots, the rest rebuilt by reprojection) / PAR (2 render
+# processes on the GPU if it is under-used). Then: Blender renders the world (EXR colour+depth) while reel_post.py, in
+# parallel on the CPU cores, rebuilds the in-between frames and composites Nico, god rays, captions. Sound, mux, RESULT.txt.
+# Log lines: [build] phases, [frame] n/240 secondi=x, [build] piano: N fotogrammi da rendere, === FINITO at the end.
+# Local check overrides (not for the pod): PY=<python with bpy,cairosvg,OpenEXR> DEVICE=CPU W=270 H=480 PRESET=cy32 SPARSE=2
 set -uo pipefail
 
-# ------------------------------------------------------------------ quality (high: 1080x1920 final, no upscaling)
 W=${W:-1080}; H=${H:-1920}
-SAMPLES=${SAMPLES:-768}          # Cycles max samples per pixel (adaptive sampling stops earlier where clean)
-NOISE=${NOISE:-0.008}            # adaptive sampling noise threshold (lower = cleaner)
-DENOISE=OPTIX                    # OptiX AI denoiser on the GPU (OpenImageDenoise GPU if CUDA fallback)
-VOLUME=${VOLUME:-1}              # volumetric god rays on
-SPRITE_PX=${SPRITE_PX:-1600}; SPRITE_PX_CLOSE=${SPRITE_PX_CLOSE:-4200}   # Nico sprite width (px), close shots
+PRESET=${PRESET:-auto}           # auto = benchmark + choice; or one of src/reel_presets.py (cy64v cy64 ee cy32 cy16 legacy)
+SPARSE=${SPARSE:-}               # empty = from the benchmark (or 1 with a fixed PRESET)
+PAR=${PAR:-}                     # render processes on the GPU (empty = from the benchmark, or 1)
 DEVICE=${DEVICE:-GPU}
 QUICK=${QUICK:-0}
+BUDGET=${BUDGET:-600}; TOL=${TOL:-900}
 
 HERE=$(cd "$(dirname "$0")" && pwd); CH=$(cd "$HERE/.." && pwd)
 OUT=${1:-/workspace/nico_reel}
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
-T0=$(date +%s)
+T0=$(date +%s); export T0_RUN=$T0
 log() { echo "[build] $*"; }
 die() { echo "ERRORE: $*"; echo "ERRORE: $*" > "$OUT/RESULT.txt"; exit 1; }
 now() { date +%s; }
-log "avvio $(date '+%F %T') commit=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?) QUICK=$QUICK ${W}x${H} samples=$SAMPLES noise=$NOISE volume=$VOLUME"
+KIDS=""
+trap '[ -n "$KIDS" ] && kill $KIDS 2>/dev/null' EXIT
+log "avvio $(date '+%F %T') commit=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?) QUICK=$QUICK ${W}x${H} PRESET=$PRESET"
 
 # ------------------------------------------------------------------ 0. regia: controllo automatico della camera (prima di tutto)
 python3 "$HERE/camera_check.py" "$OUT/camera_check.txt" > /dev/null || die "controllo camera fallito: $(tail -1 "$OUT/camera_check.txt")"
@@ -32,58 +35,58 @@ log "controllo camera: $(tail -1 "$OUT/camera_check.txt")"
 
 # ------------------------------------------------------------------ 1. installazione
 TI=$(now)
-if [ -z "${PY:-}" ]; then
-  log "installazione: inizio"
-  command -v nvidia-smi >/dev/null || die "nvidia-smi non trovato: pod senza GPU NVIDIA?"
-  nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader | sed 's/^/[build] gpu: /'
-  if command -v apt-get >/dev/null && [ "$(id -u)" = 0 ]; then
-    export DEBIAN_FRONTEND=noninteractive
-    apt-get update -qq >/dev/null 2>&1
-    apt-get install -y -qq ffmpeg libcairo2 libx11-6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libxext6 libsm6 libice6 libgl1 >/dev/null 2>&1 \
-      || log "apt-get: qualche pacchetto non installato (continuo)"
-  fi
-  command -v ffmpeg >/dev/null || die "ffmpeg mancante"
-  mkdir -p "$OUT/bin"
-  if [ ! -x "$OUT/bin/uv" ]; then
-    curl -fsSL https://github.com/astral-sh/uv/releases/latest/download/uv-x86_64-unknown-linux-gnu.tar.gz \
-      | tar -xz -C "$OUT/bin" --strip-components=1 2>/dev/null || python3 -m pip install -q uv --target "$OUT/bin/uvpkg"
-    [ -x "$OUT/bin/uv" ] || ln -sf "$OUT/bin/uvpkg/bin/uv" "$OUT/bin/uv"
-  fi
-  UV="$OUT/bin/uv"; [ -x "$UV" ] || die "uv non installato"
-  export UV_PYTHON_INSTALL_DIR="$OUT/pythons" UV_CACHE_DIR="$OUT/uvcache"
-  [ -x "$OUT/venv/bin/python" ] || "$UV" venv -q --python 3.13 "$OUT/venv" || die "venv Python 3.13 non creato"
-  "$UV" pip install -q --python "$OUT/venv/bin/python" "bpy==5.3.0" cairosvg pillow numpy || die "pip install bpy fallito"
-  PY="$OUT/venv/bin/python"
-  "$PY" -c "import bpy, cairosvg; print('[build] bpy', bpy.app.version_string)" || die "import bpy/cairosvg fallito (librerie di sistema?)"
-else
-  log "installazione: saltata (PY=$PY)"
-fi
+. "$HERE/pod_install.sh"
 T_INSTALL=$(( $(now) - TI ))
 log "installazione: fine in ${T_INSTALL} s"
 
-if [ "$QUICK" = 1 ]; then FRAMES=$(seq -s, 1 20 240); NF=12; else FRAMES="1-240"; NF=240; fi
+# ------------------------------------------------------------------ 2. benchmark e scelta (PRESET=auto)
+TB=$(now)
+if [ "$PRESET" = auto ]; then
+  W=$W H=$H DEVICE=$DEVICE BUDGET=$BUDGET TOL=$TOL QUICK=$QUICK PY=$PY bash "$HERE/pod_bench.sh" "$OUT" || die "benchmark fallito"
+  [ -f "$OUT/bench/CHOICE.env" ] || die "benchmark senza scelta"
+  . "$OUT/bench/CHOICE.env"
+  SPARSE=${SPARSE_OVERRIDE:-$SPARSE}
+fi
+SPARSE=${SPARSE:-1}; PAR=${PAR:-1}; [ "$QUICK" = 1 ] && SPARSE=1
+T_BENCH=$(( $(now) - TB ))
 
-# ------------------------------------------------------------------ 2. sprite di Nico
-TS=$(now)
-log "sprite: inizio"
-"$PY" -u "$CH/src/reel_frames.py" --out "$OUT/sprites" --frames "$FRAMES" --px "$SPRITE_PX" --px-close "$SPRITE_PX_CLOSE" || die "sprite falliti"
-T_SPRITE=$(( $(now) - TS ))
+# ------------------------------------------------------------------ 3. piano: quali fotogrammi rende Blender
+if [ "$QUICK" = 1 ]; then FRAMES=$(seq -s, 1 20 240); POSTF="$FRAMES"
+else FRAMES=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(','.join(map(str, T.render_plan($SPARSE))))"); POSTF="1-240"; fi
+NR=$(echo "$FRAMES" | tr ',' '\n' | grep -c .)
+NF=$([ "$QUICK" = 1 ] && echo 12 || echo 240)
+log "piano: $NR fotogrammi da rendere su $NF (PRESET=$PRESET SPARSE=$SPARSE PAR=$PAR), il resto ricostruito"
+echo "$NR" > "$OUT/n_render.txt"
 
-# ------------------------------------------------------------------ 3. costruzione scena + render (GPU)
+# ------------------------------------------------------------------ 4. render (GPU) + post in parallelo (CPU)
 TR=$(now)
-"$PY" -u "$CH/src/reel_scene.py" --sprites "$OUT/sprites" --out "$OUT/world" --w "$W" --h "$H" --samples "$SAMPLES" --noise "$NOISE" \
-  --device "$DEVICE" --volume "$VOLUME" --frames "$FRAMES" --timing "$OUT/timing.json" 2>&1 \
-  | grep --line-buffered -E '^\[|ERRORE|Error|error|Traceback|File "|CUDA|OptiX|OPTIX'
-RC=${PIPESTATUS[0]}
+rm -rf "$OUT/world" "$OUT/post"; mkdir -p "$OUT/world" "$OUT/post"
+JOBS=$(( $(nproc) - 1 - PAR )); [ "$JOBS" -ge 1 ] || JOBS=1
+"$PY" -u "$CH/src/reel_post.py" --world "$OUT/world" --out "$OUT/post" --w "$W" --h "$H" --frames "$POSTF" --sparse "$SPARSE" \
+  --follow 1 --jobs "$JOBS" > "$OUT/post.log" 2>&1 &
+POSTPID=$!; KIDS="$POSTPID"
+RPIDS=""
+for i in $(seq 0 $(( PAR - 1 ))); do
+  FL=$(echo "$FRAMES" | tr ',' '\n' | awk -v n="$PAR" -v i="$i" 'NR % n == i' | paste -sd,)
+  ( "$PY" -u "$CH/src/reel_scene.py" --out "$OUT/world" --preset "$PRESET" --w "$W" --h "$H" --device "$DEVICE" --frames "$FL" \
+      --timing "$OUT/timing_$i.json" 2>&1 | grep --line-buffered -E '^\[|ERRORE|Error|error|Traceback|File "|CUDA|OptiX|OPTIX'
+    exit ${PIPESTATUS[0]} ) &
+  RPIDS="$RPIDS $!"
+done
+KIDS="$POSTPID $RPIDS"
+RC=0; for p in $RPIDS; do wait "$p" || RC=$?; done
 [ "$RC" = 0 ] || die "render fallito (codice $RC): vedi le righe sopra"
 T_RENDER_PHASE=$(( $(now) - TR ))
-N_OK=$(ls "$OUT/world"/w_*.png 2>/dev/null | wc -l)
-[ "$N_OK" -ge "$NF" ] || die "solo $N_OK/$NF fotogrammi resi"
+N_OK=$(ls "$OUT/world"/w_*.exr 2>/dev/null | wc -l)
+[ "$N_OK" -ge "$NR" ] || die "solo $N_OK/$NR fotogrammi resi"
+log "render: fine in ${T_RENDER_PHASE} s, attendo il post"
+wait "$POSTPID" || { tail -5 "$OUT/post.log"; die "post fallito"; }
+KIDS=""
+grep '^\[build\]' "$OUT/post.log" | tail -2
+T_POSTWAIT=$(( $(now) - TR - T_RENDER_PHASE ))
 
-# ------------------------------------------------------------------ 4. post (luce, sottotitoli) e suono
+# ------------------------------------------------------------------ 5. suono, mux, fogli
 TP=$(now)
-log "post: inizio"
-"$PY" -u "$CH/src/reel_post.py" --world "$OUT/world" --out "$OUT/post" --w "$W" --h "$H" --frames "$FRAMES" || die "post fallito"
 if [ "$QUICK" = 1 ]; then
   "$PY" "$HERE/sheet.py" "$OUT/quick_sheet.jpg" 6 270 $(ls "$OUT"/post/p_*.png) | sed 's/^/[build] /'
   FILE="$OUT/quick_sheet.jpg"
@@ -107,20 +110,28 @@ else
 fi
 T_POST=$(( $(now) - TP ))
 
-# ------------------------------------------------------------------ 5. RESULT.txt
+# ------------------------------------------------------------------ 6. RESULT.txt
 T_TOT=$(( $(now) - T0 ))
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -1); GPU=${GPU:-nessuna (CPU)}
-"$PY" - "$OUT/timing.json" "$OUT/RESULT.txt" "$GPU" "$T_INSTALL" "$T_SPRITE" "$T_RENDER_PHASE" "$T_POST" "$T_TOT" "$FILE" "${LUFS:-n/d}" "$QUICK" <<'EOF'
-import json, os, statistics, sys
-tj, out, gpu, ti, ts, trp, tp, tt, fi, lufs, quick = sys.argv[1:12]
-T = json.load(open(tj)); fs = T['frame_s']
-r = [f'GPU: {gpu}', f'dispositivo Cycles: {T["device"]}', f'QUICK: {quick} ({len(fs)} fotogrammi)',
-     f'qualita: {T["w"]}x{T["h"]} samples={T["samples"]} volume={T["volume"]}',
-     f'tempo installazione: {ti} s', f'tempo sprite: {ts} s', f'tempo costruzione scena: {T["build_s"]:.1f} s',
-     f'secondi per fotogramma: mediana {statistics.median(fs):.2f}, min {min(fs):.2f}, max {max(fs):.2f}',
-     f'tempo totale di render: {sum(fs):.1f} s (fase render completa {trp} s)', f'tempo post+suono+mux: {tp} s',
-     f'tempo totale: {tt} s', f'file: {fi} ({os.path.getsize(fi) / 1e6:.2f} MB)' if os.path.exists(fi) else f'file: {fi} MANCANTE',
-     f'audio: {lufs} LUFS']
-open(out, 'w').write('\n'.join(r) + '\n'); print('\n'.join(r))
+"$PY" - "$OUT" "$GPU" "$T_INSTALL" "$T_BENCH" "$T_RENDER_PHASE" "$T_POSTWAIT" "$T_POST" "$T_TOT" "$FILE" "${LUFS:-n/d}" "$QUICK" "$PRESET" "$SPARSE" "$PAR" "$NR" "$NF" "$BUDGET" <<'EOF'
+import glob, json, os, statistics, sys
+o, gpu, ti, tb, trp, tpw, tp, tt, fi, lufs, quick, preset, sparse, par, nr, nf, budget = sys.argv[1:18]
+Ts = [json.load(open(p)) for p in sorted(glob.glob(os.path.join(o, 'timing_*.json')))]
+fs = [x for T in Ts for x in T['frame_s']]; T = Ts[0]
+pred = ''
+if os.path.exists(os.path.join(o, 'bench', 'CHOICE.env')):
+    d = dict(l.strip().split('=', 1) for l in open(os.path.join(o, 'bench', 'CHOICE.env')) if '=' in l)
+    pred = f' (previsto dal benchmark {d.get("PRED_TOTAL")} s, {d.get("PRED_SPF")} s/fotogramma reso)'
+r = [f'GPU: {gpu}', f'motore/dispositivo: {T["engine"]} {T["device"]}', f'QUICK: {quick} ({nf} fotogrammi finali)',
+     f'configurazione: PRESET={preset} SPARSE={sparse} PAR={par}, {T["w"]}x{T["h"]} samples={T["samples"]} volume={T["volume"]}',
+     f'fotogrammi resi da Blender: {nr} su {nf} (il resto ricostruito per riproiezione)',
+     f'tempo installazione: {ti} s', f'tempo benchmark: {tb} s', f'tempo costruzione scena: {T["build_s"]:.1f} s, primo render {T["warm_s"]:.1f} s',
+     f'secondi per fotogramma reso: mediana {statistics.median(fs):.2f}, min {min(fs):.2f}, max {max(fs):.2f}',
+     f'fase render: {trp} s (+{tpw} s di coda del post in parallelo)', f'tempo suono+mux+fogli: {tp} s',
+     f'tempo totale: {tt} s = {int(tt) / int(nf):.2f} s per fotogramma finale{pred}; budget {budget} s: {"OK" if int(tt) <= int(budget) else "SFORATO"}',
+     f'file: {fi} ({os.path.getsize(fi) / 1e6:.2f} MB)' if os.path.exists(fi) else f'file: {fi} MANCANTE', f'audio: {lufs} LUFS']
+bt = os.path.join(o, 'bench', 'BENCH.txt')
+if os.path.exists(bt): r += ['', '--- benchmark ---'] + open(bt).read().strip().split('\n')
+open(os.path.join(o, 'RESULT.txt'), 'w').write('\n'.join(r) + '\n'); print('\n'.join(r))
 EOF
 echo "=== FINITO"
