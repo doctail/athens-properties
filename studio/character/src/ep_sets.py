@@ -137,15 +137,15 @@ def hallway(O, font):
     box((gb[0], gb[1] - 0.01, gb[2] - 0.004), (0.17, 0.10, 0.01), mat('tissue', '#F7D9E4', 0.9), 'tissue')
     text3d('FEEL-LINK', (gb[0], gb[1] - 0.073, gb[2] - 0.04), 0.026, mat('boxtxt', '#FBF7EE', 0.5, emit=0.2), extrude=0.001)
     # ceiling light panels + area lights (morning cool -> afternoon warm, set by apply)
-    mp_ = mat('ceilpanel', '#FFFFFF', 0.5, emit=6.0); HALL['panel'] = mp_
+    mp_ = mat('ceilpanel', '#FFFFFF', 0.5, emit=3.0); HALL['panel'] = mp_
     HALL['lights'] = []
     for lx in (-5.0, -2.0, 1.0, 4.0):
         box(P(lx, -0.6, 2.29), (1.2, 0.5, 0.02), mp_, 'panel')
         bpy.ops.object.light_add(type='AREA', location=P(lx, -0.6, 2.25)); L = bpy.context.object
-        L.data.shape = 'RECTANGLE'; L.data.size = 1.2; L.data.size_y = 0.5; L.data.energy = 140
+        L.data.shape = 'RECTANGLE'; L.data.size = 1.2; L.data.size_y = 0.5; L.data.energy = 60
         L.rotation_euler = (0, 0, 0); HALL['lights'].append(L)
     bpy.ops.object.light_add(type='AREA', location=P(0, 1.0, 1.85)); L = bpy.context.object   # window glow on the floor
-    L.data.size = 12; L.data.size_y = 0.6; L.data.shape = 'RECTANGLE'; L.data.energy = 120
+    L.data.size = 12; L.data.size_y = 0.6; L.data.shape = 'RECTANGLE'; L.data.energy = 45
     L.rotation_euler = (math.radians(-110), 0, 0); HALL['winlight'] = L
     return HALL
 
@@ -165,7 +165,7 @@ def apply_hall(t):
     w = hall_light(t)
     cool, warm = np.array(lin('#EAF1FF')), np.array(lin('#FFC98A'))
     c = tuple(cool * (1 - w) + warm * w)
-    for L in HALL['lights']: L.data.color = c; L.data.energy = 140 - 40 * w
+    for L in HALL['lights']: L.data.color = c; L.data.energy = 60 - 20 * w
     HALL['winlight'].data.color = tuple(np.array(lin('#CFE6F5')) * (1 - w) + np.array(lin('#FFB070')) * w)
     bs = HALL['pane'].node_tree.nodes['Principled BSDF']
     pc = tuple(np.array(lin('#CFE6F5')) * (1 - w) + np.array(lin('#FFB070')) * w)
@@ -227,20 +227,20 @@ class BandRig:
     def __init__(self):
         sc = bpy.context.scene
         self.strap = bpy.data.objects.new('bandstrap_pivot', None); sc.collection.objects.link(self.strap)
-        bpy.ops.mesh.primitive_torus_add(major_radius=0.026, minor_radius=0.009, major_segments=40, minor_segments=12)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.028, minor_radius=0.010, major_segments=40, minor_segments=12)
         o = bpy.context.object; o.name = 'strap'; o.scale = (1, 1, 1.6); assign(o, mat('strap', '#2B3045', 0.45, coat=0.3))
         bpy.ops.object.shade_smooth(); o.parent = self.strap; o.rotation_euler = (math.radians(90), 0, 0)
         self.scr = bpy.data.objects.new('bandscreen_pivot', None); sc.collection.objects.link(self.scr)
-        b = box((0, 0, -0.004), (0.068, 0.040, 0.008), mat('bandcase', '#2B3045', 0.4, coat=0.5), 'bandcase', bevel=0.004, parent=self.scr)
+        b = box((0, 0, -0.004), (0.100, 0.058, 0.008), mat('bandcase', '#2B3045', 0.4, coat=0.5), 'bandcase', bevel=0.004, parent=self.scr)
         self.m_glass = mat('bandglass', '#10181F', 0.15, emit=0.0)
-        box((0, 0, 0.0005), (0.060, 0.032, 0.002), self.m_glass, 'bandglass', parent=self.scr)
+        box((0, 0, 0.0005), (0.090, 0.048, 0.002), self.m_glass, 'bandglass', parent=self.scr)
         self.m_rim = mat('bandrim', '#FFD25A', 0.3, emit=3.0)
-        for (x, y, sx, sy) in ((0, 0.0175, 0.064, 0.003), (0, -0.0175, 0.064, 0.003), (0.0335, 0, 0.003, 0.038), (-0.0335, 0, 0.003, 0.038)):
+        for (x, y, sx, sy) in ((0, 0.0255, 0.094, 0.004), (0, -0.0255, 0.094, 0.004), (0.0485, 0, 0.004, 0.055), (-0.0485, 0, 0.004, 0.055)):
             box((x, y, 0.001), (sx, sy, 0.003), self.m_rim, 'bandrimbar', parent=self.scr)
         self.m_txt = mat('bandtxt', '#FFD25A', 0.4, emit=5.0)
         self.txt = {}
         for w in self.WORDS:
-            sz = 0.0105 if len(w) <= 5 else (0.0088 if len(w) <= 6 else 0.0072)
+            sz = 0.0245 if len(w) <= 4 else (0.019 if len(w) <= 6 else 0.0135)
             o = text3d(w, (0, 0, 0.0025), sz, self.m_txt, rot=(0, 0, 0), extrude=0.0006, parent=self.scr); o.hide_render = True
             self.txt[w] = o
         bpy.ops.mesh.primitive_cylinder_add(radius=0.021, depth=1.0, vertices=24); self.sleeve = bpy.context.object; self.sleeve.name = 'sleeve'
@@ -288,9 +288,9 @@ class BandRig:
         self.sleeve.location = (sh + end) / 2; self.sleeve.scale = (1, 1, d.length)
         self.sleeve.rotation_mode = 'QUATERNION'; self.sleeve.rotation_quaternion = d.to_track_quat('Z', 'Y')
         self.cuff.location = end; self.cuff.rotation_mode = 'QUATERNION'; self.cuff.rotation_quaternion = d.to_track_quat('Z', 'Y')
-        self.mit.location = wr + ar * 0.05
+        self.mit.location = wr + ar * 0.075
         self.mit.rotation_mode = 'QUATERNION'; self.mit.rotation_quaternion = ar.to_track_quat('Z', 'Y')
-        self.thumb.location = wr + ar * 0.04 + X * 0.024 + Z * 0.008
+        self.thumb.location = wr + ar * 0.065 + X * 0.024 + Z * 0.008
 
 
 # ------------------------------------------------------------------ puppy (blobs, walks and wags)

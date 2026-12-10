@@ -361,7 +361,7 @@ def screen_frame(frame, rig):
     a = math.radians(c['roll']); up0 = cross(rt, fw)
     rt = tuple(x * math.cos(a) + y * math.sin(a) for x, y in zip(rt, up0))
     X = unit(sub(rt, tuple(v * dot(rt, Z) for v in Z))); Y = cross(Z, X)
-    C = add(wr, tuple(v * 0.030 for v in Z))
+    C = add(wr, tuple(v * 0.046 for v in Z))
     return C, X, Y, Z
 
 

@@ -16,7 +16,9 @@ T0_RUN=${T0_RUN:-$(date +%s)}
 log() { echo "[build] bench: $*"; }
 die() { echo "ERRORE: bench: $*"; exit 1; }
 . "$HERE/pod_install.sh"
-BF=40,120,165
+SCENE=${SCENE:-reel_scene.py}
+BF=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(','.join(map(str, T.BENCH_FRAMES)) if getattr(T, 'BENCH_FRAMES', None) else '40,120,165')")
+BL=${BF##*,}
 JOBS=$(( $(nproc) - 2 )); [ "$JOBS" -ge 1 ] || JOBS=1
 COMMIT=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?)
 
@@ -30,7 +32,7 @@ trap '[ -n "$SAMPLER" ] && kill $SAMPLER 2>/dev/null' EXIT
 
 log "inizio $(date '+%T') ${W}x${H} fotogrammi $BF, livelli $BW, budget di produzione ${BUDGET} s"
 TB=$(date +%s)
-timeout 330 "$PY" -u "$CH/src/reel_scene.py" --out "$B" --configs ee --worlds "$BW" --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
+timeout 330 "$PY" -u "$CH/src/$SCENE" --out "$B" --configs ee --worlds "$BW" --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
   | grep --line-buffered -E '^\[|ERRORE|Traceback' | sed -u -e 's/^\[frame\]/[bench-frame]/' -e 's/^ERRORE/[build] bench: EEVEE escluso/'
 RC=${PIPESTATUS[0]}
 if [ "$RC" = 0 ]; then log "EEVEE misurato in $(( $(date +%s) - TB )) s"
@@ -38,7 +40,7 @@ else
   log "EEVEE non disponibile (codice $RC: 4 = renderer software, 124 = tempo scaduto): misuro Cycles cy32"
   rm -rf "$B"/ee_q*
   TC=$(date +%s)
-  timeout 300 "$PY" -u "$CH/src/reel_scene.py" --out "$B" --configs cy32 --worlds q1,q2 --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
+  timeout 300 "$PY" -u "$CH/src/$SCENE" --out "$B" --configs cy32 --worlds q1,q2 --frames "$BF" --w "$W" --h "$H" --device "$DEVICE" 2>&1 \
     | grep --line-buffered -E '^\[|ERRORE|Traceback' | sed -u 's/^\[frame\]/[bench-frame]/'
   [ "${PIPESTATUS[0]}" = 0 ] || die "anche Cycles fallito"
   log "Cycles misurato in $(( $(date +%s) - TC )) s"
@@ -46,13 +48,13 @@ fi
 
 # post cost on one core (confetti orbit with Nico + motion blur, full size) + comparison sheet (3 frames per level, small)
 FIRST=$(ls -d "$B"/*_q* | sort | tail -1)
-P1=$("$PY" -u "$CH/src/reel_post.py" --world "$FIRST" --out "$B/post_one" --base "$B/post_one_base" --w "$W" --h "$H" --frames 165 --jobs 1 | grep 'fotogrammi in' | sed 's/.* in \([0-9.]*\) s.*/\1/')
+P1=$("$PY" -u "$CH/src/reel_post.py" --world "$FIRST" --out "$B/post_one" --base "$B/post_one_base" --w "$W" --h "$H" --frames "$BL" --jobs 1 | grep 'fotogrammi in' | sed 's/.* in \([0-9.]*\) s.*/\1/')
 echo "${P1:-3.0}" > "$B/post_s.txt"; log "post: ${P1:-?} s per fotogramma su un core, $JOBS processi in parallelo"
 SH=()
 for d in $(ls -d "$B"/*_q* | sort); do
   c=$(basename "$d")
   "$PY" "$CH/src/reel_post.py" --world "$d" --out "$B/cmp_$c" --base "$B/cmp_base_$c" --w 270 --h 480 --frames "$BF" --jobs 3 >/dev/null 2>&1 || continue
-  for f in 0040 0120 0165; do cp "$B/cmp_$c/p_$f.png" "$B/cmp_${c}_$f.png"; SH+=("$B/cmp_${c}_$f.png"); done
+  for f in $(echo "$BF" | tr ',' ' ' | xargs printf '%04d '); do cp "$B/cmp_$c/p_$f.png" "$B/cmp_${c}_$f.png"; SH+=("$B/cmp_${c}_$f.png"); done
 done
 [ ${#SH[@]} -gt 0 ] && "$PY" "$HERE/sheet.py" "$B/bench_sheet.jpg" 3 270 "${SH[@]}" | sed 's/^/[build] bench: /'
 

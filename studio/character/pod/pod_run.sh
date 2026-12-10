@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Nico reel "DO NOT PRESS" (10 s, 1080x1920, 24 fps = 240 frames) on a RunPod GPU pod. ONE command:
+# Nico reel "DO NOT PRESS" (10 s, 1080x1920, 24 fps = 240 frames) or ANY EPISODE (studio/episodes/<slug>: script.md,
+# shots.json, voice/) on a RunPod GPU pod. ONE command, no code change per episode:
 #   bash studio/character/pod/pod_run.sh [OUT_DIR]          (default OUT_DIR=/workspace/nico_reel)
+#   EPISODE=whatif-crush bash studio/character/pod/pod_run.sh   (default OUT_DIR=/workspace/ep_<slug>; ep_scene/ep_sound/ep_check)
 #   QUICK=1 bash studio/character/pod/pod_run.sh            (12 frames, one every 20, + contact sheet; no video)
 #   PRESET=ee WORLD=q3 bash studio/character/pod/pod_run.sh (benchmark skipped: production launch)
 # PRESET=auto reuses $OUT/bench/CHOICE.env when it was written by the same commit (REBENCH=1 forces a new benchmark).
@@ -21,10 +23,20 @@ WORLD=${WORLD:-}                 # q1..q4 (empty = from the benchmark, or q2 wit
 REBENCH=${REBENCH:-0}
 DEVICE=${DEVICE:-GPU}
 QUICK=${QUICK:-0}
-BUDGET=${BUDGET:-580}             # production budget (benchmark excluded): 2.4 s per final frame
+EPISODE=${EPISODE:-}; export EPISODE
 
 HERE=$(cd "$(dirname "$0")" && pwd); CH=$(cd "$HERE/.." && pwd)
-OUT=${1:-/workspace/nico_reel}
+if [ -n "$EPISODE" ]; then
+  [ -f "$CH/../episodes/$EPISODE/shots.json" ] || { echo "ERRORE: episodio $EPISODE senza shots.json"; exit 1; }
+  [ -f "$CH/../episodes/$EPISODE/voice/voice.wav" ] || { echo "ERRORE: episodio $EPISODE senza voice/voice.wav"; exit 1; }
+  SCENE=ep_scene.py; SOUND=ep_sound.py; CHECK=ep_check.py; NAME="ep_$EPISODE"
+else
+  SCENE=reel_scene.py; SOUND=reel_sound.py; CHECK=camera_check.py; NAME=nico_reel
+fi
+NFULL=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(T.FRAMES)" 2>/dev/null) || { echo "ERRORE: timeline illeggibile"; exit 1; }
+BUDGET=${BUDGET:-$(( NFULL * 242 / 100 ))}   # production budget (benchmark excluded): 2.42 s per final frame (580 s for 240)
+export SCENE NFULL
+OUT=${1:-/workspace/$NAME}
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)
 T0=$(date +%s); export T0_RUN=$T0
 log() { echo "[build] $*"; }
@@ -33,10 +45,10 @@ now() { date +%s; }
 KIDS=""
 trap '[ -n "$KIDS" ] && kill $KIDS 2>/dev/null' EXIT
 COMMIT=$(git -C "$CH" rev-parse --short HEAD 2>/dev/null || echo ?)
-log "avvio $(date '+%F %T') commit=$COMMIT QUICK=$QUICK ${W}x${H} PRESET=$PRESET WORLD=${WORLD:-auto}"
+log "avvio $(date '+%F %T') commit=$COMMIT episodio=${EPISODE:-donotpress} fotogrammi=$NFULL QUICK=$QUICK ${W}x${H} PRESET=$PRESET WORLD=${WORLD:-auto}"
 
 # ------------------------------------------------------------------ 0. regia: controllo automatico della camera (prima di tutto)
-python3 "$HERE/camera_check.py" "$OUT/camera_check.txt" > /dev/null || die "controllo camera fallito: $(tail -1 "$OUT/camera_check.txt")"
+python3 "$HERE/$CHECK" "$OUT/camera_check.txt" > /dev/null || die "controllo camera fallito: $(tail -1 "$OUT/camera_check.txt")"
 log "controllo camera: $(tail -1 "$OUT/camera_check.txt")"
 
 # ------------------------------------------------------------------ 1. installazione
@@ -63,10 +75,10 @@ SPARSE=${SPARSE:-1}; PAR=${PAR:-1}; WORLD=${WORLD:-q2}; [ "$QUICK" = 1 ] && SPAR
 T_BENCH=$(( $(now) - TB ))
 
 # ------------------------------------------------------------------ 3. piano: quali fotogrammi rende Blender
-if [ "$QUICK" = 1 ]; then FRAMES=$(seq -s, 1 20 240); POSTF="$FRAMES"
-else FRAMES=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(','.join(map(str, T.render_plan($SPARSE))))"); POSTF="1-240"; fi
+if [ "$QUICK" = 1 ]; then FRAMES=$(seq -s, 1 $(( NFULL / 12 )) "$NFULL" | cut -d, -f1-12); POSTF="$FRAMES"
+else FRAMES=$(cd "$CH/src" && python3 -c "import reel_timeline as T; print(','.join(map(str, T.render_plan($SPARSE))))"); POSTF="1-$NFULL"; fi
 NR=$(echo "$FRAMES" | tr ',' '\n' | grep -c .)
-NF=$([ "$QUICK" = 1 ] && echo 12 || echo 240)
+NF=$([ "$QUICK" = 1 ] && echo 12 || echo "$NFULL")
 log "piano: $NR fotogrammi da rendere su $NF (PRESET=$PRESET WORLD=$WORLD SPARSE=$SPARSE PAR=$PAR), il resto ricostruito"
 echo "$NR" > "$OUT/n_render.txt"
 
@@ -80,7 +92,7 @@ POSTPID=$!; KIDS="$POSTPID"
 RPIDS=""
 for i in $(seq 0 $(( PAR - 1 ))); do
   FL=$(echo "$FRAMES" | tr ',' '\n' | awk -v n="$PAR" -v i="$i" 'NR % n == i' | paste -sd,)
-  ( "$PY" -u "$CH/src/reel_scene.py" --out "$OUT/world" --preset "$PRESET" --world "$WORLD" --w "$W" --h "$H" --device "$DEVICE" --frames "$FL" \
+  ( "$PY" -u "$CH/src/$SCENE" --out "$OUT/world" --preset "$PRESET" --world "$WORLD" --w "$W" --h "$H" --device "$DEVICE" --frames "$FL" \
       --timing "$OUT/timing_$i.json" 2>&1 | grep --line-buffered -E '^\[|ERRORE|Error|error|Traceback|File "|CUDA|OptiX|OPTIX'
     exit ${PIPESTATUS[0]} ) &
   RPIDS="$RPIDS $!"
@@ -104,7 +116,7 @@ if [ "$QUICK" = 1 ]; then
   FILE="$OUT/quick_sheet.jpg"
 else
   log "suono: inizio"
-  "$PY" "$CH/src/reel_sound.py" "$OUT/mix.wav" || die "suono fallito"
+  "$PY" "$CH/src/$SOUND" "$OUT/mix.wav" || die "suono fallito"
   ffmpeg -y -v error -i "$OUT/mix.wav" -af "acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,alimiter=limit=0.7:attack=2:release=30:level=false" "$OUT/pre.wav"
   J=$(ffmpeg -nostats -i "$OUT/pre.wav" -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
   g() { echo "$J" | grep "\"$1\"" | sed 's/[^-0-9.]//g'; }
@@ -112,11 +124,12 @@ else
   LUFS=$(ffmpeg -nostats -i "$OUT/master.wav" -af ebur128=peak=true -f null - 2>&1 | grep -A3 'Integrated loudness' | grep ' I:' | awk '{print $2}')
   log "audio: ${LUFS} LUFS (ebur128)"
   log "mux: inizio"
-  FILE="$OUT/nico_reel_1080x1920.mp4"
+  FILE="$OUT/${NAME}_1080x1920.mp4"
   ffmpeg -y -v error -framerate 24 -i "$OUT/post/p_%04d.png" -i "$OUT/master.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 \
     -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart -shortest "$FILE" || die "mux fallito"
-  ffmpeg -y -v error -i "$FILE" -vf scale=540:960 -c:v libx264 -crf 24 -c:a aac -b:a 128k "$OUT/nico_reel_preview_540x960.mp4"
-  "$PY" "$HERE/sheet.py" "$OUT/sheet_0.5s.jpg" 10 216 $(for f in $(seq 1 12 240); do printf "$OUT/post/p_%04d.png " $f; done) | sed 's/^/[build] /'
+  ffmpeg -y -v error -i "$FILE" -vf scale=540:960 -c:v libx264 -crf 24 -c:a aac -b:a 128k "$OUT/${NAME}_preview_540x960.mp4"
+  if [ -n "$EPISODE" ]; then SHN=sheet_1s.jpg; SHS=24; else SHN=sheet_0.5s.jpg; SHS=12; fi
+  "$PY" "$HERE/sheet.py" "$OUT/$SHN" 10 216 $(for f in $(seq 1 $SHS "$NFULL"); do printf "$OUT/post/p_%04d.png " $f; done) | sed 's/^/[build] /'
   DURV=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$FILE")
   log "video: $FILE durata=${DURV}s"
 fi
