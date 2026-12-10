@@ -23,6 +23,9 @@ SLATE, SLATE_SH = '#3F4660', '#2B3045'
 MUST, MUST_SH = TEAL, TEAL_SH          # jacket (kept names for the limb code)
 DEN, DEN_SH = SLATE, SLATE_SH          # trousers
 AUB, AUB_SH = CORAL, CORAL_SH          # accent
+HAIR, HAIR_SH = SLATE, SLATE_SH
+MOUTH = CORAL
+CHAR = ['nico']
 LW = 9                       # the one ink width
 HEAD_R = 128
 L1, L2 = 68, 66              # thigh, shin
@@ -79,6 +82,7 @@ def rot(x, y, a):
 
 # ------------------------------------------------------------------ head
 def hair(cx, cy, r, view):
+    if CHAR[0] == 'juno': return hair_juno(cx, cy, r, view)
     """short slate hair cap swept to the right in 3 soft waves + ONE tall sprout curl on the crown (the silhouette hook)"""
     if view == 'front':
         a0, a1, sx, sprx = 200, 340, 0.0, 0.08
@@ -113,13 +117,13 @@ def hair(cx, cy, r, view):
         for j in range(k):
             d += f' L{f((xs[j] + xs[j + 1]) / 2 - 0.03 * r)},{f(yb + deep[j] * r)} L{f(xs[j + 1])},{f(yb + 0.01 * r - 0.04 * r * (j == 2))}'
         d += ' Z'
-    out = shape(d, SLATE, SLATE_SH, off=(-12, -12))
+    out = shape(d, HAIR, HAIR_SH, off=(-12, -12))
     # sprout: a tall teardrop curl rising from the crown, tip curling right
     bx, by = cx + sprx * r, cy - 0.98 * r
     sp = (f'M{f(bx - 0.10 * r)},{f(by + 0.06 * r)} C{f(bx - 0.20 * r)},{f(by - 0.30 * r)} {f(bx + 0.05 * r)},{f(by - 0.52 * r)} {f(bx + 0.26 * r)},{f(by - 0.46 * r)} '
           f'C{f(bx + 0.36 * r)},{f(by - 0.42 * r)} {f(bx + 0.30 * r)},{f(by - 0.30 * r)} {f(bx + 0.20 * r)},{f(by - 0.32 * r)} '
           f'C{f(bx + 0.06 * r)},{f(by - 0.30 * r)} {f(bx + 0.06 * r)},{f(by - 0.10 * r)} {f(bx + 0.10 * r)},{f(by + 0.06 * r)} Z')
-    return shape(sp, SLATE, SLATE_SH, off=(-6, -6)) + out
+    return shape(sp, HAIR, HAIR_SH, off=(-6, -6)) + out
 
 
 def face(cx, cy, r, view, expr, look=(0, 0), blink=0.0):
@@ -188,7 +192,7 @@ def face(cx, cy, r, view, expr, look=(0, 0), blink=0.0):
     elif E == 'happy':
         d = f'M{f(mxp - 0.20 * r)},{f(myp - 0.04 * r)} Q{f(mxp)},{f(myp - 0.06 * r)} {f(mxp + 0.20 * r)},{f(myp - 0.04 * r)} Q{f(mxp + 0.16 * r)},{f(myp + 0.24 * r)} {f(mxp)},{f(myp + 0.24 * r)} Q{f(mxp - 0.16 * r)},{f(myp + 0.24 * r)} {f(mxp - 0.20 * r)},{f(myp - 0.04 * r)} Z'
         out.append(f'<path d="{d}" fill="{INK}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>')
-        out.append(f'<ellipse cx="{f(mxp + 0.02 * r)}" cy="{f(myp + 0.16 * r)}" rx="{f(0.09 * r)}" ry="{f(0.05 * r)}" fill="{AUB}"/>')
+        out.append(f'<ellipse cx="{f(mxp + 0.02 * r)}" cy="{f(myp + 0.16 * r)}" rx="{f(0.09 * r)}" ry="{f(0.05 * r)}" fill="{MOUTH}"/>')
     elif E == 'worried':
         w = 0.14 * r
         out.append(f'<path d="M{f(mxp - w)},{f(myp + 0.03 * r)} q{f(w / 2)},{f(-0.07 * r)} {f(w)},0 t{f(w)},0" fill="none" stroke="{INK}" stroke-width="{LW}" stroke-linecap="round"/>')
@@ -203,7 +207,7 @@ def face(cx, cy, r, view, expr, look=(0, 0), blink=0.0):
             out.append(f'<path d="M{f(xx)},{f(myp - 0.03 * r)} L{f(xx)},{f(myp + 0.09 * r)}" stroke="{INK}" stroke-width="4"/>')
     elif E in ('scared', 'surprised'):
         out.append(f'<ellipse cx="{f(mxp)}" cy="{f(myp + 0.06 * r)}" rx="{f(0.11 * r * (0.7 if side else 1))}" ry="{f(0.15 * r)}" fill="{INK}"/>')
-        out.append(f'<ellipse cx="{f(mxp)}" cy="{f(myp + 0.14 * r)}" rx="{f(0.06 * r * (0.7 if side else 1))}" ry="{f(0.04 * r)}" fill="{AUB}"/>')
+        out.append(f'<ellipse cx="{f(mxp)}" cy="{f(myp + 0.14 * r)}" rx="{f(0.06 * r * (0.7 if side else 1))}" ry="{f(0.04 * r)}" fill="{MOUTH}"/>')
     elif E == 'disgusted':
         w = 0.17 * r
         out.append(f'<path d="M{f(mxp - w)},{f(myp + 0.04 * r)} q{f(w / 2)},{f(-0.08 * r)} {f(w)},0 t{f(w)},0" fill="none" stroke="{INK}" stroke-width="{LW}" stroke-linecap="round"/>')
@@ -315,9 +319,9 @@ def torso(hip, view, lean=0.0):
         out.append(f'<path d="M{f(zx)},{f(top + 8)} L{f(zx + (0 if view == "front" else 4))},{f(bot - 4)}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
         for sx_ in ((-1, 1) if view == 'front' else (-1, 0.6)):
             px = zx + sx_ * 48
-            out.append(f'<path d="M{f(px - 14)},{f(bot - 62)} L{f(px + 10)},{f(bot - 40)}" stroke="{TEAL_SH}" stroke-width="7" stroke-linecap="round"/>')
+            out.append(f'<path d="M{f(px - 14)},{f(bot - 62)} L{f(px + 10)},{f(bot - 40)}" stroke="{MUST_SH}" stroke-width="7" stroke-linecap="round"/>')
     else:
-        out.append(f'<path d="M{f(hx + 8)},{f(bot - 62)} L{f(hx + 32)},{f(bot - 40)}" stroke="{TEAL_SH}" stroke-width="7" stroke-linecap="round"/>')
+        out.append(f'<path d="M{f(hx + 8)},{f(bot - 62)} L{f(hx + 32)},{f(bot - 40)}" stroke="{MUST_SH}" stroke-width="7" stroke-linecap="round"/>')
         out.append(f'<path d="M{f(hx + wb - 6)},{f(top + 30)} L{f(hx + wb + 2)},{f(bot - 6)}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>')
     out.append('</g>')
     return ''.join(out), top
@@ -327,7 +331,7 @@ def scarf_back(hip, view, wave=0.0, lift=0.0):
     """coral scarf tail behind (side/q34): trails back and flutters with `wave` when moving (lift=1),
     hangs down the back at rest (lift=0); blending lift gives the follow-through when he stops"""
     hx, hy = hip; top = hy - 140
-    if view == 'front':
+    if view == 'front' or CHAR[0] != 'nico':
         return ''
     bx, by = hx - 30, top + 6
     tw = 24 * wave * (0.3 + 0.7 * lift)
@@ -350,6 +354,7 @@ def scarf_back(hip, view, wave=0.0, lift=0.0):
 
 def scarf_front(hip, view, wave=0.0):
     """the wrap around the neck (over the jacket collar) and, in front view, a tail hanging down the chest"""
+    if CHAR[0] != 'nico': return hood_collar(hip, view)
     hx, hy = hip; top = hy - 140
     w = {'front': 82, 'q34': 76, 'side': 60}[view]
     ox = {'front': 0, 'q34': 8, 'side': 6}[view]
@@ -394,11 +399,13 @@ DEFAULT = dict(view='front', expr='neutral', look=(0, 0), blink=0.0,
                legL=(0, 0), legR=(0, 0), footL=0, footR=0,          # (thigh, knee), foot angle
                armL=(12, 14), armR=(12, 14),                          # (swing, elbow)
                lean=0.0, head_tilt=0.0, head_dy=0.0, phone='none', phone_hand='R', phone_ang=0.0, glow=0.0,
-               squash=1.0, ground=True, stance=34, shiver=0.0, item='none', jump=0.0, reachR=1.0, reachL=1.0, scarf=0.0, scarf_lift=0.0)
+               squash=1.0, ground=True, stance=34, shiver=0.0, item='none', jump=0.0, reachR=1.0, reachL=1.0, scarf=0.0, scarf_lift=0.0,
+               char='nico', band=None, band_glow=0.0, belly=0.0)
 
 
 def figure(**kw):
     P = dict(DEFAULT); P.update(kw)
+    use_char(P['char'])
     v = P['view']
     hip = (0.0, -(L1 + L2 + 30))
     out_back, out_mid, out_front = [], [], []
@@ -462,6 +469,8 @@ def figure(**kw):
         s = tube(pts[:2] + [pts[2]], fill, sh, ARM_W)
         if P['phone'] != 'none' and P['phone_hand'] == name:
             s += phone((pts[2][0] + 24, pts[2][1] + 14), P['phone'], v, P['phone_ang'], P['glow'])
+        if name == 'R' and P['band']:
+            s += band(pts[1], pts[2], P['band'], P['band_glow'], far)
         ex, ey = pts[2][0] - pts[1][0], pts[2][1] - pts[1][1]
         s += hand(pts[2], far, toward=(ex - ey * 0.8, ey + ex * 0.8) if name == 'R' else (ex + ey * 0.8, ey - ex * 0.8))
         arms_svg[name] = s
@@ -481,11 +490,11 @@ def figure(**kw):
     return f'<g transform="translate({f(shv)} {f(-P["jump"])}) scale({f(1 / math.sqrt(sq))} {f(sq)})">{body}</g>'
 
 
-def svg(w=700, h=900, scale=1.0, bg=None, **kw):
-    """full SVG: feet centred at (w/2, h-40)"""
+def svg(w=700, h=900, scale=1.0, bg=None, flip=False, **kw):
+    """full SVG: feet centred at (w/2, h-40); flip = mirrored (side/q34 views then face LEFT)"""
     b = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ''
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">{b}'
-            f'<g transform="translate({w / 2} {h - 40}) scale({scale})">{figure(**kw)}</g></svg>')
+            f'<g transform="translate({w / 2} {h - 40}) scale({-scale if flip else scale} {scale})">{figure(**kw)}</g></svg>')
 
 
 def png(path=None, w=700, h=900, px_w=None, **kw):
@@ -530,3 +539,89 @@ ACTIONS = {
     'cheer': dict(view='front', expr='happy', armR=(145, 10), armL=(145, 10), reachR=1.4, reachL=1.4, legL=(14, 10), legR=(14, 10), jump=40, squash=1.05),
     'think': dict(view='q34', expr='worried', armR=(65, 125), reachR=1.35, armL=(10, 95), head_tilt=10, look=(12, -14)),
 }
+
+
+# ------------------------------------------------------------------ JUNO (Nico's crush): same construction, own silhouette and palette
+# Palette (5): INK #2A1D17 · WHITE #FBF7EE · MUSTARD #F2B630 (hoodie) · PLUM #6B3E75 (bob + bun, trousers) · SKY #7FB2F0 (star clip,
+# drawstrings, laces). Silhouette hook at 100 px: a big round bun on the crown (Nico: a sprout) + a bob that frames the face; no scarf.
+MUSTARD, MUSTARD_SH = '#F2B630', '#C68A1E'
+PLUM, PLUM_SH = '#6B3E75', '#4A2A52'
+SKY, SKY_SH = '#7FB2F0', '#4F86C6'
+CHARS = {
+    'nico': dict(MUST=TEAL, MUST_SH=TEAL_SH, DEN=SLATE, DEN_SH=SLATE_SH, AUB=CORAL, AUB_SH=CORAL_SH, HAIR=SLATE, HAIR_SH=SLATE_SH, MOUTH=CORAL),
+    'juno': dict(MUST=MUSTARD, MUST_SH=MUSTARD_SH, DEN=PLUM, DEN_SH=PLUM_SH, AUB=SKY, AUB_SH=SKY_SH, HAIR=PLUM, HAIR_SH=PLUM_SH, MOUTH='#F07F86'),
+}
+
+
+def use_char(name):
+    if name not in CHARS: raise ValueError(f'personaggio sconosciuto {name}')
+    CHAR[0] = name; globals().update(CHARS[name])
+
+
+def star(cx, cy, r, fill, sh):
+    pts = []
+    for k in range(10):
+        a = math.radians(-90 + 36 * k); rr = r if k % 2 == 0 else r * 0.45
+        pts.append(f'{f(cx + rr * math.cos(a))},{f(cy + rr * math.sin(a))}')
+    return shape('M' + ' L'.join(pts) + ' Z', fill, sh, off=(-3, -3), lw=LW - 3)
+
+
+def hair_juno(cx, cy, r, view):
+    """plum bob framing the face (straight bangs with 3 soft scallops) + a big round bun on the crown + a sky star clip"""
+    def P(a, k=1.07): return (cx + k * r * math.cos(math.radians(a)), cy + k * r * math.sin(math.radians(a)))
+    if view == 'side':      # faces right: the bob covers the back of the head, the bun sits back on the crown
+        a0, a1 = 125, 318
+        p0, p1 = P(a0), P(a1)
+        d = f'M{f(p0[0])},{f(p0[1])} A{f(1.07 * r)},{f(1.07 * r)} 0 1 1 {f(p1[0])},{f(p1[1])}'
+        d += (f' Q{f(cx + 0.55 * r)},{f(cy - 0.30 * r)} {f(cx + 0.20 * r)},{f(cy - 0.36 * r)}'
+              f' Q{f(cx - 0.02 * r)},{f(cy - 0.10 * r)} {f(cx - 0.12 * r)},{f(cy + 0.36 * r)}'
+              f' Q{f(cx - 0.30 * r)},{f(cy + 0.55 * r)} {f(p0[0])},{f(p0[1])} Z')
+        bun = (cx - 0.42 * r, cy - 0.92 * r); clip = (cx + 0.05 * r, cy - 0.62 * r)
+    else:
+        sh = 0.0 if view == 'front' else 0.10
+        a0, a1 = 158, 382
+        p0, p1 = P(a0), P(a1)
+        p0 = (p0[0] + sh * r * 0.5, p0[1]); p1 = (p1[0] + sh * r, p1[1])
+        d = f'M{f(p0[0])},{f(p0[1])} A{f(1.07 * r)},{f(1.07 * r)} 0 1 1 {f(p1[0])},{f(p1[1])}'
+        xr, xl = cx + (0.74 + sh) * r, cx - (0.74 - sh * 0.6) * r
+        yb = cy - 0.30 * r
+        d += f' Q{f(xr + 0.06 * r)},{f(cy + 0.10 * r)} {f(xr)},{f(yb)}'
+        for j in range(3):          # bangs: three soft scallops from right to left
+            xa = xr + (xl - xr) * j / 3; xb = xr + (xl - xr) * (j + 1) / 3
+            d += f' Q{f((xa + xb) / 2)},{f(yb + 0.13 * r)} {f(xb)},{f(yb)}'
+        d += f' Q{f(xl - 0.06 * r)},{f(cy + 0.10 * r)} {f(p0[0])},{f(p0[1])} Z'
+        bun = (cx + sh * 0.6 * r, cy - 1.10 * r); clip = (cx + (0.62 + sh * 0.5) * r, cy - 0.66 * r)
+    out = shape(circ(bun[0], bun[1], 0.42 * r), HAIR, HAIR_SH, off=(-10, -10))
+    out += f'<path d="M{f(bun[0] - 0.28 * r)},{f(bun[1] + 0.05 * r)} Q{f(bun[0])},{f(bun[1] - 0.22 * r)} {f(bun[0] + 0.26 * r)},{f(bun[1] - 0.02 * r)}" fill="none" stroke="{HAIR_SH}" stroke-width="6" stroke-linecap="round"/>'
+    out += shape(d, HAIR, HAIR_SH, off=(-12, -12))
+    out += star(clip[0], clip[1], 0.17 * r, SKY, SKY_SH)
+    return out
+
+
+def hood_collar(hip, view):
+    """Juno: hood bunched at the neck (mustard, darker) + two sky drawstrings in front"""
+    hx, hy = hip; top = hy - 140
+    w = {'front': 80, 'q34': 74, 'side': 58}[view]; ox = {'front': 0, 'q34': 8, 'side': 6}[view]
+    d = (f'M{f(hx + ox - w)},{f(top - 2)} C{f(hx + ox - w)},{f(top - 30)} {f(hx + ox + w)},{f(top - 30)} {f(hx + ox + w)},{f(top - 2)} '
+         f'C{f(hx + ox + w)},{f(top + 20)} {f(hx + ox - w)},{f(top + 20)} {f(hx + ox - w)},{f(top - 2)} Z')
+    s = shape(d, MUST_SH, '#9C6A12', off=(-10, -8))
+    if view in ('front', 'q34'):
+        for dx in (-22, 22):
+            x0 = hx + ox + dx + (10 if view == 'q34' else 0)
+            s += f'<path d="M{f(x0)},{f(top + 8)} L{f(x0 + dx * 0.15)},{f(top + 62)}" stroke="{INK}" stroke-width="13" stroke-linecap="round"/>'
+            s += f'<path d="M{f(x0)},{f(top + 8)} L{f(x0 + dx * 0.15)},{f(top + 62)}" stroke="{SKY}" stroke-width="6" stroke-linecap="round"/>'
+    return s
+
+
+def band(el, ha, col, glow=0.0, far=False):
+    """FEEL-LINK on the wrist: dark strap across the forearm + round screen in the feeling colour (glow 0..1 = halo)"""
+    x0 = el[0] + (ha[0] - el[0]) * 0.55; y0 = el[1] + (ha[1] - el[1]) * 0.55
+    x1 = el[0] + (ha[0] - el[0]) * 0.80; y1 = el[1] + (ha[1] - el[1]) * 0.80
+    s = f'<path d="M{f(x0)},{f(y0)} L{f(x1)},{f(y1)}" stroke="{INK}" stroke-width="{ARM_W + 10}" stroke-linecap="round"/>'
+    s += f'<path d="M{f(x0)},{f(y0)} L{f(x1)},{f(y1)}" stroke="#2B3045" stroke-width="{ARM_W - 2}" stroke-linecap="round"/>'
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    if glow > 0:
+        s += f'<circle cx="{f(mx)}" cy="{f(my)}" r="{f(30 + 22 * glow)}" fill="{col}" opacity="{0.25 + 0.35 * glow:.2f}"/>'
+    s += f'<circle cx="{f(mx)}" cy="{f(my)}" r="17" fill="{col}" stroke="{INK}" stroke-width="6"/>'
+    s += f'<circle cx="{f(mx - 5)}" cy="{f(my - 5)}" r="5" fill="#FFFFFF" opacity="0.8"/>'
+    return s
