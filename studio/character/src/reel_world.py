@@ -228,7 +228,7 @@ def ground(M_ground):
 
 def grass(maxlvl):
     """tufts of curved blades, colour from dark root to sunny tip, normals bent up (soft stylised shading), wind weights"""
-    m = add_wind(vcol_mat('grass', rough=0.75, noise=0.18, nscale=1.6), 0.035)
+    m = add_wind(vcol_mat('grass', rough=0.75, noise=0.18, nscale=1.6, emit=0.12), 0.035)
     m.use_backface_culling = False
     roots = [np.array(lin(h)) for h in ('#4B7A32', '#56843A', '#5E8436')]
     tips = [np.array(lin(h)) for h in ('#C2D874', '#A8CA62', '#DCDC82', '#CFC872')]
@@ -271,7 +271,9 @@ def grass(maxlvl):
         Cc = np.stack([root, root, 0.5 * (root + tip), 0.5 * (root + tip), tip], 1).reshape(-1, 3)
         Wv = np.tile(np.array([0, 0, 0.35, 0.35, 1.0], np.float32), n * k) * np.repeat(hh / 0.15, 5)
         up = np.array([0, 0, 1.0])
-        Nn = np.repeat((0.8 * up[None, :] - 0.2 * d) / np.linalg.norm(0.8 * up[None, :] - 0.2 * d, axis=1, keepdims=True), 5, 0)
+        sd = np.array([-0.22, 1.0, 0.13]); sd /= np.linalg.norm(sd)      # toward the sun (reel_scene.SUN_DIR): backlit golden blades
+        nv = 0.62 * up[None, :] + 0.38 * sd[None, :] - 0.12 * d
+        Nn = np.repeat(nv / np.linalg.norm(nv, axis=1, keepdims=True), 5, 0)
         B.add(V, F, np.c_[Cc, np.ones(len(Cc))], Wv, Nn)
         B.make(f'grass_q{L}', m, L, smooth=True)
 
@@ -519,7 +521,10 @@ def far_layers(maxlvl):
     for L in range(1, maxlvl + 1):
         B = Batch(); r = np.random.default_rng(600 + L)
         for c in range(CLOUDS[L]):
-            cx_, cy_, cz_ = r.uniform(-170, 170), r.uniform(110, 260), r.uniform(26, 62); s = r.uniform(7, 14)
+            if c % 2:   # odd clouds overhead (seen when the camera whips up to the sun in S7)
+                cx_, cy_, cz_ = r.uniform(-50, 40), r.uniform(15, 70), r.uniform(45, 75); s = r.uniform(5, 9)
+            else:
+                cx_, cy_, cz_ = r.uniform(-170, 170), r.uniform(110, 260), r.uniform(26, 62); s = r.uniform(7, 14)
             for k in range(9):
                 p = (cx_ + r.normal(0, 1.4 * s), cy_ + r.normal(0, 0.4 * s), cz_ + abs(r.normal(0, 0.35 * s)))
                 rad = s * r.uniform(0.55, 1.0)

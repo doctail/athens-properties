@@ -1,17 +1,22 @@
 # POD GO: reel Nico "DO NOT PRESS" (10 s, 1080x1920, 24 fps, 240 fotogrammi), architettura a budget
 
 Pod: RunPod con GPU NVIDIA (A40 48 GB o simile), immagine Ubuntu con driver NVIDIA (es. "RunPod Pytorch"), disco >= 30 GB su `/workspace`.
-Repo pubblico, nessun token. Causa dei 74 s/fotogramma del primo tentativo: `DIAGNOSI_74S.md`.
-Sequenza automatica di `pod_run.sh`: controllo camera -> installazione (bpy 5.3 + OpenEXR, gia' pronta se il venv esiste) ->
-**benchmark** `pod_bench.sh` (~3-4 min: 6 fotogrammi x Cycles 64+volume / Cycles 64 / Cycles 32 / EEVEE, uso GPU letto ogni secondo,
-qualita' della ricostruzione sparsa misurata in PSNR/SSIM) -> **scelta** automatica di PRESET, SPARSE e PAR entro 600 s totali
-(tolleranza 900 s) -> render del mondo (EXR) con il post in parallelo sui core della CPU (Nico, god-ray, intermedi ricostruiti, scritte) -> suono -14 LUFS -> mux -> `RESULT.txt`.
-Tempo e costo [Guessing, finche' il benchmark non misura]: 10-15 min in tutto, circa 0,10-0,15 EUR su A40. Il valore vero e' in `RESULT.txt` (riga "tempo totale ... budget 600 s: OK/SFORATO").
+Repo pubblico, nessun token. Novita' di questo GO: **livelli di qualita' del mondo WORLD=q1..q4** (`src/reel_world.py`: erba a ciuffi,
+alberi a grappoli, fiori, aiuole, sassi, ciottoli, staccionata, bandierine, stagno, colline e nuvole 3D, uccelli, pollini, vento;
+ombre/campioni/AO/ray tracing/volume leggero crescono col livello), nebbia di profondita', mosso di camera e aberrazione in post,
+sottotitoli di dimensione unica e mai sul volto di Nico, Nico >= 22% dell'altezza nei campi medi/larghi.
+Sequenza di `pod_run.sh`: controllo camera -> installazione (venv gia' pronto: ~20 s) -> **benchmark** `pod_bench.sh` (~2-4 min:
+EEVEE con q1, q2, q3, q4 su 3 fotogrammi ciascuno, una sola compilazione; Cycles cy32 solo se EEVEE non ha la GPU) -> **scelta** del
+livello PIU' ALTO la cui produzione prevista sta in **580 s** (2,4 s per fotogramma finale, benchmark escluso) -> render del mondo (EXR)
+con il post in parallelo -> suono -14 LUFS -> mux -> `RESULT.txt`.
+Primo lancio = benchmark + video (~580 s + 3-4 min). Lanci successivi: `PRESET=ee WORLD=qN` (o lo stesso commit con PRESET=auto, che
+riusa `bench/CHOICE.env`) saltano il benchmark. Tempo e costo [Guessing finche' il benchmark non misura i livelli]: 13-15 min il primo
+lancio, ~10 min i successivi, circa 0,10-0,15 EUR su A40. Il valore vero e' in `RESULT.txt` (riga "tempo senza benchmark ... budget 580 s").
 
 ## (a) Lancio (incolla tutto nel terminale del pod)
 ```bash
 bash <<'EOF'
-COMMIT=3617330798364cd8c121a4665bc747a71c4ef9bd
+COMMIT=__COMMIT__
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader || { echo "ERRORE: nvidia-smi non risponde"; exit 1; }
 python3 -c "import ctypes,sys; r=ctypes.CDLL('libcuda.so.1').cuInit(0); print('cuInit =', r); sys.exit(r)" || { echo "ERRORE: cuInit fallito (driver CUDA)"; exit 1; }
 cd /workspace || exit 1
@@ -24,17 +29,19 @@ if pgrep -f pod_run.sh >/dev/null; then echo lanciato; pgrep -af pod_run.sh | he
 EOF
 ```
 Varianti nella riga `nohup` (facoltative): `QUICK=1 bash ...` = 12 fotogrammi + `quick_sheet.jpg`, nessun video (fa comunque il benchmark);
-`PRESET=cy32 SPARSE=2 bash ...` = salta il benchmark e usa quella configurazione. Il venv resta in `/workspace/nico_reel/venv`.
+`PRESET=ee WORLD=q3 bash ...` = salta il benchmark (lancio di produzione col livello scelto); `REBENCH=1 bash ...` = rifa' il benchmark
+anche se `bench/CHOICE.env` dello stesso commit esiste. Il venv resta in `/workspace/nico_reel/venv`.
 
 ## (b) Banner: subito dopo il lancio, poi a benchmark finito (circa 4-5 min)
 ```bash
 pgrep -af 'pod_run|pod_bench|reel_scene|reel_post' | head -6; grep -E '^\[build\]|ERRORE|Traceback' /workspace/full.log | tail -30
 ```
 Deve esserci: `[build] controllo camera: ESITO: OK`, `[build] bpy 5.3.0`, `[build] dispositivo: OPTIX NVIDIA A40 ...`, `[build] prova dispositivo OPTIX: ok`,
-`[build] EEVEE renderer: NVIDIA ...` (oppure `EEVEE non disponibile`: va bene, resta Cycles), la tabella `[build] bench: preset | s/fotogramma ...`
-con la colonna "GPU media %" alta per Cycles, e la riga `[build] bench: SCELTA: PRESET=... SPARSE=... PAR=...: ... totale previsto N s`.
+`[build] mondo: livelli fino a q4`, `[build] EEVEE renderer: NVIDIA ...` (oppure `EEVEE non disponibile`: resta Cycles cy32),
+la tabella `[build] bench: preset mondo | s/fotogramma ...` con una riga per ee q1..q4 e la riga
+`[build] bench: SCELTA: PRESET=ee WORLD=qN PAR=...: ... produzione prevista N s`. Nei lanci successivi: `benchmark saltato`.
 Poi `[build] piano: N fotogrammi da rendere su 240`. Se compare `ERRORE`, `dispositivo: CPU` o `AVVISO: nessun preset sta`: fermare e incollare in chat.
-Foglio di confronto dei preset (3 fotogrammi ciascuno): `/workspace/nico_reel/bench/bench_sheet.jpg`.
+Foglio di confronto dei livelli (una riga per livello, 3 fotogrammi: f40, f120, f165): `/workspace/nico_reel/bench/bench_sheet.jpg`.
 
 ## (c) Avanzamento con ETA reale (una riga ogni 30 s, si ferma da solo)
 ```bash
@@ -59,6 +66,17 @@ while true; do
 done
 EOF
 ```
+
+## (c2) Rifare SOLO i sottotitoli (senza rifare il mondo ne' il post)
+Il post salva anche i fotogrammi senza sottotitoli in `/workspace/nico_reel/base/b_####.png`. Per cambiare testo/dimensione/posizione dei
+sottotitoli (`src/reel_caps.py`, `reel_timeline.caption_layout`) e rifare il video in ~1 min:
+```bash
+cd /workspace/athens-properties && O=/workspace/nico_reel && P=$O/venv/bin/python
+$P -u studio/character/src/reel_caps.py --base $O/base --out $O/post && \
+ffmpeg -y -v error -framerate 24 -i $O/post/p_%04d.png -i $O/master.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p \
+  -c:a aac -b:a 192k -movflags +faststart -shortest $O/nico_reel_1080x1920.mp4 && echo FATTO
+```
+Per rifare tutto il post (nebbia, Nico, effetti) dagli EXR del mondo gia' resi: `$P -u studio/character/src/reel_post.py --world $O/world --out $O/post --base $O/base`, poi lo stesso ffmpeg.
 
 ## (d) Condizioni per spegnere il pod (tutte vere), poi Terminate
 1. Nel log c'e' `=== FINITO` (non `ERRORE`).
