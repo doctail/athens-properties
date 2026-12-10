@@ -1,23 +1,34 @@
-"""Post for the reel: world frame (upscaled if needed) + warm dust motes + white flash on the boom + whip blur +
-bloom, vignette, S-curve, grain + captions (1-2 words, white with dark outline, bottom centre, on the voice).
-python -u reel_post.py --world DIR --out DIR [--w 1080 --h 1920] [--frames 1-240 | 1,21,...]"""
-import argparse, os, sys, math, time
+"""Post for the reel, one worker per CPU core, can follow a running render (--follow):
+world frame (EXR colour + depth from reel_scene.py, or rebuilt by reprojection from the two key frames around it in a slow
+shot, reel_warp.py) -> Nico composited per frame (screen-sized crop of his SVG, perspective of the camera-facing
+billboard, depth test against the world, depth of field blur, soft contact shadow) -> screen-space god rays from the sun
+-> warm dust motes, white flash on the boom, whip blur, bloom, vignette, S-curve, grain -> captions (1-2 words, on the voice).
+python -u reel_post.py --world DIR --out DIR [--w 1080 --h 1920] [--frames 1-240 | 1,21,...] [--sparse N] [--follow 1]
+       [--jobs N]          writes DIR/p_####.png"""
+import argparse, io, math, os, re, sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reel_timeline as TL
+import reel_warp as RW
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--world', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920)
-ap.add_argument('--frames', default=f'1-{TL.FRAMES}')
+ap.add_argument('--frames', default=f'1-{TL.FRAMES}'); ap.add_argument('--sparse', type=int, default=1)
+ap.add_argument('--follow', type=int, default=0); ap.add_argument('--jobs', type=int, default=0)
+ap.add_argument('--godrays', type=float, default=1.0)
 A = ap.parse_args()
 W, H = A.w, A.h; k = W / 1080
-os.makedirs(A.out, exist_ok=True)
 FONT = os.path.join(TL.ASSETS, 'InterDisplay-Black.otf')
 INK = (20, 14, 12); YEL = (255, 214, 72)
 PUNCT = {'RULE': 'RULE:', 'PRESS IT': 'PRESS IT.', 'PRESSED IT': 'PRESSED IT.', 'SILENCE': 'SILENCE...', 'IN CONFETTI': 'IN CONFETTI!',
          'ONE MILLION': 'ONE MILLION!', 'EXPLODED': 'EXPLODED'}
+PLAN = TL.render_plan(A.sparse)
+SUN_DIR = np.array([-0.22, 1.0, 0.13]); SUN_DIR /= np.linalg.norm(SUN_DIR)     # same as reel_scene.py
+BW, BH, FEET = 1.5 * 700 / 900, 1.5, 0.683                                       # Nico billboard (m), as before in 3D
+TINT = np.array([1.0, 0.93, 0.86], np.float32)                                   # warm multiply the billboard had
+SHADOW_COL = np.array([0.105, 0.068, 0.196], np.float32)                         # #5B4A7A linear, contact shadow
 
 
 def word_img(t, size, fill):
@@ -39,11 +50,136 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 r = np.sqrt(((xx - W / 2) / (W / 2)) ** 2 + ((yy - H * 0.45) / (H / 2)) ** 2)
 vig = np.clip((r - 0.62) / 0.75, 0, 1) ** 1.6
 burn = np.stack([1 - 0.22 * vig, 1 - 0.30 * vig, 1 - 0.30 * vig], -1).astype(np.float32)
+del r, vig
 rs = np.random.default_rng(12)
 LAYERS = [(2.0, 14, 36, 0.30), (3.6, 22, 12, 0.40)]   # radius px, drift px/s, count, alpha
 FLs = [(rs.uniform(0, W, n), rs.uniform(0, H * 0.8, n), rs.uniform(0, 6.28, n)) for _, _, n, _ in LAYERS]
 
 
+# ------------------------------------------------------------------ world: EXR or reprojection
+def wait_for(path, follow):
+    t0 = time.time()
+    while not os.path.exists(path):
+        if not follow or time.time() - t0 > 1800: raise FileNotFoundError(path)
+        time.sleep(0.5)
+
+
+def read_exr(path):
+    import OpenEXR
+    rgb = z = None
+    for pt in OpenEXR.File(path).parts:
+        for kk, v in pt.channels.items():
+            if kk.endswith('Combined'): rgb = np.asarray(v.pixels)[..., :3].astype(np.float32)
+            elif kk.endswith('Z'): z = np.asarray(v.pixels).astype(np.float32)
+    return rgb, np.minimum(z, RW.SKY_Z)
+
+
+def world(f):
+    """linear rgb (H, W, 3) and planar depth of frame f (1-based); rebuilt if f was not rendered"""
+    if f in PLAN:
+        p = os.path.join(A.world, f'w_{f:04d}.exr'); wait_for(p, A.follow); rgb, z = read_exr(p); src = 'r'
+    else:
+        a, b = TL.keys_for(f, PLAN)
+        pa, pb = os.path.join(A.world, f'w_{a:04d}.exr'), os.path.join(A.world, f'w_{b:04d}.exr')
+        wait_for(pa, A.follow); wait_for(pb, A.follow)
+        ra, za = read_exr(pa); rb, zb = read_exr(pb)
+        rgb, z = RW.interpolate(ra, za, a - 1, rb, zb, b - 1, f - 1); src = 'i'
+    if rgb.shape[:2] != (H, W):        # local low-res world: resize colour and depth
+        rgb = np.stack([np.asarray(Image.fromarray(rgb[..., c]).resize((W, H), Image.BILINEAR)) for c in range(3)], -1)
+        z = np.asarray(Image.fromarray(z).resize((W, H), Image.NEAREST))
+    return np.maximum(rgb, 0), z, src
+
+
+# ------------------------------------------------------------------ Nico: camera-facing billboard composited in post
+def homography(src, dst):
+    """3x3 H with dst ~ H @ src for 4 point pairs"""
+    M = []; v = []
+    for (x, y), (u, w) in zip(src, dst):
+        M.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); v.append(u)
+        M.append([0, 0, 0, x, y, 1, -w * x, -w * y]); v.append(w)
+    h = np.linalg.solve(np.array(M, float), np.array(v, float))
+    return np.append(h, 1).reshape(3, 3)
+
+
+def apply_h(Hm, pts):
+    p = np.c_[np.asarray(pts, float), np.ones(len(pts))] @ Hm.T
+    return p[:, :2] / p[:, 2:3]
+
+
+def nico(f, rgb, z):
+    fr = f - 1; t = fr / TL.FPS
+    if not TL.nico_visible(t): return rgb
+    import nico as D, cairosvg
+    p, fw, rt, up, lens, roll = RW.cam_np(fr)
+    nx = TL.nico_x(fr); C = np.array([nx, 0.0, FEET])
+    dh = np.array([p[0] - C[0], p[1] - C[1], 0.0]); dh /= (np.linalg.norm(dh) or 1)
+    Y = -dh; X = np.array([Y[1], -Y[0], 0.0]); Z = np.array([0, 0, 1.0])
+    corners = np.array([C - X * BW / 2 + Z * BH / 2, C + X * BW / 2 + Z * BH / 2, C + X * BW / 2 - Z * BH / 2, C - X * BW / 2 - Z * BH / 2])
+    sx, sy, sz = RW.project(fr, corners, W, H)
+    if (sz <= 0.02).any(): return rgb
+    scr = np.c_[sx + 0.5, sy + 0.5]                                   # continuous pixel coords
+    spr = np.array([[0, 0], [700, 0], [700, 900], [0, 900]], float)  # sprite units (SVG canvas)
+    Hs = homography(spr, scr); Hi = np.linalg.inv(Hs)
+    # visible part of the sprite and the pixels it needs
+    vis = apply_h(Hi, [[0, 0], [W, 0], [W, H], [0, H]])
+    x0, y0 = np.clip(vis.min(0) - 8, 0, [700, 900]); x1, y1 = np.clip(vis.max(0) + 8, 0, [700, 900])
+    if x1 - x0 < 2 or y1 - y0 < 2: return rgb
+    ppu = max(np.linalg.norm(scr[1] - scr[0]) / 700, np.linalg.norm(scr[3] - scr[2]) / 700,
+              np.linalg.norm(scr[3] - scr[0]) / 900, np.linalg.norm(scr[2] - scr[1]) / 900)
+    ppu = min(ppu * 1.15, 3000 / max(x1 - x0, y1 - y0))
+    cw, ch = x1 - x0, y1 - y0
+    svg = D.svg(700, 900, **TL.pose(fr)).replace('width="700" height="900" viewBox="0 0 700 900"',
+                                                   f'width="{cw:.3f}" height="{ch:.3f}" viewBox="{x0:.3f} {y0:.3f} {cw:.3f} {ch:.3f}"', 1)
+    ow, oh = max(2, int(round(cw * ppu))), max(2, int(round(ch * ppu)))
+    sp = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=ow, output_height=oh))).convert('RGBA')
+    # screen -> crop pixel: crop = (sprite - x0) * ppu
+    Sc = np.array([[ow / cw, 0, -x0 * ow / cw], [0, oh / ch, -y0 * oh / ch], [0, 0, 1]]) @ Hi
+    Sc = Sc / Sc[2, 2]
+    warped = sp.convert('RGBa').transform((W, H), Image.PERSPECTIVE, tuple(Sc.ravel()[:8]), Image.BICUBIC)
+    a = np.asarray(warped).astype(np.float32) / 255
+    # depth of field (same thin-lens model as Blender), on the premultiplied layer
+    c = TL.cam(fr); zc = float((C - p) @ fw); s_ = max(0.05, float(np.linalg.norm(np.array(c['focus']) - p)))
+    fl = c['lens'] / 1000; coc = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * abs(zc - s_) / max(zc, 1e-3)
+    coc_px = coc * 1000 / 36 * H
+    if coc_px > 1.2:
+        warped = warped.filter(ImageFilter.GaussianBlur(min(40, coc_px / 2.2))); a = np.asarray(warped).astype(np.float32) / 255
+    al = a[..., 3:4]
+    al = al * (z >= zc - 0.12)[..., None]                    # world surfaces in front of Nico hide him (confetti, bushes)
+    col = np.where(al > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0)
+    lin_ = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) * TINT
+    # contact shadow on the ground, under the feet (soft ellipse 0.5 x 0.24 m), only where the world is the ground
+    P = RW.unproject(fr, z, W, H)
+    ex = (P[..., 0] - (nx + 0.03)) / 0.25; ey = (P[..., 1] - 0.02) / 0.12
+    rr = np.sqrt(ex * ex + ey * ey)
+    sh = 0.42 * np.clip((1 - rr) / 0.6, 0, 1) * (np.abs(P[..., 2]) < 0.06)
+    sh = sh[..., None]
+    rgb = rgb * (1 - sh) + sh * rgb * SHADOW_COL * 2.2
+    return rgb * (1 - al) + lin_ * al
+
+
+# ------------------------------------------------------------------ god rays: radial blur of the bright sky toward the sun
+def godrays(f, rgb, z, strength=0.30):
+    fr = f - 1
+    p = RW.cam_np(fr)[0]
+    sx, sy, sz = RW.project(fr, (p + SUN_DIR * 1e4)[None, :], W, H)
+    if sz[0] <= 0: return rgb
+    q = 4; h, w = H // q, W // q
+    lum = rgb.mean(-1); sky = (z >= 300).astype(np.float32)
+    src = np.clip((lum - 0.55) / 0.6, 0, 1) * sky
+    src = np.asarray(Image.fromarray(src).resize((w, h), Image.BILINEAR))
+    cx, cy = (sx[0] + 0.5) / q, (sy[0] + 0.5) / q
+    gy, gx = np.mgrid[0:h, 0:w].astype(np.float32)
+    acc = np.zeros((h, w), np.float32); n = 28; wsum = 0
+    for i in range(n):
+        s = 1 - 0.55 * i / n; wt = 0.965 ** i
+        acc += wt * RW.sample(src[..., None], cx + (gx - cx) * s, cy + (gy - cy) * s)[..., 0]; wsum += wt
+    acc /= wsum
+    off = max(0.0, min(1.0, 1.6 - 0.8 * max(abs(sx[0] / W - 0.5), abs(sy[0] / H - 0.5)) * 2))   # weaker when the sun is far off screen
+    ray = np.asarray(Image.fromarray(acc).resize((W, H), Image.BILINEAR))[..., None]
+    return rgb + strength * off * A.godrays * ray * np.array([1.0, 0.80, 0.55], np.float32)
+
+
+# ------------------------------------------------------------------ display-space finishing (as before)
 def motes(im, t):
     d = ImageDraw.Draw(im, 'RGBA')
     for (rad, sp, n, al), (x0, y0, ph) in zip(LAYERS, FLs):
@@ -53,9 +189,6 @@ def motes(im, t):
         for xi, yi, ai in zip(x, y, a_):
             r_ = rad * k
             d.ellipse((xi - r_, yi - r_, xi + r_, yi + r_), fill=(255, 236, 190, int(255 * ai)))
-
-
-def clamp01(x): return max(0.0, min(1.0, x))
 
 
 def whip(a, t):
@@ -71,9 +204,12 @@ def whip(a, t):
 
 
 def frame(f):
-    t = (f - 1) / TL.FPS
-    im = Image.open(os.path.join(A.world, f'w_{f:04d}.png')).convert('RGB')
-    if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+    t0_ = time.time(); t = (f - 1) / TL.FPS
+    rgb, z, src = world(f)
+    rgb = godrays(f, rgb, z)
+    rgb = nico(f, rgb, z)
+    a = np.clip(rgb, 0, 1); a = np.where(a <= 0.0031308, a * 12.92, 1.055 * np.power(a, 1 / 2.4) - 0.055)
+    im = Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8))
     motes(im, t)
     a = np.asarray(im).astype(np.float32) / 255
     a = whip(a, t)
@@ -99,7 +235,8 @@ def frame(f):
         wi = IMGS[i]
         wimg = wi.resize((max(1, int(wi.width * s)), max(1, int(wi.height * s))), Image.LANCZOS)
         im.paste(wimg, (int(W / 2 - wimg.width / 2), int(CAP_Y * H - wimg.height / 2)), wimg)
-    im.save(os.path.join(A.out, f'p_{f:04d}.png'), compress_level=3)
+    im.save(os.path.join(A.out, f'p_{f:04d}.png'), compress_level=1)
+    return f, src, time.time() - t0_
 
 
 def parse_frames(s):
@@ -108,7 +245,20 @@ def parse_frames(s):
     return [int(v) for v in s.split(',') if v]
 
 
-t0 = time.time(); fs = parse_frames(A.frames)
-for f in fs:
-    frame(f)
-print(f'[build] post: {len(fs)} fotogrammi in {time.time() - t0:.1f} s', flush=True)
+if __name__ == '__main__':
+    os.makedirs(A.out, exist_ok=True)
+    t0 = time.time(); fs = parse_frames(A.frames)
+    jobs = A.jobs or max(1, (os.cpu_count() or 2) - 1)
+    print(f'[build] post: inizio {len(fs)} fotogrammi, {jobs} processi, sparso N={A.sparse} '
+          f'({sum(1 for f in fs if f in PLAN)} resi, {sum(1 for f in fs if f not in PLAN)} ricostruiti)', flush=True)
+    n_i = 0
+    if jobs == 1:
+        res = map(frame, fs)
+    else:
+        import multiprocessing as mp
+        pool = mp.get_context('fork').Pool(jobs); res = pool.imap(frame, fs)
+    for n_, (f, src, dt) in enumerate(res, 1):
+        n_i += src == 'i'
+        if n_ % 24 == 0 or n_ == len(fs):
+            print(f'[build] post: {n_}/{len(fs)} (ultimo f{f} {dt:.1f} s, {n_i} ricostruiti)', flush=True)
+    print(f'[build] post: {len(fs)} fotogrammi in {time.time() - t0:.1f} s', flush=True)

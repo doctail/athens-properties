@@ -534,8 +534,11 @@ def read_exr(path):
 
 
 def render_to(path):
-    sc.render.filepath = path
+    """render and write atomically (post follows the render and must never read a half-written file)"""
+    tmp = path[:-4] + '_tmp.exr'
+    sc.render.filepath = tmp
     bpy.ops.render.render(write_still=True)
+    if os.path.exists(tmp): os.replace(tmp, path)
 
 
 def device_test():
@@ -598,15 +601,15 @@ for ci, name in enumerate(CONFIGS):
         apply(frames[0]); t0 = time.time(); render_to(os.path.join(out, '_warm.exr')); warm = time.time() - t0
         print(f'[build] {name}: primo render (compilazione) {warm:.1f} s', flush=True)
         if ENGINE == 'EEVEE' and ci == 0: eevee_check()
-    times = []; t_apply = []
+    times = []; t_apply = []; t_wall = []
     print(f'[build] render {name} ({P["label"]}): inizio {len(frames)} fotogrammi', flush=True)
     for n_, f in enumerate(frames, 1):
         ta = time.time(); apply(f); t_apply.append(time.time() - ta)
         t0 = time.time(); render_to(os.path.join(out, f'w_{f:04d}.exr')); dt_ = time.time() - t0
-        times.append(dt_)
+        times.append(dt_); t_wall.append((t0, t0 + dt_))
         print(f'[frame] {f}/{TL.FRAMES} secondi={dt_:.2f} preset={name} ({n_}/{len(frames)})', flush=True)
     tj = os.path.join(out, 'timing.json') if BENCH else A.timing
     if tj:
-        json.dump(dict(preset=name, engine=ENGINE, device=DEVICE, build_s=T_BUILD, warm_s=warm, frame_s=times, apply_s=t_apply,
+        json.dump(dict(preset=name, engine=ENGINE, device=DEVICE, build_s=T_BUILD, warm_s=warm, frame_s=times, apply_s=t_apply, wall=t_wall,
                        frames=frames, w=A.w, h=A.h, samples=P['samples'], volume=P.get('volume', 0)), open(tj, 'w'))
     print(f'[build] render {name}: fine, {sum(times):.1f} s', flush=True)
