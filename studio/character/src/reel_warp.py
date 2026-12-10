@@ -57,16 +57,18 @@ def warp(src_rgb, src_z, f_src, f_dst):
 
 
 def fill_holes(rgb, z, valid, iters=4):
-    """fill splatting cracks from valid neighbours (a few pixels at most between consecutive keys)"""
+    """fill splatting cracks from valid neighbours (a few pixels at most between consecutive keys); depth takes the
+    nearest neighbour surface (never an average of foreground and sky, which would match neither key)"""
     rgb = rgb.copy(); z = z.copy(); valid = valid.copy()
     for _ in range(iters):
         if valid.all(): break
-        acc = np.zeros_like(rgb, dtype=np.float32); cnt = np.zeros(valid.shape, np.float32); zacc = np.zeros(valid.shape, np.float32)
+        acc = np.zeros_like(rgb, dtype=np.float32); cnt = np.zeros(valid.shape, np.float32); zmin = np.full(valid.shape, np.inf, np.float32)
         for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
-            v = np.roll(valid, (dy, dx), (0, 1)); c = np.roll(np.where(valid[..., None], rgb, 0), (dy, dx), (0, 1)); zz = np.roll(np.where(valid, z, 0), (dy, dx), (0, 1))
-            acc += c * v[..., None]; cnt += v; zacc += zz * v
+            v = np.roll(valid, (dy, dx), (0, 1)); c = np.roll(np.where(valid[..., None], rgb, 0), (dy, dx), (0, 1))
+            zz = np.roll(np.where(valid, z, np.inf), (dy, dx), (0, 1))
+            acc += c * v[..., None]; cnt += v; zmin = np.minimum(zmin, zz)
         new = (~valid) & (cnt > 0)
-        rgb[new] = acc[new] / cnt[new][:, None]; z[new] = zacc[new] / cnt[new]; valid |= new
+        rgb[new] = acc[new] / cnt[new][:, None]; z[new] = zmin[new]; valid |= new
     return rgb, z, valid
 
 
@@ -85,8 +87,8 @@ def backward(rgb_k, z_k, fk, f, z_t):
     px, py, zk = project(fk, unproject(f, z_t, W, H), W, H)
     inside = (px >= -0.5) & (px <= W - 0.5) & (py >= -0.5) & (py <= H - 0.5)
     zs = z_k[np.clip(np.rint(py), 0, H - 1).astype(np.int64), np.clip(np.rint(px), 0, W - 1).astype(np.int64)]
-    sky = (z_t >= SKY_Z * 0.5)
-    ok = inside & (sky | (np.abs(np.minimum(zs, SKY_Z) - zk) < 0.05 * zk + 0.02))
+    sky = (z_t >= 1000.0)
+    ok = inside & np.where(sky, zs >= 1000.0, np.abs(np.minimum(zs, SKY_Z) - zk) < 0.05 * zk + 0.02)
     return sample(rgb_k, px, py), ok
 
 

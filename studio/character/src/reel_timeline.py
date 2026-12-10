@@ -313,7 +313,8 @@ def nico_box(frame):
 
 
 # ------------------------------------------------------------------ sparse rendering: slow shots render 1 frame in N, the rest is rebuilt
-SLOW_SHOTS = (0, 1, 2, 4, 5)   # macro, wide walk-in, medium, eye ECU, aerial: only the camera moves (no confetti, no flip)
+SLOW_SHOTS = (0, 1, 4)   # macro, wide walk-in, eye ECU: camera <= 1.4 deg/frame (camera_check motion), no confetti/flip.
+# S3 (3.5 deg/frame) and S6 aerial (4.3 deg/frame) were tried sparse: visible halos at the tree/sky edges -> every frame.
 
 
 def render_plan(n=1):

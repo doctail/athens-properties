@@ -41,7 +41,7 @@ rows = {}
 for name in BENCH + ['cy16']:
     tj = os.path.join(B, name, 'timing.json')
     if name == 'cy16' and 'cy32' in rows:                    # not rendered: extrapolated from cy32 (samples x0.5)
-        r = dict(rows['cy32']); r.update(spf=rows['cy32']['spf'] * 0.6, est=True, quality={}); rows[name] = r; continue
+        r = dict(rows['cy32']); r.update(spf=rows['cy32']['spf'] * 0.6, smax=rows['cy32']['smax'] * 0.6, est=True, quality={}); rows[name] = r; continue
     if not os.path.exists(tj): continue
     T = json.load(open(tj)); fs = T['frame_s']
     util = [g[1] for g in gpu for (a, b) in T.get('wall', []) if a <= g[0] <= b]
