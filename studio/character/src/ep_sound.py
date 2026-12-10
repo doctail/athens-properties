@@ -205,7 +205,8 @@ def s_coins(t, L):                 # a stream of small metallic clinks (coins la
     n = int(L * 26)
     for j in range(n):
         tj = t + L * (j / max(1, n)) ** 0.9 + rng.uniform(0, 0.03); f0 = rng.uniform(2600, 4200)
-        put(sfx, tone(f0, 0.12, (1, .6, .35, .2), 0.0005, 0.035) + tone(f0 * 1.51, 0.1, (1,), 0.0005, 0.02) * 0.4, tj, 0.05, rng.uniform(-0.6, 0.6))
+        y = tone(f0, 0.12, (1, .6, .35, .2), 0.0005, 0.035); z = tone(f0 * 1.51, 0.1, (1,), 0.0005, 0.02) * 0.4; y[:len(z)] += z
+        put(sfx, y, tj, 0.05, rng.uniform(-0.6, 0.6))
 def s_register(t, L):              # drawer thunk + bell (cha-ching)
     put(sfx, sweep(180, 60, 0.15, 0.05), t, 0.35); m = int(0.06 * SR); put(sfx, bandnoise(m, 800, 5000) * env(m, 0.001, 0.02), t, 0.3)
     for j, f in enumerate((2093.0, 2637.0)): put(sfx, tone(f, 0.9, (1, .3, .15), 0.001, 0.35), t + 0.12 + 0.08 * j, 0.12)

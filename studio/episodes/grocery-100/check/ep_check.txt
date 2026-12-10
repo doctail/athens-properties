@@ -1,0 +1,31 @@
+S01 macro: 100 coins on the belt (hook)              macro   0.00- 1.55s (1.55s) moto   43.1 gradi, min/fot 0.310, fermi 0
+S02 wide: the checkout, Nico pays, Rosa waves        wide    1.55- 3.00s (1.45s) moto   19.4 gradi, min/fot 0.167, fermi 0; altezza nico 31%
+S03 CU: Nico, let's follow every dollar              cu      3.00- 4.55s (1.55s) moto   19.7 gradi, min/fot 0.151, fermi 0
+S04 macro: the register eats the coins, $100.00      macro   4.55- 6.40s (1.85s) moto   22.3 gradi, min/fot 0.148, fermi 0
+S05 wide aerial: the farm (white flash)              wide    6.40- 8.40s (2.00s) moto   26.8 gradi, min/fot 0.156, fermi 0
+S06 medium: coins rain on the crate and the pallet   medium  8.40-10.20s (1.80s) moto   17.0 gradi, min/fot 0.113, fermi 0; altezza walt 23%
+S07 macro: 19 coins and the $18.90 sign              macro  10.20-11.70s (1.50s) moto   24.7 gradi, min/fot 0.197, fermi 0
+S08 close: USDA sign, Walt waves                     close  11.70-13.60s (1.90s) moto   23.1 gradi, min/fot 0.143, fermi 0
+S09 wide: Nico walks to the big pallet               wide   13.60-15.10s (1.50s) moto   29.0 gradi, min/fot 0.423, fermi 0; altezza nico 23%
+S10 CU: Nico thinks: where is the rest?              cu     15.10-16.30s (1.20s) moto   20.7 gradi, min/fot 0.213, fermi 0
+S11 macro: 81 coins and the $81.10 sign              macro  16.30-18.10s (1.80s) moto   21.4 gradi, min/fot 0.146, fermi 0
+S12 wide: the truck with the coins drives in         wide   18.10-19.80s (1.70s) moto   60.1 gradi, min/fot 0.442, fermi 0
+S13 medium: FOOD PLANT (processing)                  medium 19.80-20.65s (0.85s) moto   23.1 gradi, min/fot 0.363, fermi 0
+S14 close: Dee the trucker (trucking)                close  20.65-21.35s (0.70s) moto   20.7 gradi, min/fot 0.382, fermi 0
+S15 wide pan: warehouse, wholesale, the store        wide   21.35-23.90s (2.55s) moto   49.3 gradi, min/fot 0.246, fermi 0
+S16 medium: 27 coins fly into the food plant         medium 23.90-26.00s (2.10s) moto   15.7 gradi, min/fot 0.092, fermi 0
+S17 macro: the $26.60 sign (2023)                    macro  26.00-28.00s (2.00s) moto   25.0 gradi, min/fot 0.147, fermi 0
+S18 medium: two bars, processing taller than farms   medium 28.00-29.70s (1.70s) moto   18.0 gradi, min/fot 0.126, fermi 0
+S19 CU: Nico, more than the farm?                    cu     29.70-31.20s (1.50s) moto   20.0 gradi, min/fot 0.161, fermi 0
+S20 wide aerial: the truck rolls on past warehouse a wide   31.20-33.10s (1.90s) moto   26.0 gradi, min/fot 0.161, fermi 0
+S21 close: Dee shrugs, every step takes a slice      close  33.10-34.80s (1.70s) moto   21.1 gradi, min/fot 0.149, fermi 0
+S22 ECU: Nico, the twist (flash)                     ecu    34.80-36.10s (1.30s) moto   18.6 gradi, min/fot 0.182, fermi 0
+S23 wide: the diner, 100 coins on the table          wide   36.10-38.70s (2.60s) moto   19.2 gradi, min/fot 0.089, fermi 0; altezza nico 23%
+S24 macro: 8 coins to farms, the rest to the kitchen macro  38.70-41.90s (3.20s) moto   21.4 gradi, min/fot 0.078, fermi 0
+S25 medium: Nico at the diner, cooking and serving   medium 41.90-44.40s (2.50s) moto   20.1 gradi, min/fot 0.096, fermi 0; altezza nico 33%
+S26 CU: Nico points: how much did you think?         cu     44.40-46.60s (2.20s) moto   18.1 gradi, min/fot 0.099, fermi 0
+S27 close: the comment box types the answer          close  46.60-48.90s (2.30s) moto   15.7 gradi, min/fot 0.083, fermi 0
+S28 wide: crane up, Nico, the box, the diner (loop)  wide   48.90-51.00s (2.10s) moto   41.5 gradi, min/fot 0.212, fermi 0; altezza nico 23%
+inquadrature 28, durata media 1.82 s (min 0.70, max 3.20), cambi di scala 27/27; video 51.00 s = 1224 fotogrammi
+sottotitoli: 77 gruppi, max 2 parole; hook entro 2 s: "WHERE" a 0.10 s
+ESITO: OK
