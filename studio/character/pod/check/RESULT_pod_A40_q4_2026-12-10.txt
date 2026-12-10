@@ -1,0 +1,24 @@
+GPU: NVIDIA A40
+motore/dispositivo: EEVEE EEVEE
+QUICK: 0 (240 fotogrammi finali)
+configurazione: PRESET=ee WORLD=q4 SPARSE=1 PAR=1, 1080x1920 samples=48 volume=1
+fotogrammi resi da Blender: 240 su 240 (il resto ricostruito per riproiezione)
+tempo installazione: 14 s
+tempo benchmark: 55 s
+tempo costruzione scena: 3.3 s, primo render 2.6 s
+secondi per fotogramma reso: mediana 1.39, min 1.03, max 1.79
+fase render: 343 s (+3 s di coda del post in parallelo)
+tempo suono+mux+fogli: 65 s
+tempo totale: 480 s = 2.00 s per fotogramma finale (previsto dal benchmark 433 s, 1.28 s/fotogramma reso)
+tempo senza benchmark (produzione): 425 s = 1.77 s per fotogramma finale; budget 580 s: OK
+file: /workspace/nico_reel/nico_reel_1080x1920.mp4 (59.87 MB)
+audio: -14.0 LUFS
+
+--- benchmark ---
+BENCHMARK reel Nico (2026-12-10 08:21:41), commit 4cebc7a, tempo gia' trascorso 69 s (installazione + benchmark), budget di produzione 580 s, post 5.70 s/fotogramma su 1 core x 94 processi
+preset mondo | s/fotogramma (max) | campioni | compilazione | scena | GPU media % | VRAM MiB | PAR | produzione prevista
+ee     q4 | 1.28 (1.40) | 48 | 18.1 s | 3.4 s | 70 | 2010.0 | 1 | 433 s
+ee     q3 | 0.80 (4.20) | 32 | 18.1 s | 3.4 s | 15 | 1617.0 | 2 | 276 s
+ee     q2 | 0.59 (4.20) | 24 | 18.1 s | 3.4 s | 11 | 1617.0 | 2 | 233 s
+ee     q1 | 0.59 (3.99) | 16 | 18.1 s | 3.4 s | 5 | 1681.0 | 2 | 234 s
+SCELTA: PRESET=ee (EEVEE (campioni TAA dal livello WORLD)) WORLD=q4 PAR=1: render 346 s, produzione prevista 433 s (1.80 s per fotogramma finale); questo lancio col benchmark ~477 s
