@@ -1,36 +1,48 @@
-"""Reel "DO NOT PRESS": the 3D world in Blender (Cycles, GPU OptiX -> CUDA fallback, or CPU for local checks).
-Park at golden hour (from scene3d.py) + pedestal with the red button and its DO NOT PRESS plaque, a flipping park
-board (SUNNY PARK / VISITOR #1,000,000), confetti cannons, falling leaves, volumetric god rays, depth of field.
-Nico = camera-facing billboard (Z-locked) with the per-frame sprite from reel_frames.py.
+"""Reel "DO NOT PRESS": the 3D world in Blender, rendered with a budget preset (reel_presets.py): Cycles (GPU OptiX ->
+CUDA fallback, or CPU for local checks) or EEVEE (GPU through headless EGL; stops with ERRORE if it falls back to a
+software renderer). Park at golden hour + pedestal with the red button and its DO NOT PRESS plaque, a flipping park board,
+confetti cannons, falling leaves, camera depth of field. Nico is NOT in the 3D render: reel_post.py composites him per
+frame (screen-sized sprite, depth-tested against this render), together with cheap screen-space god rays.
 Everything is set per frame from reel_timeline.py (no keyframes): camera, focus, props, particles.
+Output: DIR/w_####.exr (half float, layers Combined + Depth) = colour + planar depth for post and reprojection.
 
-  python -u reel_scene.py --sprites DIR --out DIR [--w 1080 --h 1920 --samples 512 --device GPU|CPU --volume 1
-                          --frames 1-240 | --frames 1,21,41 --timing timing.json]
-Log: [build] lines for the phases and the device, [frame] n/240 secondi=x per frame. Writes DIR/w_####.png."""
+  python -u reel_scene.py --out DIR [--preset cy64] [--w 1080 --h 1920 --device GPU|CPU] [--frames 1-240 | 1,3,5]
+                          [--timing timing.json]
+  benchmark: --configs cy64v,cy64,cy32 (same engine): renders --frames with each preset into DIR/<preset>/, one warm-up
+             render first; writes DIR/<preset>/timing.json
+Log: [build] phases and device, [frame] n/240 secondi=x per frame."""
 import bpy, math, sys, os, random, argparse, json, time, subprocess
 import numpy as np
 from mathutils import Vector, Quaternion
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import reel_timeline as TL
+from reel_presets import PRESETS
 
 T_START = time.time()
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
-ap.add_argument('--sprites', required=True); ap.add_argument('--out', required=True)
+ap.add_argument('--out', required=True); ap.add_argument('--preset', default='cy64'); ap.add_argument('--configs', default='')
 ap.add_argument('--w', type=int, default=1080); ap.add_argument('--h', type=int, default=1920)
-ap.add_argument('--samples', type=int, default=512); ap.add_argument('--noise', type=float, default=0.01)
-ap.add_argument('--device', default='GPU'); ap.add_argument('--volume', type=int, default=1)
+ap.add_argument('--samples', type=int, default=0); ap.add_argument('--device', default='GPU')
 ap.add_argument('--frames', default=f'1-{TL.FRAMES}'); ap.add_argument('--timing', default='')
 ap.add_argument('--font', default=os.path.join(TL.ASSETS, 'InterDisplay-Black.otf'))
-A = ap.parse_args()
+ap.add_argument('--sprites', default='')   # ignored (Nico is composited in post); kept for old command lines
+A = ap.parse_args(argv)
+CONFIGS = [c for c in A.configs.split(',') if c] or [A.preset]
+for c in CONFIGS:
+    if c not in PRESETS: print(f'ERRORE: preset sconosciuto {c}', flush=True); sys.exit(2)
+ENGINE = PRESETS[CONFIGS[0]]['engine']
+if any(PRESETS[c]['engine'] != ENGINE for c in CONFIGS): print('ERRORE: --configs con motori diversi', flush=True); sys.exit(2)
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.engine = 'CYCLES'
+sc.render.engine = 'CYCLES' if ENGINE == 'CYCLES' else 'BLENDER_EEVEE'
 
 
 # ------------------------------------------------------------------ device: OptiX -> CUDA -> (CPU only if asked)
 def setup_device():
+    if ENGINE == 'EEVEE':
+        print('[build] motore: EEVEE (GPU via EGL, controllo del renderer dopo il primo fotogramma)', flush=True); return 'EEVEE'
     if A.device.upper() == 'CPU':
         sc.cycles.device = 'CPU'
         try: sc.cycles.denoiser = 'OPENIMAGEDENOISE'
@@ -60,18 +72,14 @@ def setup_device():
 
 
 DEVICE = setup_device()
-sc.cycles.samples = A.samples
-sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = A.noise
-sc.cycles.use_denoising = True
-sc.cycles.max_bounces = 6; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 2; sc.cycles.transmission_bounces = 2
-sc.cycles.volume_bounces = 0; sc.cycles.transparent_max_bounces = 16
-sc.cycles.caustics_reflective = False; sc.cycles.caustics_refractive = False
-sc.cycles.sample_clamp_indirect = 8.0; sc.cycles.blur_glossy = 1.0
 sc.render.use_persistent_data = True
 sc.render.resolution_x, sc.render.resolution_y = A.w, A.h
-sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGB'; sc.render.image_settings.compression = 15
+sc.view_layers[0].use_pass_z = True
+IS = sc.render.image_settings
+IS.media_type = 'MULTI_LAYER_IMAGE'; IS.file_format = 'OPEN_EXR_MULTILAYER'; IS.color_depth = '16'; IS.exr_codec = 'PIZ'
 sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
 sc.render.fps = TL.FPS; sc.frame_start = 1; sc.frame_end = TL.FRAMES
+sc.render.film_transparent = False
 print('[build] costruzione scena: inizio', flush=True)
 
 
@@ -343,15 +351,41 @@ bpy.ops.object.light_add(type='AREA', location=(px - 0.9, py - 1.0, 1.2)); key =
 key.data.energy = 25; key.data.size = 0.8; key.data.color = lin('#FFD2A0')
 key.rotation_euler = (Vector((px, py, 0.4)) - key.location).to_track_quat('-Z', 'Y').to_euler()
 
-# ------------------------------------------------------------------ god rays: a low-density volume around the action
-if A.volume:
-    vb = box((0, 4, 3.5), (26, 22, 7), None, 'godrays')
-    mv = bpy.data.materials.new('vol'); mv.use_nodes = True; nt = mv.node_tree; nt.nodes.clear()
-    pv = nt.nodes.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = 0.035
-    pv.inputs['Anisotropy'].default_value = 0.6; pv.inputs['Color'].default_value = (*lin('#FFE2BC'), 1)
-    on = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(pv.outputs[0], on.inputs['Volume'])
-    vb.data.materials.clear(); vb.data.materials.append(mv); vb.visible_shadow = False
-    sc.cycles.volume_step_rate = 2.0; sc.cycles.volume_max_steps = 256
+# ------------------------------------------------------------------ god rays: optional low-density volume (presets with volume>0)
+vb = box((0, 4, 3.5), (26, 22, 7), None, 'godrays')
+mv = bpy.data.materials.new('vol'); mv.use_nodes = True; nt = mv.node_tree; nt.nodes.clear()
+pv = nt.nodes.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = 0.035
+pv.inputs['Anisotropy'].default_value = 0.6; pv.inputs['Color'].default_value = (*lin('#FFE2BC'), 1)
+on = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(pv.outputs[0], on.inputs['Volume'])
+vb.data.materials.clear(); vb.data.materials.append(mv); vb.visible_shadow = False
+
+
+def apply_preset(name):
+    """engine settings of one preset (reel_presets.py); returns the preset dict"""
+    P = dict(PRESETS[name]); vol = P.get('volume', 0)
+    if A.samples: P['samples'] = A.samples
+    vb.hide_render = not vol
+    pv.inputs['Density'].default_value = 0.035 if vol >= 2 else 0.018
+    if ENGINE == 'CYCLES':
+        c = sc.cycles; nb = P.get('bounces', 4)
+        c.samples = P['samples']; c.use_adaptive_sampling = True; c.adaptive_threshold = P['noise']; c.adaptive_min_samples = 0
+        c.use_denoising = True
+        try: c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'FAST'
+        except Exception: pass
+        c.max_bounces = nb; c.diffuse_bounces = min(3, max(1, nb - 1)); c.glossy_bounces = min(2, max(1, nb - 2)); c.transmission_bounces = 2
+        c.volume_bounces = 0; c.transparent_max_bounces = 16 if vol >= 2 else 10
+        c.caustics_reflective = False; c.caustics_refractive = False
+        c.sample_clamp_indirect = 8.0; c.blur_glossy = 1.0
+        c.volume_step_rate = 2.0 if vol >= 2 else 6.0; c.volume_max_steps = 256 if vol >= 2 else 48
+        try: c.use_light_tree = True
+        except Exception: pass
+    else:
+        e = sc.eevee
+        e.taa_render_samples = P['samples']; e.use_shadows = True; e.shadow_ray_count = 1; e.shadow_step_count = 6
+        e.use_raytracing = False; e.use_fast_gi = True
+        e.volumetric_tile_size = '8'; e.volumetric_samples = 32; e.use_volumetric_shadows = bool(vol); e.volumetric_end = 40
+    return P
+
 
 # ------------------------------------------------------------------ particles: confetti (5 cannons + rain) and falling leaves, one mesh each
 rng = np.random.default_rng(11)
@@ -444,48 +478,9 @@ bpy.ops.mesh.primitive_cylinder_add(radius=0.018, depth=1.0, vertices=24); arm =
 bpy.ops.object.shade_smooth()
 mit = blob((0, 0, 0), (0.032, 0.032, 0.028), M_mit, 'mitten', 3)
 
-# ------------------------------------------------------------------ Nico billboard (Z-locked to the camera) + contact shadow
-BW, BH = 1.5 * 700 / 900, 1.5
-FEET = 0.683
-bpy.ops.mesh.primitive_plane_add(size=1); bb = bpy.context.object; bb.name = 'nico'
-bb.scale = (BW, BH, 1); bpy.ops.object.transform_apply(scale=True)
-bb.rotation_euler = (math.radians(90), 0, 0); bpy.ops.object.transform_apply(rotation=True)
-con = bb.constraints.new('LOCKED_TRACK'); con.track_axis = 'TRACK_NEGATIVE_Y'; con.lock_axis = 'LOCK_Z'
-mp = bpy.data.materials.new('nico'); mp.use_nodes = True; nt = mp.node_tree; nt.nodes.clear()
-tx = nt.nodes.new('ShaderNodeTexImage'); tx.interpolation = 'Cubic'; tx.extension = 'CLIP'
-tint = nt.nodes.new('ShaderNodeMixRGB'); tint.blend_type = 'MULTIPLY'; tint.inputs['Fac'].default_value = 1.0; tint.inputs['Color2'].default_value = (1.0, 0.93, 0.86, 1)
-em = nt.nodes.new('ShaderNodeEmission'); em.inputs['Strength'].default_value = 1.0
-trn = nt.nodes.new('ShaderNodeBsdfTransparent'); mix = nt.nodes.new('ShaderNodeMixShader'); o_ = nt.nodes.new('ShaderNodeOutputMaterial')
-nt.links.new(tx.outputs['Color'], tint.inputs['Color1']); nt.links.new(tint.outputs['Color'], em.inputs['Color'])
-nt.links.new(tx.outputs['Alpha'], mix.inputs['Fac']); nt.links.new(trn.outputs[0], mix.inputs[1]); nt.links.new(em.outputs[0], mix.inputs[2]); nt.links.new(mix.outputs[0], o_.inputs['Surface'])
-assign(bb, mp); bb.visible_diffuse = False; bb.visible_glossy = False
-try: mp.surface_render_method = 'BLENDED'
-except Exception: pass
-bpy.ops.mesh.primitive_plane_add(size=1); cs = bpy.context.object; cs.name = 'contact'; cs.scale = (0.50, 0.24, 1)
-mc = bpy.data.materials.new('contact'); mc.use_nodes = True; nt = mc.node_tree; nt.nodes.clear()
-tcn = nt.nodes.new('ShaderNodeTexCoord'); grd = nt.nodes.new('ShaderNodeTexGradient'); grd.gradient_type = 'SPHERICAL'
-mpg = nt.nodes.new('ShaderNodeMapping'); mpg.inputs['Scale'].default_value = (2.0, 2.0, 2.0); mpg.inputs['Location'].default_value = (-1.0, -1.0, -1.0)
-rmp = nt.nodes.new('ShaderNodeValToRGB'); rmp.color_ramp.elements[0].color = (0, 0, 0, 1); rmp.color_ramp.elements[1].color = (0.42, 0.42, 0.42, 1); rmp.color_ramp.elements[1].position = 0.6
-dk = nt.nodes.new('ShaderNodeBsdfDiffuse'); dk.inputs['Color'].default_value = (*lin('#5B4A7A'), 1)
-trn2 = nt.nodes.new('ShaderNodeBsdfTransparent'); mx2 = nt.nodes.new('ShaderNodeMixShader'); on2 = nt.nodes.new('ShaderNodeOutputMaterial')
-nt.links.new(tcn.outputs['Generated'], mpg.inputs['Vector']); nt.links.new(mpg.outputs['Vector'], grd.inputs['Vector']); nt.links.new(grd.outputs['Fac'], rmp.inputs['Fac'])
-nt.links.new(rmp.outputs['Color'], mx2.inputs['Fac']); nt.links.new(trn2.outputs[0], mx2.inputs[1]); nt.links.new(dk.outputs[0], mx2.inputs[2]); nt.links.new(mx2.outputs[0], on2.inputs['Surface'])
-assign(cs, mc); cs.visible_shadow = False
-
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam
-con.target = cam      # the billboard turns (around Z only) to face the camera
 cam.data.sensor_fit = 'VERTICAL'; cam.data.sensor_height = 36; cam.data.clip_start = 0.02; cam.data.clip_end = 2000
 cam.data.dof.use_dof = True; cam.data.dof.aperture_blades = 6
-SPR = os.path.abspath(A.sprites)
-_img = [None, None]
-
-
-def set_sprite(f):
-    path = os.path.join(SPR, f'c_{f:04d}.png')
-    if _img[1] == path: return
-    im = bpy.data.images.load(path); im.alpha_mode = 'STRAIGHT'
-    old = _img[0]; tx.image = im; _img[0] = im; _img[1] = path
-    if old is not None: bpy.data.images.remove(old)
 
 
 def apply(f):
@@ -498,11 +493,6 @@ def apply(f):
     cam.data.lens = c['lens']; cam.data.dof.aperture_fstop = c['fstop']
     cam.data.dof.focus_distance = max(0.05, (Vector(c['focus']) - p).length)
     shot = TL.shot_of(t)
-    vis = TL.nico_visible(t)
-    nx = TL.nico_x(fr)
-    bb.hide_render = not vis; cs.hide_render = not vis
-    if vis:
-        set_sprite(f); bb.location = (nx, 0.0, FEET); cs.location = (nx + 0.03, 0.02, 0.006)
     # button
     tr, glow = TL.button_press(t)
     btn.location.z = BTN_Z0 + tr
@@ -532,21 +522,36 @@ def parse_frames(s):
     return [int(v) for v in s.split(',') if v]
 
 
+def read_exr(path):
+    """Combined RGB + Depth of a multilayer EXR written by this script"""
+    import OpenEXR
+    rgb = z = None
+    for pt in OpenEXR.File(path).parts:
+        for k, v in pt.channels.items():
+            if k.endswith('Combined'): rgb = np.asarray(v.pixels)[..., :3]
+            elif k.endswith('Depth.Z') or k.endswith('.Z'): z = np.asarray(v.pixels)
+    return rgb, z
+
+
+def render_to(path):
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
 def device_test():
     """tiny render of a real frame: a failed GPU kernel load gives an empty image -> OptiX falls back to CUDA, else ERRORE"""
     global DEVICE
-    if DEVICE == 'CPU': return
+    if DEVICE in ('CPU', 'EEVEE'): return
     rx, ry, ns, dn = sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples, sc.cycles.use_denoising
     sc.render.resolution_x, sc.render.resolution_y, sc.cycles.samples, sc.cycles.use_denoising = 108, 192, 4, False
-    path = os.path.join(os.path.abspath(A.out), '_devtest.png')
+    path = os.path.join(os.path.abspath(A.out), '_devtest.exr')
     prefs = bpy.context.preferences.addons['cycles'].preferences
     for attempt in range(2):
-        apply(min(120, TL.FRAMES)); sc.render.filepath = path
-        t0 = time.time(); bpy.ops.render.render(write_still=True)
+        apply(min(120, TL.FRAMES))
+        t0 = time.time(); render_to(path)
         ok = False
         if os.path.exists(path):
-            im = bpy.data.images.load(path); px_ = np.array(im.pixels[:]).reshape(-1, 4)[:, :3]; bpy.data.images.remove(im)
-            ok = float(px_.mean()) > 0.02
+            rgb, _ = read_exr(path); ok = rgb is not None and float(np.mean(rgb)) > 0.02
         print(f'[build] prova dispositivo {DEVICE}: {"ok" if ok else "immagine vuota"} in {time.time() - t0:.1f} s', flush=True)
         if ok: break
         if DEVICE == 'OPTIX':
@@ -563,29 +568,45 @@ def device_test():
     if os.path.exists(path): os.remove(path)
 
 
+def eevee_check():
+    """EEVEE must draw on the NVIDIA GPU: a software renderer (llvmpipe) means no EGL from the driver -> ERRORE (exit 4)"""
+    try:
+        import gpu
+        rn = gpu.platform.renderer_get(); vd = gpu.platform.vendor_get(); be = gpu.platform.backend_type_get()
+    except Exception as ex:
+        rn, vd, be = f'? ({ex})', '?', '?'
+    print(f'[build] EEVEE renderer: {rn} | {vd} | {be}', flush=True)
+    soft = any(k in rn.lower() for k in ('llvmpipe', 'softpipe', 'swrast', 'lavapipe'))
+    if soft and A.device.upper() != 'CPU':
+        print('ERRORE: EEVEE gira su renderer software (niente EGL NVIDIA): usare Cycles', flush=True); sys.exit(4)
+
+
 os.makedirs(A.out, exist_ok=True)
+apply_preset(CONFIGS[0])
 apply(1)
 T_BUILD = time.time() - T_START
-print(f'[build] costruzione scena: {T_BUILD:.1f} s ({len(sc.objects)} oggetti, volume={A.volume}, {A.w}x{A.h}, samples={A.samples})', flush=True)
+print(f'[build] costruzione scena: {T_BUILD:.1f} s ({len(sc.objects)} oggetti, motore {ENGINE}, {A.w}x{A.h})', flush=True)
 device_test()
-os.makedirs(A.out, exist_ok=True)
 frames = parse_frames(A.frames)
-times = []
-print(f'[build] render: inizio {len(frames)} fotogrammi', flush=True)
-for n_, f in enumerate(frames, 1):
-    apply(f)
-    sc.render.filepath = os.path.join(os.path.abspath(A.out), f'w_{f:04d}.png')
-    t0 = time.time(); bpy.ops.render.render(write_still=True); dt_ = time.time() - t0
-    times.append(dt_)
-    print(f'[frame] {f}/{TL.FRAMES} secondi={dt_:.2f} ({n_}/{len(frames)})', flush=True)
-    if n_ == 2 and DEVICE != 'CPU':
-        try:
-            q = subprocess.run(['nvidia-smi', '--query-gpu=name,utilization.gpu,memory.used', '--format=csv,noheader'],
-                               capture_output=True, text=True, timeout=10).stdout.strip()
-            print(f'[build] gpu in uso: {q}', flush=True)
-        except Exception as ex:
-            print(f'[build] nvidia-smi non leggibile: {ex}', flush=True)
-if A.timing:
-    json.dump(dict(device=DEVICE, build_s=T_BUILD, frame_s=times, frames=frames, w=A.w, h=A.h, samples=A.samples, volume=A.volume),
-              open(A.timing, 'w'))
-print(f'[build] render: fine, {sum(times):.1f} s', flush=True)
+BENCH = bool(A.configs)
+for ci, name in enumerate(CONFIGS):
+    P = apply_preset(name)
+    out = os.path.join(os.path.abspath(A.out), name) if BENCH else os.path.abspath(A.out)
+    os.makedirs(out, exist_ok=True)
+    warm = 0.0
+    if BENCH or ENGINE == 'EEVEE':        # first render: kernel/shader compilation, timed apart
+        apply(frames[0]); t0 = time.time(); render_to(os.path.join(out, '_warm.exr')); warm = time.time() - t0
+        print(f'[build] {name}: primo render (compilazione) {warm:.1f} s', flush=True)
+        if ENGINE == 'EEVEE' and ci == 0: eevee_check()
+    times = []; t_apply = []
+    print(f'[build] render {name} ({P["label"]}): inizio {len(frames)} fotogrammi', flush=True)
+    for n_, f in enumerate(frames, 1):
+        ta = time.time(); apply(f); t_apply.append(time.time() - ta)
+        t0 = time.time(); render_to(os.path.join(out, f'w_{f:04d}.exr')); dt_ = time.time() - t0
+        times.append(dt_)
+        print(f'[frame] {f}/{TL.FRAMES} secondi={dt_:.2f} preset={name} ({n_}/{len(frames)})', flush=True)
+    tj = os.path.join(out, 'timing.json') if BENCH else A.timing
+    if tj:
+        json.dump(dict(preset=name, engine=ENGINE, device=DEVICE, build_s=T_BUILD, warm_s=warm, frame_s=times, apply_s=t_apply,
+                       frames=frames, w=A.w, h=A.h, samples=P['samples'], volume=P.get('volume', 0)), open(tj, 'w'))
+    print(f'[build] render {name}: fine, {sum(times):.1f} s', flush=True)

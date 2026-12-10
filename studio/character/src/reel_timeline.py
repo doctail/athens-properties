@@ -310,3 +310,29 @@ def nico_box(frame):
     if any(q is None for q in pts): return None
     xs = [q[0] for q in pts]; ys = [q[1] for q in pts]
     return (min(xs), min(ys), max(xs), max(ys))
+
+
+# ------------------------------------------------------------------ sparse rendering: slow shots render 1 frame in N, the rest is rebuilt
+SLOW_SHOTS = (0, 1, 2, 4, 5)   # macro, wide walk-in, medium, eye ECU, aerial: only the camera moves (no confetti, no flip)
+
+
+def render_plan(n=1):
+    """frames (1-based) to render with Blender. Fast shots (POV press, boom, confetti, flip, cheer) render every frame;
+    slow shots render every n-th frame plus their first and last frame (keys never straddle a cut)."""
+    keep = set()
+    for i in range(len(SHOTS)):
+        f0 = int(math.ceil(SHOT_T[i] * FPS - 1e-9)); f1 = min(FRAMES, int(math.ceil(SHOT_T[i + 1] * FPS - 1e-9))) - 1
+        if f1 < f0: continue
+        if n <= 1 or i not in SLOW_SHOTS:
+            keep.update(range(f0, f1 + 1))
+        else:
+            keep.update(range(f0, f1 + 1, n)); keep.add(f1)
+    return [fr + 1 for fr in sorted(keep)]
+
+
+def keys_for(f, plan):
+    """frame f (1-based) not in plan -> (a, b) rendered frames around it in the same shot"""
+    s = shot_of((f - 1) / FPS)
+    a = max(k for k in plan if k < f and shot_of((k - 1) / FPS) == s)
+    b = min(k for k in plan if k > f and shot_of((k - 1) / FPS) == s)
+    return a, b
