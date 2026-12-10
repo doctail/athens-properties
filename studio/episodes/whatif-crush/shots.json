@@ -1,0 +1,2086 @@
+{
+ "episode": "whatif-crush",
+ "title": "What If You Could Feel Your Crush's Feelings For 24 Hours?",
+ "duration_s": 52.5,
+ "rules": {
+  "shots": [
+   22,
+   28
+  ],
+  "max_shot_s": 3.3,
+  "min_char_h": 0.22,
+  "need": [
+   "macro",
+   "pov",
+   "ecu|cu",
+   "flash"
+  ]
+ },
+ "sets": {
+  "hall": {
+   "kind": "hallway",
+   "origin": [
+    -600.0,
+    0,
+    0
+   ],
+   "fx": {
+    "godrays": 0,
+    "fog": 0.0
+   }
+  },
+  "park": {
+   "kind": "park",
+   "origin": [
+    0,
+    0,
+    0
+   ],
+   "fx": {
+    "godrays": 1,
+    "fog": 1.0
+   }
+  }
+ },
+ "anchors": {
+  "box": [
+   -604.05,
+   0.78,
+   0.455
+  ],
+  "clock": [
+   -599.0,
+   1.27,
+   1.8
+  ],
+  "math": [
+   -596.35,
+   1.235,
+   1.7
+  ],
+  "snacks": [
+   -602.35,
+   0.8,
+   1.36
+  ]
+ },
+ "texts": {
+  "boxlabel": {
+   "c": [
+    -604.05,
+    0.707,
+    0.415
+   ],
+   "half": [
+    0.075,
+    0.02
+   ]
+  },
+  "clock": {
+   "c": [
+    -599.0,
+    1.26,
+    1.8
+   ],
+   "half": [
+    0.21,
+    0.21
+   ]
+  },
+  "math": {
+   "c": [
+    -596.35,
+    1.235,
+    1.7
+   ],
+   "half": [
+    0.39,
+    0.11
+   ]
+  },
+  "snacks": {
+   "c": [
+    -602.35,
+    0.8,
+    1.36
+   ],
+   "half": [
+    0.3,
+    0.09
+   ]
+  }
+ },
+ "feelings": {
+  "24:00:00": "#7FE0D0",
+  "JUNO": "#FFD25A",
+  "BORED": "#7FB2F0",
+  "HUNGRY": "#FF9A4A",
+  "JOY": "#F29CC2",
+  "PANIC": "#FF3B2E",
+  "SAD": "#8A9BB8",
+  "NICO": "#FFD25A",
+  "SAME": "#F29CC2"
+ },
+ "feeling": [
+  [
+   4.5,
+   "JUNO"
+  ],
+  [
+   "bored",
+   "BORED"
+  ],
+  [
+   "shes",
+   "HUNGRY"
+  ],
+  [
+   "joy-0.3",
+   "JOY"
+  ],
+  [
+   "total",
+   "PANIC"
+  ],
+  [
+   "sad",
+   "SAD"
+  ],
+  [
+   "nico4",
+   "JOY"
+  ]
+ ],
+ "accent": [
+  "crushs",
+  "feelings",
+  "feellink",
+  "bored",
+  "asleep",
+  "starving",
+  "lion",
+  "puppy",
+  "joy",
+  "vending",
+  "machine",
+  "panic",
+  "alarm",
+  "scared",
+  "sad",
+  "sunset",
+  "too",
+  "nico4",
+  "word",
+  "comment",
+  "pinned"
+ ],
+ "flashes": [
+  {
+   "t": 5.5
+  },
+  {
+   "t": 14.0
+  },
+  {
+   "t": 37.33,
+   "color": "#FFD9A0",
+   "decay": 0.25,
+   "center": [
+    0.5,
+    0.3
+   ]
+  },
+  {
+   "t": 46.42,
+   "amount": 0.45,
+   "color": "#FFE3EF"
+  }
+ ],
+ "tints": [
+  {
+   "t0": "total",
+   "t1": 30.05,
+   "color": "#FF3B2E",
+   "amount": 0.3,
+   "hz": 2.6
+  },
+  {
+   "t0": "sad",
+   "t1": 37.3,
+   "color": "#8A9BB8",
+   "amount": 0.18,
+   "hz": 0.4
+  }
+ ],
+ "whips": [
+  {
+   "t": 33.22,
+   "dur": 0.22,
+   "px": 55
+  },
+  {
+   "t": 47.05,
+   "dur": 0.22,
+   "px": 50
+  }
+ ],
+ "shakes": [
+  {
+   "t": "roars",
+   "dur": 1.1,
+   "amp": 0.012
+  },
+  {
+   "t": "panic",
+   "dur": 0.6,
+   "amp": 0.006
+  }
+ ],
+ "rattles": [
+  {
+   "t": "roars",
+   "dur": 1.3,
+   "amp": 1.0
+  }
+ ],
+ "floaters": [
+  {
+   "text": "Z",
+   "t0": 12.3,
+   "t1": 14.0,
+   "rel": "nico",
+   "off": [
+    0.16,
+    0,
+    0.98
+   ],
+   "n": 3,
+   "color": "#7FB2F0",
+   "size": 0.09
+  },
+  {
+   "text": "!",
+   "t0": 28.5,
+   "t1": 30.05,
+   "rel": "nico",
+   "off": [
+    0.22,
+    0,
+    0.98
+   ],
+   "n": 2,
+   "color": "#FF3B2E",
+   "size": 0.12,
+   "period": 0.7
+  }
+ ],
+ "bursts": [
+  {
+   "t": "joy-0.2",
+   "rel": "juno",
+   "off": [
+    0,
+    0,
+    0.9
+   ],
+   "kind": "hearts",
+   "n": 36,
+   "speed": 1.2,
+   "colors": [
+    "#F29CC2",
+    "#F2645A",
+    "#FFD25A"
+   ]
+  },
+  {
+   "t": "hugs",
+   "rel": "nico",
+   "off": [
+    0.15,
+    0,
+    0.8
+   ],
+   "kind": "hearts",
+   "n": 26,
+   "speed": 1.0,
+   "colors": [
+    "#F29CC2",
+    "#F2645A"
+   ]
+  },
+  {
+   "t": 47.12,
+   "rel": [
+    1.7,
+    0.33,
+    0
+   ],
+   "off": [
+    0,
+    0,
+    0.7
+   ],
+   "kind": "hearts",
+   "n": 70,
+   "speed": 1.8,
+   "life": 2.4,
+   "colors": [
+    "#F29CC2",
+    "#F2645A",
+    "#FFD25A"
+   ]
+  },
+  {
+   "t": 47.15,
+   "rel": [
+    1.7,
+    0.33,
+    0
+   ],
+   "off": [
+    0,
+    0,
+    0.4
+   ],
+   "kind": "confetti",
+   "n": 160,
+   "speed": 3.2,
+   "life": 5.4,
+   "colors": [
+    "#F2645A",
+    "#FFD25A",
+    "#2A9D8F",
+    "#FBF7EE",
+    "#7FB2F0",
+    "#F29CC2"
+   ]
+  }
+ ],
+ "puppy": {
+  "t0": 17.6,
+  "t1": 21.0,
+  "stop": 19.1,
+  "from": [
+   -596.8,
+   -0.35
+  ],
+  "to": [
+   -597.7,
+   -0.05
+  ]
+ },
+ "clock": [
+  [
+   0,
+   "7:52"
+  ],
+  [
+   5.95,
+   "8:00",
+   0.9
+  ],
+  [
+   14.05,
+   "12:00",
+   0.9
+  ],
+  [
+   17.5,
+   "14:00",
+   0.6
+  ],
+  [
+   33.4,
+   "16:30",
+   1.8
+  ]
+ ],
+ "hall_light": [
+  [
+   0,
+   0.0
+  ],
+  [
+   33.3,
+   0.0
+  ],
+  [
+   35.5,
+   0.85
+  ]
+ ],
+ "music": [
+  [
+   0,
+   "quirky"
+  ],
+  [
+   "total",
+   "tense"
+  ],
+  [
+   "so2",
+   "sad"
+  ],
+  [
+   37.3,
+   "sweet"
+  ],
+  [
+   46.4,
+   "party"
+  ]
+ ],
+ "sfx": [
+  [
+   0.05,
+   "sparkle"
+  ],
+  [
+   3.95,
+   "click"
+  ],
+  [
+   4.35,
+   "chime"
+  ],
+  [
+   5.95,
+   "tick_spin",
+   0.9
+  ],
+  [
+   "bored",
+   "beep"
+  ],
+  [
+   "yawns",
+   "yawn",
+   1.4
+  ],
+  [
+   12.4,
+   "snore",
+   1.5
+  ],
+  [
+   14.05,
+   "tick_spin",
+   0.9
+  ],
+  [
+   "shes",
+   "beep"
+  ],
+  [
+   "roars",
+   "roar",
+   1.2
+  ],
+  [
+   "roars",
+   "rattle",
+   1.3
+  ],
+  [
+   18.6,
+   "bark"
+  ],
+  [
+   19.05,
+   "bark"
+  ],
+  [
+   "joy-0.2",
+   "sparkle"
+  ],
+  [
+   "hugs",
+   "squeak"
+  ],
+  [
+   "total",
+   "beep"
+  ],
+  [
+   "panic",
+   "heartbeat",
+   4.0
+  ],
+  [
+   "beeps",
+   "alarm",
+   1.6
+  ],
+  [
+   33.4,
+   "tick_spin",
+   1.8
+  ],
+  [
+   "sad",
+   "sad_horn",
+   1.2
+  ],
+  [
+   37.3,
+   "swell",
+   1.0
+  ],
+  [
+   41.9,
+   "roll",
+   0.8
+  ],
+  [
+   "nico4",
+   "chime"
+  ],
+  [
+   46.4,
+   "ding"
+  ],
+  [
+   47.12,
+   "pop"
+  ],
+  [
+   47.15,
+   "cheer",
+   2.5
+  ]
+ ],
+ "bench_frames": [
+  60,
+  400,
+  980
+ ],
+ "shots": [
+  {
+   "name": "S01 macro: the FEEL-LINK in its gift box",
+   "scale": "macro",
+   "t0": 0.0,
+   "set": "hall",
+   "cam": {
+    "rel": "box",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.12,
+      -0.3,
+      0.12
+     ],
+     "tgt": [
+      0,
+      0,
+      -0.005
+     ],
+     "lens": 40,
+     "roll": -5
+    },
+    "to": {
+     "pos": [
+      -0.04,
+      -0.18,
+      0.07
+     ],
+     "tgt": [
+      0.005,
+      0,
+      -0.01
+     ],
+     "lens": 46,
+     "roll": 2
+    }
+   },
+   "band": {
+    "rig": "hero",
+    "rel": "box",
+    "wrist": [
+     0,
+     -0.005,
+     0.0
+    ],
+    "arm": [
+     1,
+     0,
+     0
+    ],
+    "screen": "24:00:00"
+   },
+   "text": [
+    "boxlabel"
+   ]
+  },
+  {
+   "name": "S02 wide: hallway, Nico walks in",
+   "scale": "wide",
+   "t0": 1.8,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "follow": true,
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.0,
+      -2.35,
+      1.2
+     ],
+     "tgt": [
+      0.55,
+      0.6,
+      0.5
+     ],
+     "lens": 24,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      -0.55,
+      -2.1,
+      0.75
+     ],
+     "tgt": [
+      0.7,
+      0.6,
+      0.5
+     ],
+     "lens": 26,
+     "roll": 0
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -5.0,
+     "y": 0.0,
+     "act": "walk",
+     "band": null
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "stand"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "snacks",
+    "math",
+    "clock"
+   ]
+  },
+  {
+   "name": "S03 POV: the band clicks on, linked to JUNO",
+   "scale": "pov",
+   "t0": 3.8,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "shake": 0.003,
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.06,
+      0.02,
+      0.74
+     ],
+     "tgt": [
+      0.36,
+      0.04,
+      0.56
+     ],
+     "lens": 26,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      0.09,
+      0.02,
+      0.72
+     ],
+     "tgt": [
+      0.35,
+      0.05,
+      0.58
+     ],
+     "lens": 28,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -3.95,
+     "y": 0.0,
+     "hidden": true
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "stand"
+    }
+   },
+   "band": {
+    "rig": "pov",
+    "screen": "JUNO",
+    "lift": 0.14
+   }
+  },
+  {
+   "name": "S04 macro: the clock jumps to 8:00 (white flash)",
+   "scale": "macro",
+   "t0": 5.5,
+   "set": "hall",
+   "cam": {
+    "rel": "clock",
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      -0.32,
+      -0.66,
+      -0.2
+     ],
+     "tgt": [
+      0,
+      0,
+      -0.1
+     ],
+     "lens": 42,
+     "roll": 8
+    },
+    "to": {
+     "pos": [
+      -0.12,
+      -0.56,
+      -0.12
+     ],
+     "tgt": [
+      0,
+      0,
+      -0.1
+     ],
+     "lens": 48,
+     "roll": -2
+    }
+   },
+   "text": [
+    "clock"
+   ]
+  },
+  {
+   "name": "S05 wide: Juno bored at the MATH door",
+   "scale": "wide",
+   "t0": 7.25,
+   "set": "hall",
+   "cam": {
+    "rel": "juno",
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "juno",
+    "from": {
+     "pos": [
+      -1.6,
+      -2.5,
+      0.45
+     ],
+     "tgt": [
+      0.45,
+      0.6,
+      0.85
+     ],
+     "lens": 24,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      -1.05,
+      -2.2,
+      0.32
+     ],
+     "tgt": [
+      0.45,
+      0.6,
+      0.9
+     ],
+     "lens": 26,
+     "roll": 1
+    }
+   },
+   "chars": {
+    "juno": {
+     "x": 3.0,
+     "y": 0.45,
+     "act": "bored"
+    }
+   },
+   "full": [
+    "juno"
+   ],
+   "text": [
+    "math"
+   ]
+  },
+  {
+   "name": "S06 POV: BORED",
+   "scale": "pov",
+   "t0": 9.25,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "shake": 0.003,
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.06,
+      0.0,
+      0.73
+     ],
+     "tgt": [
+      0.34,
+      0.05,
+      0.54
+     ],
+     "lens": 26,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.1,
+      0.0,
+      0.71
+     ],
+     "tgt": [
+      0.33,
+      0.06,
+      0.57
+     ],
+     "lens": 27,
+     "roll": -3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -0.8,
+     "y": 0.0,
+     "hidden": true
+    },
+    "juno": {
+     "x": 3.0,
+     "y": 0.45,
+     "act": "bored"
+    }
+   },
+   "band": {
+    "rig": "pov",
+    "lift": 0.1
+   }
+  },
+  {
+   "name": "S07 ECU -> medium: the yawn, asleep standing",
+   "scale": "ecu",
+   "t0": 10.75,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      0.0,
+      -0.55,
+      0.71
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 50,
+     "roll": 0
+    },
+    "to": {
+     "pos": [
+      -0.3,
+      -2.15,
+      0.78
+     ],
+     "tgt": [
+      0.05,
+      0,
+      0.52
+     ],
+     "lens": 30,
+     "roll": -3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -0.8,
+     "y": 0.0,
+     "act": "yawn"
+    }
+   }
+  },
+  {
+   "name": "S08 macro: the clock jumps to noon",
+   "scale": "macro",
+   "t0": 14.0,
+   "set": "hall",
+   "cam": {
+    "rel": "clock",
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.32,
+      -0.68,
+      -0.06
+     ],
+     "tgt": [
+      0,
+      0,
+      -0.13
+     ],
+     "lens": 44,
+     "roll": -6
+    },
+    "to": {
+     "pos": [
+      0.12,
+      -0.58,
+      -0.1
+     ],
+     "tgt": [
+      0,
+      0,
+      -0.13
+     ],
+     "lens": 49,
+     "roll": 3
+    }
+   },
+   "text": [
+    "clock"
+   ]
+  },
+  {
+   "name": "S09 wide low: the stomach ROAR, lockers rattle",
+   "scale": "wide",
+   "t0": 15.6,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.95,
+      -2.2,
+      0.25
+     ],
+     "tgt": [
+      0.25,
+      0.8,
+      0.72
+     ],
+     "lens": 22,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      -0.55,
+      -1.95,
+      0.32
+     ],
+     "tgt": [
+      0.2,
+      0.8,
+      0.7
+     ],
+     "lens": 24,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 0.2,
+     "y": 0.0,
+     "act": "belly"
+    }
+   },
+   "full": [
+    "nico"
+   ]
+  },
+  {
+   "name": "S10 close low: a puppy walks up to Juno",
+   "scale": "close",
+   "t0": 17.65,
+   "set": "hall",
+   "cam": {
+    "rel": "juno",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": [
+     0.4,
+     -0.1,
+     0.2
+    ],
+    "from": {
+     "pos": [
+      0.95,
+      -1.45,
+      0.14
+     ],
+     "tgt": [
+      0.25,
+      0.1,
+      0.42
+     ],
+     "lens": 24,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.65,
+      -1.25,
+      0.2
+     ],
+     "tgt": [
+      0.15,
+      0.1,
+      0.48
+     ],
+     "lens": 26,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "surprised",
+     "expr": "happy"
+    }
+   }
+  },
+  {
+   "name": "S11 CU: Juno, pure joy",
+   "scale": "cu",
+   "t0": 19.65,
+   "set": "hall",
+   "cam": {
+    "rel": "juno",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "juno",
+    "from": {
+     "pos": [
+      -0.38,
+      -0.95,
+      0.74
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 40,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      -0.26,
+      -0.82,
+      0.8
+     ],
+     "tgt": [
+      0,
+      0,
+      0.72
+     ],
+     "lens": 42,
+     "roll": 3
+    }
+   },
+   "chars": {
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "joy"
+    }
+   }
+  },
+  {
+   "name": "S12 medium: Nico hugs a vending machine",
+   "scale": "medium",
+   "t0": 20.85,
+   "set": "hall",
+   "cam": {
+    "rel": [
+     -2.7,
+     0.62,
+     0
+    ],
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      0.95,
+      -1.75,
+      0.55
+     ],
+     "tgt": [
+      -0.15,
+      0.25,
+      0.68
+     ],
+     "lens": 28,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.65,
+      -1.55,
+      0.5
+     ],
+     "tgt": [
+      -0.15,
+      0.25,
+      0.68
+     ],
+     "lens": 30,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -2.92,
+     "y": 0.62,
+     "act": "hug"
+    }
+   },
+   "full": [
+    "nico"
+   ],
+   "text": [
+    "snacks"
+   ]
+  },
+  {
+   "name": "S13 wide: every time he walks near her",
+   "scale": "wide",
+   "t0": 22.95,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "follow": true,
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -1.0,
+      -2.0,
+      0.9
+     ],
+     "tgt": [
+      1.0,
+      0.6,
+      0.55
+     ],
+     "lens": 24,
+     "roll": 0
+    },
+    "to": {
+     "pos": [
+      -0.75,
+      -1.85,
+      0.7
+     ],
+     "tgt": [
+      0.95,
+      0.5,
+      0.55
+     ],
+     "lens": 26,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -1.6,
+     "y": 0.0,
+     "act": "walk"
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "stand",
+     "flip": true
+    }
+   },
+   "full": [
+    "nico"
+   ]
+  },
+  {
+   "name": "S14 ECU: total panic (red light)",
+   "scale": "ecu",
+   "t0": 25.35,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "shake": 0.002,
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      0.02,
+      -0.55,
+      0.7
+     ],
+     "tgt": [
+      0,
+      0,
+      0.62
+     ],
+     "lens": 50,
+     "roll": 0
+    },
+    "to": {
+     "pos": [
+      -0.02,
+      -0.47,
+      0.69
+     ],
+     "tgt": [
+      0,
+      0,
+      0.62
+     ],
+     "lens": 54,
+     "roll": -6
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -0.4,
+     "y": 0.0,
+     "act": "panic"
+    }
+   }
+  },
+  {
+   "name": "S15 POV: PANIC, the band blinks",
+   "scale": "pov",
+   "t0": 26.65,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "shake": 0.006,
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.06,
+      0.0,
+      0.73
+     ],
+     "tgt": [
+      0.34,
+      0.05,
+      0.55
+     ],
+     "lens": 26,
+     "roll": -4
+    },
+    "to": {
+     "pos": [
+      0.08,
+      0.0,
+      0.72
+     ],
+     "tgt": [
+      0.32,
+      0.06,
+      0.56
+     ],
+     "lens": 28,
+     "roll": 3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -0.4,
+     "y": 0.0,
+     "hidden": true
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "worried",
+     "flip": true
+    }
+   },
+   "band": {
+    "rig": "pov",
+    "blink": 4
+   }
+  },
+  {
+   "name": "S16 medium: shaking, sweating, smoke-alarm band",
+   "scale": "medium",
+   "t0": 28.45,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "orbit": {
+     "c": [
+      0,
+      0,
+      0.5
+     ],
+     "r": 1.65,
+     "a0": -32,
+     "a1": 8,
+     "z0": -0.02,
+     "z1": 0.08,
+     "tz": 0.0,
+     "lens": [
+      30,
+      32
+     ],
+     "roll": [
+      3,
+      -3
+     ]
+    },
+    "fstop": 4.0,
+    "focus": "nico"
+   },
+   "chars": {
+    "nico": {
+     "x": -0.4,
+     "y": 0.0,
+     "act": "panic"
+    }
+   },
+   "full": [
+    "nico"
+   ]
+  },
+  {
+   "name": "S17 close: Juno looks away (nervous too)",
+   "scale": "close",
+   "t0": 30.05,
+   "set": "hall",
+   "cam": {
+    "rel": "juno",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "juno",
+    "from": {
+     "pos": [
+      0.6,
+      -1.15,
+      0.62
+     ],
+     "tgt": [
+      0,
+      0,
+      0.62
+     ],
+     "lens": 34,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      0.42,
+      -1.02,
+      0.66
+     ],
+     "tgt": [
+      0,
+      0,
+      0.64
+     ],
+     "lens": 36,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "worried",
+     "flip": true
+    }
+   }
+  },
+  {
+   "name": "S18 CU: he thinks: she is scared of me",
+   "scale": "cu",
+   "t0": 31.4,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.45,
+      -0.95,
+      0.78
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 40,
+     "roll": 0
+    },
+    "to": {
+     "pos": [
+      -0.33,
+      -0.84,
+      0.74
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 42,
+     "roll": 4
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -0.4,
+     "y": 0.0,
+     "act": "think"
+    }
+   }
+  },
+  {
+   "name": "S19 wide: he hides behind the vending machine all afternoon",
+   "scale": "wide",
+   "t0": 33.3,
+   "set": "hall",
+   "cam": {
+    "rel": [
+     -2.35,
+     0.9,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -2.1,
+      -1.35,
+      0.8
+     ],
+     "tgt": [
+      3.4,
+      0.6,
+      0.55
+     ],
+     "lens": 24,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      -1.75,
+      -1.2,
+      0.68
+     ],
+     "tgt": [
+      3.6,
+      0.6,
+      0.55
+     ],
+     "lens": 26,
+     "roll": -1
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -1.85,
+     "y": 0.98,
+     "act": "peek"
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "sad"
+    }
+   },
+   "text": [
+    "clock",
+    "snacks"
+   ]
+  },
+  {
+   "name": "S20 POV: SAD",
+   "scale": "pov",
+   "t0": 35.5,
+   "set": "hall",
+   "cam": {
+    "rel": "nico",
+    "shake": 0.002,
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.06,
+      0.0,
+      0.73
+     ],
+     "tgt": [
+      0.33,
+      -0.06,
+      0.54
+     ],
+     "lens": 26,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      0.08,
+      0.0,
+      0.71
+     ],
+     "tgt": [
+      0.32,
+      -0.04,
+      0.57
+     ],
+     "lens": 27,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": -1.85,
+     "y": 0.98,
+     "hidden": true
+    },
+    "juno": {
+     "x": 2.0,
+     "y": 0.35,
+     "act": "sad"
+    }
+   },
+   "band": {
+    "rig": "pov",
+    "lift": 0.08
+   }
+  },
+  {
+   "name": "S21 wide aerial: sunset park, Juno finds him",
+   "scale": "wide",
+   "t0": 37.35,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.45,
+     0.33,
+     0
+    ],
+    "ease": "io",
+    "fstop": 8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.75,
+      -2.3,
+      1.25
+     ],
+     "tgt": [
+      0,
+      0.3,
+      0.42
+     ],
+     "lens": 22,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      -0.5,
+      -2.1,
+      0.75
+     ],
+     "tgt": [
+      0,
+      0.3,
+      0.5
+     ],
+     "lens": 24,
+     "roll": 1
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 2.1,
+     "y": 0.35,
+     "act": "sad",
+     "flip": true
+    },
+    "juno": {
+     "x": 0.6,
+     "y": 0.3,
+     "act": "walk",
+     "speed": 0.85
+    }
+   },
+   "full": [
+    "nico",
+    "juno"
+   ]
+  },
+  {
+   "name": "S22 medium: she rolls up her sleeve",
+   "scale": "medium",
+   "t0": 39.5,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.75,
+     0.33,
+     0
+    ],
+    "ease": "io",
+    "fstop": 4.0,
+    "focus": [
+     0,
+     0,
+     0.55
+    ],
+    "from": {
+     "pos": [
+      -0.25,
+      -2.0,
+      0.55
+     ],
+     "tgt": [
+      0,
+      0.1,
+      0.55
+     ],
+     "lens": 26,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      0.12,
+      -1.85,
+      0.5
+     ],
+     "tgt": [
+      0,
+      0.1,
+      0.55
+     ],
+     "lens": 27,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 2.1,
+     "y": 0.35,
+     "act": "surprised",
+     "flip": true
+    },
+    "juno": {
+     "x": 1.4,
+     "y": 0.3,
+     "act": "raise",
+     "band": "#FFD25A"
+    }
+   },
+   "full": [
+    "nico",
+    "juno"
+   ]
+  },
+  {
+   "name": "S23 macro: her FEEL-LINK says NICO",
+   "scale": "macro",
+   "t0": 41.6,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.4,
+     0.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.62,
+      -0.45,
+      0.72
+     ],
+     "tgt": [
+      0.3,
+      -0.12,
+      0.62
+     ],
+     "lens": 40,
+     "roll": 4
+    },
+    "to": {
+     "pos": [
+      0.5,
+      -0.31,
+      0.67
+     ],
+     "tgt": [
+      0.3,
+      -0.12,
+      0.62
+     ],
+     "lens": 46,
+     "roll": -2
+    }
+   },
+   "band": {
+    "rig": "juno",
+    "rel": [
+     1.4,
+     0.3,
+     0
+    ],
+    "wrist": [
+     0.3,
+     -0.12,
+     0.62
+    ],
+    "arm": [
+     1,
+     -0.25,
+     0.15
+    ],
+    "screen": "NICO",
+    "roll": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "name": "S24 ECU: Nico, wait... what?",
+   "scale": "ecu",
+   "t0": 43.95,
+   "set": "park",
+   "cam": {
+    "rel": "nico",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "nico",
+    "from": {
+     "pos": [
+      -0.06,
+      -0.52,
+      0.72
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 52,
+     "roll": 3
+    },
+    "to": {
+     "pos": [
+      0.03,
+      -0.45,
+      0.71
+     ],
+     "tgt": [
+      0,
+      0,
+      0.7
+     ],
+     "lens": 56,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 2.1,
+     "y": 0.35,
+     "act": "surprised",
+     "flip": true
+    }
+   }
+  },
+  {
+   "name": "S25 close: Juno, shy smile",
+   "scale": "close",
+   "t0": 45.0,
+   "set": "park",
+   "cam": {
+    "rel": "juno",
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "juno",
+    "from": {
+     "pos": [
+      0.5,
+      -1.12,
+      0.62
+     ],
+     "tgt": [
+      0,
+      0,
+      0.62
+     ],
+     "lens": 34,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      0.35,
+      -1.0,
+      0.66
+     ],
+     "tgt": [
+      0,
+      0,
+      0.64
+     ],
+     "lens": 36,
+     "roll": 2
+    }
+   },
+   "chars": {
+    "juno": {
+     "x": 1.4,
+     "y": 0.3,
+     "act": "shy",
+     "band": "#F29CC2"
+    }
+   }
+  },
+  {
+   "name": "S26 macro: her screen says SAME (0.7 s)",
+   "scale": "macro",
+   "t0": 46.4,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.4,
+     0.3,
+     0
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": "tgt",
+    "from": {
+     "pos": [
+      0.56,
+      -0.4,
+      0.7
+     ],
+     "tgt": [
+      0.27,
+      -0.14,
+      0.64
+     ],
+     "lens": 44,
+     "roll": -3
+    },
+    "to": {
+     "pos": [
+      0.47,
+      -0.32,
+      0.68
+     ],
+     "tgt": [
+      0.27,
+      -0.14,
+      0.64
+     ],
+     "lens": 48,
+     "roll": 1
+    }
+   },
+   "band": {
+    "rig": "juno",
+    "rel": [
+     1.4,
+     0.3,
+     0
+    ],
+    "wrist": [
+     0.27,
+     -0.14,
+     0.64
+    ],
+    "arm": [
+     1,
+     -0.25,
+     0.15
+    ],
+    "screen": "SAME"
+   }
+  },
+  {
+   "name": "S27 wide: crane up, hearts and confetti",
+   "scale": "wide",
+   "t0": 47.1,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.75,
+     0.33,
+     0
+    ],
+    "ease": "io",
+    "fstop": 5.6,
+    "focus": [
+     0,
+     0,
+     0.6
+    ],
+    "from": {
+     "pos": [
+      -0.55,
+      -2.4,
+      0.5
+     ],
+     "tgt": [
+      0,
+      0.25,
+      0.62
+     ],
+     "lens": 26,
+     "roll": 2
+    },
+    "to": {
+     "pos": [
+      -1.3,
+      -3.5,
+      2.1
+     ],
+     "tgt": [
+      0,
+      0.4,
+      0.45
+     ],
+     "lens": 30,
+     "roll": -2
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 1.95,
+     "y": 0.35,
+     "act": "joy",
+     "flip": true
+    },
+    "juno": {
+     "x": 1.45,
+     "y": 0.3,
+     "act": "joy",
+     "band": "#F29CC2"
+    }
+   },
+   "full": [
+    "nico",
+    "juno"
+   ]
+  },
+  {
+   "name": "S28 CU two-shot: SAME (loop)",
+   "scale": "cu",
+   "t0": 49.5,
+   "set": "park",
+   "cam": {
+    "rel": [
+     1.7,
+     0.33,
+     0
+    ],
+    "ease": "io",
+    "fstop": 2.8,
+    "focus": [
+     0,
+     0,
+     0.68
+    ],
+    "from": {
+     "pos": [
+      -0.12,
+      -1.45,
+      0.72
+     ],
+     "tgt": [
+      0,
+      0,
+      0.68
+     ],
+     "lens": 30,
+     "roll": -2
+    },
+    "to": {
+     "pos": [
+      0.06,
+      -1.25,
+      0.71
+     ],
+     "tgt": [
+      0,
+      0,
+      0.69
+     ],
+     "lens": 32,
+     "roll": 3
+    }
+   },
+   "chars": {
+    "nico": {
+     "x": 1.95,
+     "y": 0.35,
+     "act": "happy",
+     "flip": true
+    },
+    "juno": {
+     "x": 1.45,
+     "y": 0.3,
+     "act": "happy",
+     "band": "#F29CC2"
+    }
+   }
+  }
+ ]
+}

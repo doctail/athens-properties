@@ -92,66 +92,85 @@ def apply_h(Hm, pts):
     return p[:, :2] / p[:, 2:3]
 
 
-def nico(f, rgb, z):
-    fr = f - 1; t = fr / TL.FPS
-    if not TL.nico_visible(t): return rgb
+def sprite_layer(fr, ch, p, fw):
+    """one character's billboard warped to the screen: (premultiplied RGBa PIL image, its feet point C, its depth zc) or None"""
     import nico as D, cairosvg
-    p, fw, rt, up, lens, roll = RW.cam_np(fr)
-    nx = TL.nico_x(fr); C = np.array([nx, 0.0, FEET])
+    C = np.array([ch['x'], ch['y'], FEET])
     dh = np.array([p[0] - C[0], p[1] - C[1], 0.0]); dh /= (np.linalg.norm(dh) or 1)
     Y = -dh; X = np.array([Y[1], -Y[0], 0.0]); Z = np.array([0, 0, 1.0])
     corners = np.array([C - X * BW / 2 + Z * BH / 2, C + X * BW / 2 + Z * BH / 2, C + X * BW / 2 - Z * BH / 2, C - X * BW / 2 - Z * BH / 2])
     sx, sy, sz = RW.project(fr, corners, W, H)
-    if (sz <= 0.02).any(): return rgb
+    if (sz <= 0.02).any(): return None
     scr = np.c_[sx + 0.5, sy + 0.5]                                   # continuous pixel coords
     spr = np.array([[0, 0], [700, 0], [700, 900], [0, 900]], float)  # sprite units (SVG canvas)
     Hs = homography(spr, scr); Hi = np.linalg.inv(Hs)
-    # visible part of the sprite and the pixels it needs
     vis = apply_h(Hi, [[0, 0], [W, 0], [W, H], [0, H]])
     x0, y0 = np.clip(vis.min(0) - 8, 0, [700, 900]); x1, y1 = np.clip(vis.max(0) + 8, 0, [700, 900])
-    if x1 - x0 < 2 or y1 - y0 < 2: return rgb
+    if x1 - x0 < 2 or y1 - y0 < 2: return None
     ppu = max(np.linalg.norm(scr[1] - scr[0]) / 700, np.linalg.norm(scr[3] - scr[2]) / 700,
               np.linalg.norm(scr[3] - scr[0]) / 900, np.linalg.norm(scr[2] - scr[1]) / 900)
     ppu = min(ppu * 1.15, 3000 / max(x1 - x0, y1 - y0))
-    cw, ch = x1 - x0, y1 - y0
-    svg = D.svg(700, 900, **TL.pose(fr)).replace('width="700" height="900" viewBox="0 0 700 900"',
-                                                   f'width="{cw:.3f}" height="{ch:.3f}" viewBox="{x0:.3f} {y0:.3f} {cw:.3f} {ch:.3f}"', 1)
-    ow, oh = max(2, int(round(cw * ppu))), max(2, int(round(ch * ppu)))
+    cw, ch_ = x1 - x0, y1 - y0
+    svg = D.svg(700, 900, flip=ch.get('flip', False), **ch['pose']).replace('width="700" height="900" viewBox="0 0 700 900"',
+                                                   f'width="{cw:.3f}" height="{ch_:.3f}" viewBox="{x0:.3f} {y0:.3f} {cw:.3f} {ch_:.3f}"', 1)
+    ow, oh = max(2, int(round(cw * ppu))), max(2, int(round(ch_ * ppu)))
     sp = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=ow, output_height=oh))).convert('RGBA')
-    # screen -> crop pixel: crop = (sprite - x0) * ppu
-    Sc = np.array([[ow / cw, 0, -x0 * ow / cw], [0, oh / ch, -y0 * oh / ch], [0, 0, 1]]) @ Hi
+    Sc = np.array([[ow / cw, 0, -x0 * ow / cw], [0, oh / ch_, -y0 * oh / ch_], [0, 0, 1]]) @ Hi
     Sc = Sc / Sc[2, 2]
     warped = sp.convert('RGBa').transform((W, H), Image.PERSPECTIVE, tuple(Sc.ravel()[:8]), Image.BICUBIC)
-    a = np.asarray(warped).astype(np.float32) / 255
-    # depth of field (same thin-lens model as Blender), on the premultiplied layer
-    c = TL.cam(fr); zc = float((C - p) @ fw); s_ = max(0.05, float(np.linalg.norm(np.array(c['focus']) - p)))
-    fl = c['lens'] / 1000; coc = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * abs(zc - s_) / max(zc, 1e-3)
-    coc_px = coc * 1000 / 36 * H
-    if coc_px > 1.2:
-        warped = warped.filter(ImageFilter.GaussianBlur(min(40, coc_px / 2.2))); a = np.asarray(warped).astype(np.float32) / 255
-    al = a[..., 3:4]
-    # world surfaces just in front of Nico hide him (pedestal, confetti around him); out-of-focus things close to the lens
-    # are ignored: their depth is hard-edged while their colour is blurred, which would cut holes in him
-    zcl = np.maximum(z, 1e-3); coc_w = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * np.abs(zcl - s_) / zcl * 1000 / 36 * H
-    occ = ((z < zc - 0.12) & (coc_w < 6 * k + 2)).astype(np.float32)
-    if occ.any():
-        occ = np.asarray(Image.fromarray((occ * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))
-                         .filter(ImageFilter.GaussianBlur(1.0 * k + 0.5))).astype(np.float32) / 255
-    al = al * (1 - np.clip(occ, 0, 1))[..., None]
-    col = np.where(al > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0)
-    lin_ = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) * TINT
-    # contact shadow on the ground, under the feet (soft ellipse 0.5 x 0.24 m), only where the world is the ground
-    gb = np.array([[nx + 0.03 + dx, 0.02 + dy, 0.0] for dx in (-0.3, 0.3) for dy in (-0.15, 0.15)])
-    gx, gy, gz = RW.project(fr, gb, W, H)
-    if (gz > 0.02).all():
-        bx0, bx1 = int(max(0, gx.min() - 2)), int(min(W, gx.max() + 3)); by0, by1 = int(max(0, gy.min() - 2)), int(min(H, gy.max() + 3))
-        if bx1 > bx0 and by1 > by0:
-            P = RW.unproject(fr, z, W, H)[by0:by1, bx0:bx1]
-            ex = (P[..., 0] - (nx + 0.03)) / 0.25; ey = (P[..., 1] - 0.02) / 0.12
-            sh = (0.42 * np.clip((1 - np.sqrt(ex * ex + ey * ey)) / 0.6, 0, 1) * (np.abs(P[..., 2]) < 0.06))[..., None]
-            reg = rgb[by0:by1, bx0:bx1]
-            rgb = rgb.copy(); rgb[by0:by1, bx0:bx1] = reg * (1 - sh) + sh * reg * SHADOW_COL * 2.2
-    return rgb * (1 - al) + lin_ * al
+    return warped, C, float((C - p) @ fw)
+
+
+def nico(f, rgb, z):
+    """every visible character (TL.characters), far to near: sprite with depth of field, occlusion by nearer world
+    surfaces, soft contact shadow, and the feeling aura (TL.aura) behind it"""
+    fr = f - 1; t = fr / TL.FPS
+    chars = TL.characters(fr)
+    if not chars: return rgb
+    p, fw, rt, up, lens, roll = RW.cam_np(fr)
+    chars = sorted(chars, key=lambda ch: -float((np.array([ch['x'], ch['y'], FEET]) - p) @ fw))
+    c = TL.cam(fr); s_ = max(0.05, float(np.linalg.norm(np.array(c['focus']) - p)))
+    fl = c['lens'] / 1000
+    for ch in chars:
+        L = sprite_layer(fr, ch, p, fw)
+        if L is None: continue
+        warped, C, zc = L
+        if zc <= 0.05: continue
+        a = np.asarray(warped).astype(np.float32) / 255
+        coc = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * abs(zc - s_) / max(zc, 1e-3)
+        coc_px = coc * 1000 / 36 * H
+        if coc_px > 1.2:
+            warped = warped.filter(ImageFilter.GaussianBlur(min(40, coc_px / 2.2))); a = np.asarray(warped).astype(np.float32) / 255
+        al = a[..., 3:4]
+        zcl = np.maximum(z, 1e-3); coc_w = fl * fl / (c['fstop'] * max(1e-3, s_ - fl)) * np.abs(zcl - s_) / zcl * 1000 / 36 * H
+        occ = ((z < zc - 0.12) & (coc_w < 6 * k + 2)).astype(np.float32)
+        if occ.any():
+            occ = np.asarray(Image.fromarray((occ * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(3))
+                             .filter(ImageFilter.GaussianBlur(1.0 * k + 0.5))).astype(np.float32) / 255
+        vis = (1 - np.clip(occ, 0, 1))[..., None]
+        al = al * vis
+        col = np.where(al > 1e-4, a[..., :3] / np.maximum(a[..., 3:4], 1e-4), 0)
+        lin_ = np.where(col <= 0.04045, col / 12.92, ((col + 0.055) / 1.055) ** 2.4) * TINT
+        nx, ny = ch['x'], ch['y']
+        gb = np.array([[nx + 0.03 + dx, ny + 0.02 + dy, 0.0] for dx in (-0.3, 0.3) for dy in (-0.15, 0.15)])
+        gx, gy, gz = RW.project(fr, gb, W, H)
+        if (gz > 0.02).all() and not ch['pose'].get('jump', 0) > 30:
+            bx0, bx1 = int(max(0, gx.min() - 2)), int(min(W, gx.max() + 3)); by0, by1 = int(max(0, gy.min() - 2)), int(min(H, gy.max() + 3))
+            if bx1 > bx0 and by1 > by0:
+                P = RW.unproject(fr, z, W, H)[by0:by1, bx0:bx1]
+                ex = (P[..., 0] - (nx + 0.03)) / 0.25; ey = (P[..., 1] - (ny + 0.02)) / 0.12
+                sh = (0.42 * np.clip((1 - np.sqrt(ex * ex + ey * ey)) / 0.6, 0, 1) * (np.abs(P[..., 2]) < 0.06))[..., None]
+                reg = rgb[by0:by1, bx0:bx1]
+                rgb = rgb.copy(); rgb[by0:by1, bx0:bx1] = reg * (1 - sh) + sh * reg * SHADOW_COL * 2.2
+        acol, aamt = TL.aura(t, ch['name'])
+        if aamt > 0.01:                       # feeling aura: blurred silhouette in the feeling colour, added behind
+            q = 4; sil = Image.fromarray((np.clip(al[..., 0], 0, 1) * 255).astype(np.uint8)).resize((W // q, H // q), Image.BILINEAR)
+            r_ = max(2.0, 0.02 * H / q)
+            g = np.asarray(sil.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(r_)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255
+            g = np.clip(g * 1.6, 0, 1)[..., None] * (1 - al)
+            rgb = rgb + g * aamt * 1.4 * np.array(acol, np.float32) ** 2.2
+        rgb = rgb * (1 - al) + lin_ * al
+    return rgb
 
 
 # ------------------------------------------------------------------ depth fog and camera motion blur (world only, before Nico)
@@ -163,6 +182,8 @@ def fog(f, rgb, z, start=5.0, dist=45.0, amount=0.33):
     """aerial perspective: haze grows with planar depth (sky excluded, it is already hazy), brighter toward the sun"""
     if A.fog <= 0: return rgb
     fr = f - 1; p = RW.cam_np(fr)[0]
+    amount = amount * TL.fx(fr)["fog"]
+    if amount <= 0: return rgb
     sx, sy, sz = RW.project(fr, (p + SUN_DIR * 1e4)[None, :], W, H)
     k_ = (1 - np.exp(-np.maximum(z - start, 0) / dist)) * amount * A.fog
     k_ = np.where(z >= 300, 0.0, k_)[..., None].astype(np.float32)
@@ -211,6 +232,7 @@ def aberration(a, amt=0.0022):
 # ------------------------------------------------------------------ god rays: radial blur of the bright sky toward the sun
 def godrays(f, rgb, z, strength=0.30):
     fr = f - 1
+    if not TL.fx(fr)["godrays"]: return rgb
     p = RW.cam_np(fr)[0]
     sx, sy, sz = RW.project(fr, (p + SUN_DIR * 1e4)[None, :], W, H)
     if sz[0] <= 0: return rgb
@@ -244,9 +266,7 @@ def motes(im, t):
 
 def whip(a, t):
     """vertical motion blur during the whip toward the sun (S7)"""
-    u = (t - TL.T_BOOM) / 0.24
-    if not (0 < u < 1) or TL.shot_of(t) != 6: return a
-    amt = int(60 * k * math.sin(math.pi * u))
+    amt = int(TL.whip(t) * k)
     if amt < 2: return a
     acc = np.zeros_like(a); n = 7
     for i in range(n):
@@ -270,13 +290,17 @@ def frame(f):
     br = np.clip((a - 0.84) / 0.16, 0, 1) * (lum > 0.78)
     bl = Image.fromarray((br * 255).astype(np.uint8)).resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6 * k + 2)).resize((W, H), Image.BILINEAR)
     a = a + 0.16 * np.asarray(bl).astype(np.float32) / 255 * np.array([1.0, 0.85, 0.65], np.float32)
-    fl = TL.flash(t)
+    tn, tc = TL.tint(t)
+    if tn > 0:                        # alarm light: the frame takes the colour, stronger at the edges
+        e_ = (0.6 + 0.4 * np.clip((np.abs(xx / W - 0.5) + np.abs(yy / H - 0.5)) * 1.4, 0, 1))[..., None]
+        a = a * (1 - tn * e_) + tn * e_ * a * np.array(tc, np.float32) * 1.6
+    fl, fcol, fcen = TL.flash_info(t)
     if fl > 0:
-        cx, cy = W * 0.35, H * 0.25   # the flare sits where the sun is in S7
+        cx, cy = W * fcen[0], H * fcen[1]   # where the flare sits
         rad = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2) / (H * 0.6)
         glow = np.clip(1.25 - rad, 0, 1)[..., None] ** 1.5
         k_ = np.clip(fl * (0.55 + 0.6 * glow), 0, 1)
-        a = a * (1 - k_) + k_ * np.array([1.0, 0.98, 0.93], np.float32)
+        a = a * (1 - k_) + k_ * np.array(fcol, np.float32)
     a = aberration(a)
     a = a * burn
     a = np.clip(a, 0, 1); a = a + 0.20 * (a - a * a) * (2 * a - 1) * 2
