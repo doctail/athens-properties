@@ -1,0 +1,31 @@
+S01 macro: the FEEL-LINK in its gift box             macro   0.00- 1.80s (1.80s) moto   51.0 gradi, min/fot 0.287, fermi 0
+S02 wide: hallway, Nico walks in                     wide    1.80- 3.80s (2.00s) moto   39.0 gradi, min/fot 0.451, fermi 0; altezza nico 25%
+S03 POV: the band clicks on, linked to JUNO          pov     3.80- 5.50s (1.70s) moto   31.2 gradi, min/fot 0.220, fermi 0
+S04 macro: the clock jumps to 8:00 (white flash)     macro   5.50- 7.25s (1.75s) moto   49.3 gradi, min/fot 0.316, fermi 0
+S05 wide: Juno bored at the MATH door                wide    7.25- 9.25s (2.00s) moto   22.5 gradi, min/fot 0.132, fermi 0; altezza juno 25%
+S06 POV: BORED                                       pov     9.25-10.75s (1.50s) moto   30.3 gradi, min/fot 0.243, fermi 0
+S07 ECU -> medium: the yawn, asleep standing         ecu    10.75-14.00s (3.25s) moto  108.6 gradi, min/fot 0.266, fermi 0
+S08 macro: the clock jumps to noon                   macro  14.00-15.60s (1.60s) moto   45.2 gradi, min/fot 0.317, fermi 0
+S09 wide low: the stomach ROAR, lockers rattle       wide   15.60-17.65s (2.05s) moto   23.4 gradi, min/fot 0.135, fermi 0; altezza nico 25%
+S10 close low: a puppy walks up to Juno              close  17.65-19.65s (2.00s) moto   23.6 gradi, min/fot 0.141, fermi 0
+S11 CU: Juno, pure joy                               cu     19.65-20.85s (1.20s) moto   23.8 gradi, min/fot 0.240, fermi 0
+S12 medium: Nico hugs a vending machine              medium 20.85-22.95s (2.10s) moto   20.9 gradi, min/fot 0.119, fermi 0; altezza nico 38%
+S13 wide: every time he walks near her               wide   22.95-25.35s (2.40s) moto   33.1 gradi, min/fot 0.394, fermi 0; altezza nico 30%
+S14 ECU: total panic (red light)                     ecu    25.35-26.65s (1.30s) moto   33.1 gradi, min/fot 0.264, fermi 0
+S15 POV: PANIC, the band blinks                      pov    26.65-28.45s (1.80s) moto   55.7 gradi, min/fot 0.513, fermi 0
+S16 medium: shaking, sweating, smoke-alarm band      medium 28.45-30.05s (1.60s) moto   87.9 gradi, min/fot 0.696, fermi 0; altezza nico 52%
+S17 close: Juno looks away (nervous too)             close  30.05-31.40s (1.35s) moto   21.5 gradi, min/fot 0.196, fermi 0
+S18 CU: he thinks: she is scared of me               cu     31.40-33.30s (1.90s) moto   19.4 gradi, min/fot 0.121, fermi 0
+S19 wide: he hides behind the vending machine all af wide   33.30-35.50s (2.20s) moto   10.7 gradi, min/fot 0.063, fermi 0
+S20 POV: SAD                                         pov    35.50-37.35s (1.85s) moto   26.4 gradi, min/fot 0.300, fermi 0
+S21 wide aerial: sunset park, Juno finds him         wide   37.35-39.50s (2.15s) moto   31.2 gradi, min/fot 0.172, fermi 0; altezza nico 22%, juno 30%
+S22 medium: she rolls up her sleeve                  medium 39.50-41.60s (2.10s) moto   26.8 gradi, min/fot 0.153, fermi 0; altezza nico 35%, juno 42%
+S23 macro: her FEEL-LINK says NICO                   macro  41.60-43.95s (2.35s) moto   42.5 gradi, min/fot 0.192, fermi 0
+S24 ECU: Nico, wait... what?                         ecu    43.95-45.00s (1.05s) moto   30.6 gradi, min/fot 0.351, fermi 0
+S25 close: Juno, shy smile                           close  45.00-46.40s (1.40s) moto   20.3 gradi, min/fot 0.172, fermi 0
+S26 macro: her screen says SAME (0.7 s)              macro  46.40-47.10s (0.70s) moto   27.4 gradi, min/fot 0.481, fermi 0
+S27 wide: crane up, hearts and confetti              wide   47.10-49.50s (2.40s) moto   67.9 gradi, min/fot 0.266, fermi 0; altezza nico 22%, juno 26%
+S28 CU two-shot: SAME (loop)                         cu     49.50-52.50s (3.00s) moto   25.7 gradi, min/fot 0.100, fermi 0
+inquadrature 28, durata media 1.88 s (min 0.70, max 3.25), cambi di scala 27/27; video 52.50 s = 1260 fotogrammi
+sottotitoli: 86 gruppi, max 2 parole; hook entro 2 s: "WHAT IF" a 0.10 s
+ESITO: OK
