@@ -1,5 +1,8 @@
 # Istruzioni permanenti per ogni sessione
 
+## Canale attivo: Timelapse Cities (ordine del proprietario, 11/12/2026)
+- **Timelapse Cities ha sostituito Year Built e Ledger of Cities.** Si lavora nel repo `doctail/city3d`: parti da `HANDOFF_TIMELAPSE_CITIES_2026-12-15.md` (formula camera alta, costi misurati, lezioni, file). Le sezioni qui sotto su Ledger/Dave/Year Built sono storiche.
+
 ## Crediti vidIQ — dato del proprietario, NON contestarlo
 - **150 crediti al mese**, si ricaricano il **27** di ogni mese.
 - **+20 crediti ogni giorno** quando il proprietario fa login sulla pagina vidIQ.
