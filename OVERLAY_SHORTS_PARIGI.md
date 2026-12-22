@@ -13,6 +13,12 @@ cd /d C:\Users\farig\Downloads && rmdir /s /q city3d & curl.exe -L -o city3d.zip
 mkdir C:\Users\farig\Downloads\parigi_shorts & tar -xf C:\Users\farig\Downloads\parigi_shorts.tar -C C:\Users\farig\Downloads\parigi_shorts
 ~~~
 
+Notre-Dame NUOVA (dal pod, `parigi_shorts_nd.tar`), in una cartella separata:
+~~~
+mkdir C:\Users\farig\Downloads\parigi_nd & tar -xf C:\Users\farig\Downloads\parigi_shorts_nd.tar -C C:\Users\farig\Downloads\parigi_nd
+~~~
+Il vecchio `parigi_shorts.tar` ha il Notre-Dame sbagliato: usalo solo per Eiffel e Montparnasse.
+
 ## 3. Overlay + musica (un blocco per Short)
 Eiffel:
 ~~~
@@ -20,7 +26,7 @@ cd /d C:\Users\farig\Downloads\city3d && python -X utf8 cities\parigi\orbit\shor
 ~~~
 Notre-Dame:
 ~~~
-cd /d C:\Users\farig\Downloads\city3d && python -X utf8 cities\parigi\orbit\shorts\overlay_short.py nd C:\Users\farig\Downloads\parigi_shorts\parigi_short_nd.mp4 C:\Users\farig\Downloads\parigi_shorts\parigi_nd_FINAL.mp4 "C:\Users\farig\Downloads\Monument - TrackTribe.mp3"
+cd /d C:\Users\farig\Downloads\city3d && python -X utf8 cities\parigi\orbit\shorts\overlay_short.py nd C:\Users\farig\Downloads\parigi_nd\parigi_short_nd.mp4 C:\Users\farig\Downloads\parigi_nd\parigi_nd_FINAL.mp4 "C:\Users\farig\Downloads\Monument - TrackTribe.mp3"
 ~~~
 Montparnasse:
 ~~~
