@@ -151,8 +151,8 @@ Data: 3DBAG van de 3D geoinformation group, TU Delft (CC BY 4.0), gebouwd op de 
 
 # Rotterdam — SHORT 3: Il fiume che si riempie (25 s)
 
-**Sorgente:** `rotterdam_full.mp4` (senza overlay, nella cartella `C:\Users\farig\Downloads\rotterdam_work`), secondi **160,5 → 238,0** del video lungo.
-**Perché questi secondi (da `schedule_long.json` e `years_rotterdam.json`, non visti a schermo):** 160,5 s = anno 1801, 238,0 s = anno 1898,6 (schedule `years`); camera in quota alta per tutto il tratto (≥ 1092 m, mai sotto: prima del 238,25 s non c'è nessuno zoom su monumento), spostamento lungo la Maas (target da x=167 a x=-1272 m). Si ferma prima dello zoom sul Witte Huis (240 s) che scende a 131 m e rompe la visione d'insieme. Velocità ×3,3 (77,5 s → 23,5 s). Dentro il tratto c'è la sosta della Nieuwe Waterweg (190,8-197,8 s, anno 1866 fermo), che diventa ~2 s.
+**Sorgente:** `rotterdam_full.mp4` (senza overlay, nella cartella `C:\Users\farig\Downloads\rotterdam_work`), secondi **190 → 227** (scelti guardando il LIGHT: prima è prato vuoto, dopo il 3:50 di nuovo prato) del video lungo.
+**Perché questi secondi (da `schedule_long.json` e `years_rotterdam.json`, non visti a schermo):** 160,5 s = anno 1801, 238,0 s = anno 1898,6 (schedule `years`); camera in quota alta per tutto il tratto (≥ 1092 m, mai sotto: prima del 238,25 s non c'è nessuno zoom su monumento), spostamento lungo la Maas (target da x=167 a x=-1272 m). Si ferma prima dello zoom sul Witte Huis (240 s) che scende a 131 m e rompe la visione d'insieme. Velocità ×1,5 (37 s → 25 s). Dentro il tratto c'è la sosta della Nieuwe Waterweg (190,8-197,8 s, anno 1866 fermo), che diventa ~2 s.
 
 ### Overlay (kit esistente, intervallo personalizzato)
 KitShort di `montaggio/kit_overlay.jsx` con un kit copiato per l'intervallo (`montaggio/short_custom_kit.py`, poi `bash montaggio/ov_kit.sh rotterdam_s3 short`). Testo: «THE MAAS FILLS UP» / ROTTERDAM, anno grande che segue lo schedule, era, abitanti, e nell'ultimo 1,5 s «FULL VIDEO ON THE CHANNEL». **Già renderizzato** (`rotterdam_s3_short_overlay.webm`, 1080x1920 trasparente) e scaricabile con questa riga:
@@ -166,7 +166,7 @@ Waking to Reality (Unicorn Heads) dal secondo 60 del brano.
 
 ### Montaggio (cmd, UNA riga) → `rotterdam_short_3.mp4` (1080x1920, 25 s)
 ```
-cd /d C:\Users\farig\Downloads\rotterdam_work && ffmpeg -y -ss 160.5 -t 77.5 -i rotterdam_full.mp4 -c:v libvpx-vp9 -i rotterdam_s3_short_overlay.webm -ss 60 -t 25 -i "C:\Users\farig\Downloads\Waking to Reality - Unicorn Heads.mp3" -filter_complex "[0:v]setpts=PTS*0.30323,fps=24,tpad=stop_mode=clone:stop_duration=1.5,eq=contrast=1.03:saturation=1.08,split[s1][s2];[s1]scale=-2:1920,crop=1080:1920,boxblur=40:5,eq=brightness=-0.12[bg];[s2]scale=1080:608[fg];[bg][fg]overlay=0:656[m];[m][1:v]overlay=format=auto,format=yuv420p[v];[2:a]afade=t=in:d=0.1,afade=t=out:st=23.5:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map "[v]" -map [a] -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -t 25 -movflags +faststart rotterdam_short_3.mp4
+cd /d C:\Users\farig\Downloads\rotterdam_work && ffmpeg -y -ss 190 -t 37 -i rotterdam_full.mp4 -c:v libvpx-vp9 -i rotterdam_s3_short_overlay.webm -ss 60 -t 25 -i "C:\Users\farig\Downloads\Waking to Reality - Unicorn Heads.mp3" -filter_complex "[0:v]setpts=PTS*0.6757,fps=24,tpad=stop_mode=clone:stop_duration=1.5,eq=contrast=1.03:saturation=1.08,split[s1][s2];[s1]scale=-2:1920,crop=1080:1920,boxblur=40:5,eq=brightness=-0.12[bg];[s2]scale=1080:608[fg];[bg][fg]overlay=0:656[m];[m][1:v]overlay=format=auto,format=yuv420p[v];[2:a]afade=t=in:d=0.1,afade=t=out:st=23.5:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map "[v]" -map [a] -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -t 25 -movflags +faststart rotterdam_short_3.mp4
 ```
 Controllo (cmd):
 ```

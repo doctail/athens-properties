@@ -17,23 +17,23 @@ Which city should grow next? Tell me in the comments. And if a building or a mon
 CHAPTERS
 0:00 Rotterdam today
 0:10 A dam on the Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: harbors on the Maas (1590)
 1:34 The Pilgrim Fathers leave Delfshaven (1620)
-3:10 The Nieuwe Waterweg opens (1872)
-4:32 City Hall (1914)
-4:44 De Hef lift bridge (1927)
-4:55 Van Nelle Factory (1931)
-5:28 May 14, 1940: the bombing
+3:12 The Nieuwe Waterweg opens (1872)
+4:35 City Hall (1914)
+4:45 De Hef lift bridge (1927)
+4:57 Van Nelle Factory (1931)
+5:30 May 14, 1940: the bombing
 6:07 Reconstruction and the Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 The busiest port on Earth (1962)
-7:13 The Cube Houses (1984)
-7:34 Erasmus Bridge (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid: Charlois to Kop van Zuid
-9:00 Rotterdam by night
+7:15 The Cube Houses (1984)
+7:35 Erasmus Bridge (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid: Charlois to Kop van Zuid
+9:05 Rotterdam by night
 9:52 Sources
 
 DATA SOURCES AND LICENSES
@@ -76,23 +76,23 @@ SIN IA. Cada fotograma se genera a partir de datos abiertos. Los edificios que e
 CAPÍTULOS
 0:00 Róterdam hoy
 0:10 Un dique sobre el Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: los puertos del Mosa (1590)
 1:34 Los Padres Peregrinos parten de Delfshaven (1620)
-3:10 Se abre el Nieuwe Waterweg (1872)
-4:32 Ayuntamiento (1914)
-4:44 Puente levadizo De Hef (1927)
-4:55 Fábrica Van Nelle (1931)
-5:28 14 de mayo de 1940: el bombardeo
+3:12 Se abre el Nieuwe Waterweg (1872)
+4:35 Ayuntamiento (1914)
+4:45 Puente levadizo De Hef (1927)
+4:57 Fábrica Van Nelle (1931)
+5:30 14 de mayo de 1940: el bombardeo
 6:07 La reconstrucción y la Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 El puerto más activo del mundo (1962)
-7:13 Las Casas Cubo (1984)
-7:34 Puente Erasmo (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid: de Charlois a Kop van Zuid
-9:00 Róterdam de noche
+7:15 Las Casas Cubo (1984)
+7:35 Puente Erasmo (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid: de Charlois a Kop van Zuid
+9:05 Róterdam de noche
 9:52 Fuentes
 
 DATA SOURCES AND LICENSES (same as the English description)
@@ -125,23 +125,23 @@ Qual cidade deve crescer a seguir? Diga nos comentários. E se faltar um edifíc
 CAPÍTULOS
 0:00 Roterdã hoje
 0:10 Um dique sobre o Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: os portos do Mosa (1590)
 1:34 Os Pais Peregrinos partem de Delfshaven (1620)
-3:10 O Nieuwe Waterweg é aberto (1872)
-4:32 Prefeitura (1914)
-4:44 Ponte levadiça De Hef (1927)
-4:55 Fábrica Van Nelle (1931)
-5:28 14 de maio de 1940: o bombardeio
+3:12 O Nieuwe Waterweg é aberto (1872)
+4:35 Prefeitura (1914)
+4:45 Ponte levadiça De Hef (1927)
+4:57 Fábrica Van Nelle (1931)
+5:30 14 de maio de 1940: o bombardeio
 6:07 A reconstrução e a Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 O porto mais movimentado do mundo (1962)
-7:13 As Casas Cubo (1984)
-7:34 Ponte Erasmus (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid: de Charlois a Kop van Zuid
-9:00 Roterdã à noite
+7:15 As Casas Cubo (1984)
+7:35 Ponte Erasmus (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid: de Charlois a Kop van Zuid
+9:05 Roterdã à noite
 9:52 Fontes
 
 DATA SOURCES AND LICENSES (same as the English description)
@@ -174,23 +174,23 @@ Welche Stadt soll als Nächstes wachsen? Schreib es in die Kommentare. Und wenn 
 KAPITEL
 0:00 Rotterdam heute
 0:10 Ein Damm an der Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: die Häfen an der Maas (1590)
 1:34 Die Pilgerväter verlassen Delfshaven (1620)
-3:10 Der Nieuwe Waterweg wird eröffnet (1872)
-4:32 Rathaus (1914)
-4:44 Hubbrücke De Hef (1927)
-4:55 Van-Nelle-Fabrik (1931)
-5:28 14. Mai 1940: der Luftangriff
+3:12 Der Nieuwe Waterweg wird eröffnet (1872)
+4:35 Rathaus (1914)
+4:45 Hubbrücke De Hef (1927)
+4:57 Van-Nelle-Fabrik (1931)
+5:30 14. Mai 1940: der Luftangriff
 6:07 Wiederaufbau und die Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 Der geschäftigste Hafen der Erde (1962)
-7:13 Die Kubushäuser (1984)
-7:34 Erasmusbrücke (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Süd: von Charlois bis Kop van Zuid
-9:00 Rotterdam bei Nacht
+7:15 Die Kubushäuser (1984)
+7:35 Erasmusbrücke (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Süd: von Charlois bis Kop van Zuid
+9:05 Rotterdam bei Nacht
 9:52 Quellen
 
 DATA SOURCES AND LICENSES (same as the English description)
@@ -223,23 +223,23 @@ Quelle ville devrait grandir la prochaine ? Dites-le-moi en commentaire. Et s'il
 CHAPITRES
 0:00 Rotterdam aujourd'hui
 0:10 Un barrage sur la Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad : les ports sur la Meuse (1590)
 1:34 Les Pères pèlerins quittent Delfshaven (1620)
-3:10 Ouverture de la Nieuwe Waterweg (1872)
-4:32 Hôtel de ville (1914)
-4:44 Le pont levant De Hef (1927)
-4:55 Usine Van Nelle (1931)
-5:28 14 mai 1940 : le bombardement
+3:12 Ouverture de la Nieuwe Waterweg (1872)
+4:35 Hôtel de ville (1914)
+4:45 Le pont levant De Hef (1927)
+4:57 Usine Van Nelle (1931)
+5:30 14 mai 1940 : le bombardement
 6:07 Reconstruction et la Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 Le port le plus actif du monde (1962)
-7:13 Les maisons cubiques (1984)
-7:34 Pont Érasme (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid : de Charlois à Kop van Zuid
-9:00 Rotterdam de nuit
+7:15 Les maisons cubiques (1984)
+7:35 Pont Érasme (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid : de Charlois à Kop van Zuid
+9:05 Rotterdam de nuit
 9:52 Sources
 
 SOURCES ET LICENCES (comme dans la description en anglais)
@@ -268,23 +268,23 @@ Quale città dovrebbe crescere la prossima? Dimmelo nei commenti. E se manca un 
 CAPITOLI
 0:00 Rotterdam oggi
 0:10 Una diga sulla Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: i porti sulla Mosa (1590)
 1:34 I Padri Pellegrini lasciano Delfshaven (1620)
-3:10 Apre la Nieuwe Waterweg (1872)
-4:32 Municipio (1914)
-4:44 Il ponte levatoio De Hef (1927)
-4:55 Fabbrica Van Nelle (1931)
-5:28 14 maggio 1940: il bombardamento
+3:12 Apre la Nieuwe Waterweg (1872)
+4:35 Municipio (1914)
+4:45 Il ponte levatoio De Hef (1927)
+4:57 Fabbrica Van Nelle (1931)
+5:30 14 maggio 1940: il bombardamento
 6:07 Ricostruzione e la Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 Il porto più trafficato del mondo (1962)
-7:13 Le Case Cubiche (1984)
-7:34 Ponte Erasmo (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid: da Charlois a Kop van Zuid
-9:00 Rotterdam di notte
+7:15 Le Case Cubiche (1984)
+7:35 Ponte Erasmo (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid: da Charlois a Kop van Zuid
+9:05 Rotterdam di notte
 9:52 Fonti
 
 FONTI E LICENZE (come nella descrizione in inglese)
@@ -313,23 +313,23 @@ Welke stad moet hierna groeien? Zeg het in de reacties. En mist er een gebouw of
 HOOFDSTUKKEN
 0:00 Rotterdam vandaag
 0:10 Een dam in de Rotte (1340)
-0:33 Laurenskerk (1449)
+0:35 Laurenskerk (1449)
 1:22 Waterstad: havens aan de Maas (1590)
 1:34 De Pilgrim Fathers vertrekken uit Delfshaven (1620)
-3:10 De Nieuwe Waterweg opent (1872)
-4:32 Stadhuis (1914)
-4:44 Hefbrug De Hef (1927)
-4:55 Van Nellefabriek (1931)
-5:28 14 mei 1940: het bombardement
+3:12 De Nieuwe Waterweg opent (1872)
+4:35 Stadhuis (1914)
+4:45 Hefbrug De Hef (1927)
+4:57 Van Nellefabriek (1931)
+5:30 14 mei 1940: het bombardement
 6:07 Wederopbouw en de Lijnbaan (1953)
-6:30 Euromast (1960)
+6:32 Euromast (1960)
 6:42 De drukste haven ter wereld (1962)
-7:13 De Kubuswoningen (1984)
-7:34 Erasmusbrug (1996)
-7:52 Maastoren (2009)
-8:03 Markthal (2014)
-8:47 Rotterdam-Zuid: van Charlois tot Kop van Zuid
-9:00 Rotterdam bij nacht
+7:15 De Kubuswoningen (1984)
+7:35 Erasmusbrug (1996)
+7:55 Maastoren (2009)
+8:05 Markthal (2014)
+8:50 Rotterdam-Zuid: van Charlois tot Kop van Zuid
+9:05 Rotterdam bij nacht
 9:52 Bronnen
 
 DATABRONNEN EN LICENTIES (zoals in de Engelse beschrijving)
