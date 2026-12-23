@@ -166,7 +166,7 @@ Waking to Reality (Unicorn Heads) dal secondo 60 del brano.
 
 ### Montaggio (cmd, UNA riga) → `rotterdam_short_3.mp4` (1080x1920, 25 s)
 ```
-cd /d C:\Users\farig\Downloads\rotterdam_work && ffmpeg -y -ss 190 -t 37 -i rotterdam_full.mp4 -c:v libvpx-vp9 -i rotterdam_s3_short_overlay.webm -ss 60 -t 25 -i "C:\Users\farig\Downloads\Waking to Reality - Unicorn Heads.mp3" -filter_complex "[0:v]setpts=PTS*0.6757,fps=24,tpad=stop_mode=clone:stop_duration=1.5,eq=contrast=1.03:saturation=1.08,split[s1][s2];[s1]scale=-2:1920,crop=1080:1920,boxblur=40:5,eq=brightness=-0.12[bg];[s2]scale=1080:608[fg];[bg][fg]overlay=0:656[m];[m][1:v]overlay=format=auto,format=yuv420p[v];[2:a]afade=t=in:d=0.1,afade=t=out:st=23.5:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map "[v]" -map [a] -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -t 25 -movflags +faststart rotterdam_short_3.mp4
+cd /d C:\Users\farig\Downloads\rotterdam_work && ffmpeg -y -ss 190 -t 37 -i rotterdam_full.mp4 -c:v libvpx-vp9 -i rotterdam_s3_short_overlay.webm -ss 60 -t 25 -i "C:\Users\farig\Downloads\Waking to Reality - Unicorn Heads.mp3" -filter_complex "[0:v]setpts=PTS*0.63514,fps=24,tpad=stop_mode=clone:stop_duration=1.5,eq=contrast=1.03:saturation=1.08,split[s1][s2];[s1]scale=-2:1920,crop=1080:1920,boxblur=40:5,eq=brightness=-0.12[bg];[s2]scale=1080:608[fg];[bg][fg]overlay=0:656[m];[m][1:v]overlay=format=auto,format=yuv420p[v];[2:a]afade=t=in:d=0.1,afade=t=out:st=23.5:d=1.5,loudnorm=I=-14:TP=-1.5:LRA=11[a]" -map "[v]" -map [a] -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -t 25 -movflags +faststart rotterdam_short_3.mp4
 ```
 Controllo (cmd):
 ```
