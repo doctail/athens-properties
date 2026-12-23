@@ -5,7 +5,7 @@ Per le lingue: YouTube Studio > video > Sottotitoli > Aggiungi lingua > Titolo e
 # 1. INGLESE (originale)
 
 ## Titolo
-EVOLUTION OF ROTTERDAM | 3D City Timelapse (1340-NOW) | No AI
+Rotterdam: Wiped Out in One Afternoon, Rebuilt | 686 Years in a 3D Timelapse
 
 ## Descrizione
 Rotterdam began as a dam on a small river. In 1940 its center was destroyed in a single afternoon, and the city rebuilt itself from scratch. Watch 686 years of Rotterdam grow, from the dam on the Rotte in 1340 to the skyline of today.
@@ -64,7 +64,7 @@ Limits, so you can check: buildings that stand today come from the Dutch nationa
 # 2. SPAGNOLO
 
 ## Titolo
-EVOLUCIÓN DE RÓTERDAM | Timelapse 3D de la ciudad (1340-HOY) | Sin IA
+Róterdam: arrasada en una tarde y reconstruida | 686 años en un timelapse 3D
 
 ## Descrizione
 Róterdam nació como un dique sobre un pequeño río. En 1940 su centro fue destruido en una sola tarde y la ciudad se reconstruyó desde cero. Mira 686 años de Róterdam, desde el dique sobre el Rotte en 1340 hasta el skyline de hoy.
@@ -113,7 +113,7 @@ Timelapse Cities: real 3D city timelapses, year by year.
 # 3. PORTOGHESE (Brasile)
 
 ## Titolo
-EVOLUÇÃO DE ROTERDÃ | Timelapse 3D da cidade (1340-HOJE) | Sem IA
+Roterdã: destruída em uma tarde e reconstruída | 686 anos em um timelapse 3D
 
 ## Descrizione
 Roterdã nasceu como um dique sobre um pequeno rio. Em 1940 o seu centro foi destruído numa única tarde e a cidade se reconstruiu do zero. Veja 686 anos de Roterdã, do dique sobre o Rotte em 1340 até o skyline de hoje.
@@ -162,7 +162,7 @@ Timelapse Cities: real 3D city timelapses, year by year.
 # 4. TEDESCO
 
 ## Titolo
-DIE ENTWICKLUNG VON ROTTERDAM | 3D-Zeitraffer der Stadt (1340-HEUTE) | Ohne KI
+Rotterdam: an einem Nachmittag zerstört, wieder aufgebaut | 686 Jahre im 3D-Zeitraffer
 
 ## Descrizione
 Rotterdam begann als Damm an einem kleinen Fluss. 1940 wurde das Zentrum an einem einzigen Nachmittag zerstört, und die Stadt baute sich von Grund auf neu. Sieh 686 Jahre Rotterdam wachsen, vom Damm an der Rotte im Jahr 1340 bis zur Skyline von heute.
@@ -211,7 +211,7 @@ Timelapse Cities: real 3D city timelapses, year by year.
 # 5. FRANCESE
 
 ## Titolo
-ÉVOLUTION DE ROTTERDAM | Timelapse 3D de la ville (1340-AUJOURD'HUI) | Sans IA
+Rotterdam : rasée en un après-midi, reconstruite | 686 ans en timelapse 3D
 
 ## Descrizione
 Rotterdam est née d'un barrage sur une petite rivière. En 1940 son centre a été détruit en un seul après-midi et la ville s'est reconstruite de zéro. Voyez 686 ans de Rotterdam, du barrage sur la Rotte en 1340 à la skyline d'aujourd'hui.
@@ -256,7 +256,7 @@ SOURCES ET LICENCES (comme dans la description en anglais)
 # 6. ITALIANO
 
 ## Titolo
-EVOLUZIONE DI ROTTERDAM | Timelapse 3D della città (1340-OGGI) | Senza IA
+Rotterdam: rasa al suolo in un pomeriggio, ricostruita | 686 anni in un timelapse 3D
 
 ## Descrizione
 Rotterdam è nata come una diga su un piccolo fiume. Nel 1940 il suo centro è stato distrutto in un solo pomeriggio e la città si è ricostruita da zero. Guarda 686 anni di Rotterdam, dalla diga sulla Rotte nel 1340 allo skyline di oggi.
@@ -301,7 +301,7 @@ FONTI E LICENZE (come nella descrizione in inglese)
 # 7. OLANDESE (lingua della città)
 
 ## Titolo
-EVOLUTIE VAN ROTTERDAM | 3D-tijdlapse van de stad (1340-NU) | Geen AI
+Rotterdam: in één middag verwoest, daarna herbouwd | 686 jaar in een 3D-tijdlapse
 
 ## Descrizione
 Rotterdam begon als een dam in een kleine rivier. In 1940 werd het centrum in één middag verwoest en bouwde de stad zichzelf helemaal opnieuw op. Zie 686 jaar Rotterdam groeien, van de dam in de Rotte in 1340 tot de skyline van nu.
