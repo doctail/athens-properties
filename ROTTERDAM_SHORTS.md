@@ -2,7 +2,6 @@
 
 **Verificato / NON verificato.** Verificato in locale (Linux, ffmpeg + Remotion): i 3 overlay sono renderizzati (480 / 600 / 672 fotogrammi) e i tre comandi sono stati eseguiti (versione Linux, stessi filtri) su un video sintetico grigio di 640 s: escono h264 1080x1920 di 20,0 s, 25,0 s e 28,0 s con audio AAC. **Non verificato:** i comandi su Windows reale (cmd); i fotogrammi veri di Rotterdam (non ho `rotterdam_full.mp4`: ho scelto i secondi da schedule e anni, non guardando il video: guarda i primi secondi di ogni Short prima di caricare); il ponte che «cresce» durante la sosta 454,5-465,5 s (lo deduco da `lm_year` 1990→1998, non l'ho visto); `kit/view_gate.py` non eseguito (richiede i fotogrammi).
 **Nota era (correzione):** nel kit lungo l'era «French era» dura 1795-1872 (sbagliata nel 1855). Negli Short l'ho corretta («Batavian and French era» 1795-1813, poi «Kingdom of the Netherlands»); il video lungo non mostra l'era in overlay stile «mattia», quindi non cambia.
-**Placeholder:** `{{URL_VIDEO_LONGO}}` = link del video lungo (come negli altri Short).
 
 Ordine: 1 Erasmusbrug, 3 Maas 1800-1900, 4 Rotterdam in 28 s. Tutti da `rotterdam_full.mp4` (video lungo senza overlay).
 
@@ -42,7 +41,7 @@ The Maas at Rotterdam is empty water in 1990. By 1996 the Erasmus Bridge, the �
 
 NO AI imagery: every frame is rendered from open data. Buildings that stand today appear in the construction year recorded in the Dutch building register (BAG); the early town and every building that no longer exists are approximate reconstructions.
 
-Full 10-minute video, from the dam on the Rotte in 1340 to today: {{URL_VIDEO_LONGO}}
+Full 10-minute video, from the dam on the Rotte in 1340 to today.
 
 Find your street: in what year does your building appear? Tell me in the comments.
 
@@ -58,7 +57,7 @@ En 1990 el Maas en Rotterdam es solo agua. En 1996 lo cruza el puente Erasmo, el
 
 SIN IA: cada fotograma se genera con datos abiertos. Los edificios que siguen en pie aparecen en el año de construcción registrado en el registro neerlandés de edificios (BAG); la ciudad primitiva y todo edificio desaparecido son reconstrucciones aproximadas.
 
-El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy: {{URL_VIDEO_LONGO}}
+El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy.
 
 Busca tu calle: ¿en qué año aparece tu edificio? Cuéntamelo en los comentarios.
 
@@ -74,7 +73,7 @@ Em 1990 o Maas, em Roterdã, é só água. Em 1996 a Ponte Erasmus, o «Cisne»,
 
 SEM IA: cada quadro é gerado a partir de dados abertos. Os prédios que existem hoje aparecem no ano de construção registrado no cadastro holandês de edificações (BAG); a cidade antiga e todo prédio que já não existe são reconstruções aproximadas.
 
-O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje: {{URL_VIDEO_LONGO}}
+O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje.
 
 Procure a sua rua: em que ano aparece o seu prédio? Conte nos comentários.
 
@@ -90,7 +89,7 @@ Dados: 3DBAG do grupo 3D geoinformation, TU Delft (CC BY 4.0), baseado no BAG (K
 
 OHNE KI: Jedes Bild wird aus offenen Daten berechnet. Heutige Gebäude erscheinen in dem Baujahr, das im niederländischen Gebäuderegister (BAG) eingetragen ist; die frühe Stadt und jedes nicht mehr vorhandene Gebäude sind ungefähre Rekonstruktionen.
 
-Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute: {{URL_VIDEO_LONGO}}
+Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute.
 
 Finde deine Straße: In welchem Jahr erscheint dein Gebäude? Schreib es in die Kommentare.
 
@@ -106,7 +105,7 @@ En 1990, la Meuse à Rotterdam n’est qu’une étendue d’eau. En 1996, le po
 
 SANS IA : chaque image est calculée à partir de données ouvertes. Les bâtiments actuels apparaissent à l’année de construction inscrite au registre néerlandais des bâtiments (BAG) ; la ville ancienne et tout bâtiment disparu sont des reconstitutions approximatives.
 
-La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui : {{URL_VIDEO_LONGO}}
+La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui.
 
 Cherchez votre rue : en quelle année apparaît votre immeuble ? Dites-le en commentaire.
 
@@ -122,7 +121,7 @@ Nel 1990 la Mosa a Rotterdam è solo acqua. Nel 1996 la attraversa il ponte Eras
 
 SENZA IA: ogni fotogramma è calcolato da dati aperti. Gli edifici di oggi compaiono nell’anno di costruzione registrato nel catasto edilizio olandese (BAG); la città antica e ogni edificio scomparso sono ricostruzioni approssimative.
 
-Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi: {{URL_VIDEO_LONGO}}
+Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi.
 
 Cerca la tua strada: in che anno compare il tuo edificio? Dimmelo nei commenti.
 
@@ -138,7 +137,7 @@ In 1990 is de Maas bij Rotterdam nog open water. In 1996 ligt de Erasmusbrug, de
 
 GEEN AI-beelden: elk beeld is berekend uit open data. Gebouwen die nu nog staan verschijnen in het bouwjaar uit de Basisregistratie Adressen en Gebouwen (BAG); de vroege stad en elk gebouw dat niet meer bestaat is een benaderde reconstructie.
 
-De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu: {{URL_VIDEO_LONGO}}
+De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu.
 
 Zoek je straat: in welk jaar verschijnt jouw gebouw? Laat het weten in de reacties.
 
@@ -183,7 +182,7 @@ A century of the Maas riverfront at Rotterdam, 1800 to 1900, seen from high abov
 
 NO AI imagery: every frame is rendered from open data. Buildings that stand today appear in the construction year recorded in the Dutch building register (BAG); the early town and every building that no longer exists are approximate reconstructions.
 
-Full 10-minute video, from the dam on the Rotte in 1340 to today: {{URL_VIDEO_LONGO}}
+Full 10-minute video, from the dam on the Rotte in 1340 to today.
 
 Find your street: in what year does your building appear? Tell me in the comments.
 
@@ -199,7 +198,7 @@ Un siglo de la ribera del Maas en Rotterdam, de 1800 a 1900, visto desde lo alto
 
 SIN IA: cada fotograma se genera con datos abiertos. Los edificios que siguen en pie aparecen en el año de construcción registrado en el registro neerlandés de edificios (BAG); la ciudad primitiva y todo edificio desaparecido son reconstrucciones aproximadas.
 
-El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy: {{URL_VIDEO_LONGO}}
+El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy.
 
 Busca tu calle: ¿en qué año aparece tu edificio? Cuéntamelo en los comentarios.
 
@@ -215,7 +214,7 @@ Um século da margem do Maas em Roterdã, de 1800 a 1900, visto do alto: portos,
 
 SEM IA: cada quadro é gerado a partir de dados abertos. Os prédios que existem hoje aparecem no ano de construção registrado no cadastro holandês de edificações (BAG); a cidade antiga e todo prédio que já não existe são reconstruções aproximadas.
 
-O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje: {{URL_VIDEO_LONGO}}
+O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje.
 
 Procure a sua rua: em que ano aparece o seu prédio? Conte nos comentários.
 
@@ -231,7 +230,7 @@ Ein Jahrhundert Maasufer in Rotterdam, 1800 bis 1900, von hoch oben: Häfen, Kai
 
 OHNE KI: Jedes Bild wird aus offenen Daten berechnet. Heutige Gebäude erscheinen in dem Baujahr, das im niederländischen Gebäuderegister (BAG) eingetragen ist; die frühe Stadt und jedes nicht mehr vorhandene Gebäude sind ungefähre Rekonstruktionen.
 
-Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute: {{URL_VIDEO_LONGO}}
+Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute.
 
 Finde deine Straße: In welchem Jahr erscheint dein Gebäude? Schreib es in die Kommentare.
 
@@ -247,7 +246,7 @@ Un siècle de rives de la Meuse à Rotterdam, de 1800 à 1900, vu d’en haut : 
 
 SANS IA : chaque image est calculée à partir de données ouvertes. Les bâtiments actuels apparaissent à l’année de construction inscrite au registre néerlandais des bâtiments (BAG) ; la ville ancienne et tout bâtiment disparu sont des reconstitutions approximatives.
 
-La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui : {{URL_VIDEO_LONGO}}
+La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui.
 
 Cherchez votre rue : en quelle année apparaît votre immeuble ? Dites-le en commentaire.
 
@@ -263,7 +262,7 @@ Un secolo di sponde della Mosa a Rotterdam, dal 1800 al 1900, visto dall’alto:
 
 SENZA IA: ogni fotogramma è calcolato da dati aperti. Gli edifici di oggi compaiono nell’anno di costruzione registrato nel catasto edilizio olandese (BAG); la città antica e ogni edificio scomparso sono ricostruzioni approssimative.
 
-Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi: {{URL_VIDEO_LONGO}}
+Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi.
 
 Cerca la tua strada: in che anno compare il tuo edificio? Dimmelo nei commenti.
 
@@ -279,7 +278,7 @@ Een eeuw Maasoever in Rotterdam, 1800 tot 1900, van hoog boven: havens, kades en
 
 GEEN AI-beelden: elk beeld is berekend uit open data. Gebouwen die nu nog staan verschijnen in het bouwjaar uit de Basisregistratie Adressen en Gebouwen (BAG); de vroege stad en elk gebouw dat niet meer bestaat is een benaderde reconstructie.
 
-De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu: {{URL_VIDEO_LONGO}}
+De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu.
 
 Zoek je straat: in welk jaar verschijnt jouw gebouw? Laat het weten in de reacties.
 
@@ -324,7 +323,7 @@ Rotterdam from a dam on the Rotte in 1340 to the skyline of today, 686 years in 
 
 NO AI imagery: every frame is rendered from open data. Buildings that stand today appear in the construction year recorded in the Dutch building register (BAG); the early town and every building that no longer exists are approximate reconstructions.
 
-Full 10-minute video, from the dam on the Rotte in 1340 to today: {{URL_VIDEO_LONGO}}
+Full 10-minute video, from the dam on the Rotte in 1340 to today.
 
 Find your street: in what year does your building appear? Tell me in the comments.
 
@@ -340,7 +339,7 @@ Rotterdam desde un dique en el Rotte en 1340 hasta el skyline de hoy: 686 años 
 
 SIN IA: cada fotograma se genera con datos abiertos. Los edificios que siguen en pie aparecen en el año de construcción registrado en el registro neerlandés de edificios (BAG); la ciudad primitiva y todo edificio desaparecido son reconstrucciones aproximadas.
 
-El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy: {{URL_VIDEO_LONGO}}
+El vídeo completo de 10 minutos, desde el dique del Rotte en 1340 hasta hoy.
 
 Busca tu calle: ¿en qué año aparece tu edificio? Cuéntamelo en los comentarios.
 
@@ -356,7 +355,7 @@ Roterdã desde uma barragem no Rotte em 1340 até o skyline de hoje: 686 anos em
 
 SEM IA: cada quadro é gerado a partir de dados abertos. Os prédios que existem hoje aparecem no ano de construção registrado no cadastro holandês de edificações (BAG); a cidade antiga e todo prédio que já não existe são reconstruções aproximadas.
 
-O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje: {{URL_VIDEO_LONGO}}
+O vídeo completo de 10 minutos, da barragem do Rotte em 1340 até hoje.
 
 Procure a sua rua: em que ano aparece o seu prédio? Conte nos comentários.
 
@@ -372,7 +371,7 @@ Rotterdam vom Damm an der Rotte 1340 bis zur heutigen Skyline: 686 Jahre in 28 S
 
 OHNE KI: Jedes Bild wird aus offenen Daten berechnet. Heutige Gebäude erscheinen in dem Baujahr, das im niederländischen Gebäuderegister (BAG) eingetragen ist; die frühe Stadt und jedes nicht mehr vorhandene Gebäude sind ungefähre Rekonstruktionen.
 
-Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute: {{URL_VIDEO_LONGO}}
+Das ganze 10-Minuten-Video, vom Damm an der Rotte 1340 bis heute.
 
 Finde deine Straße: In welchem Jahr erscheint dein Gebäude? Schreib es in die Kommentare.
 
@@ -388,7 +387,7 @@ Rotterdam, du barrage sur la Rotte en 1340 à la skyline d’aujourd’hui : 686
 
 SANS IA : chaque image est calculée à partir de données ouvertes. Les bâtiments actuels apparaissent à l’année de construction inscrite au registre néerlandais des bâtiments (BAG) ; la ville ancienne et tout bâtiment disparu sont des reconstitutions approximatives.
 
-La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui : {{URL_VIDEO_LONGO}}
+La vidéo complète de 10 minutes, du barrage sur la Rotte en 1340 à aujourd’hui.
 
 Cherchez votre rue : en quelle année apparaît votre immeuble ? Dites-le en commentaire.
 
@@ -404,7 +403,7 @@ Rotterdam dalla diga sul Rotte nel 1340 allo skyline di oggi: 686 anni in 28 sec
 
 SENZA IA: ogni fotogramma è calcolato da dati aperti. Gli edifici di oggi compaiono nell’anno di costruzione registrato nel catasto edilizio olandese (BAG); la città antica e ogni edificio scomparso sono ricostruzioni approssimative.
 
-Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi: {{URL_VIDEO_LONGO}}
+Il video completo di 10 minuti, dalla diga sul Rotte nel 1340 a oggi.
 
 Cerca la tua strada: in che anno compare il tuo edificio? Dimmelo nei commenti.
 
@@ -420,7 +419,7 @@ Rotterdam van een dam in de Rotte in 1340 tot de skyline van nu: 686 jaar in 28 
 
 GEEN AI-beelden: elk beeld is berekend uit open data. Gebouwen die nu nog staan verschijnen in het bouwjaar uit de Basisregistratie Adressen en Gebouwen (BAG); de vroege stad en elk gebouw dat niet meer bestaat is een benaderde reconstructie.
 
-De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu: {{URL_VIDEO_LONGO}}
+De hele video van 10 minuten, van de dam in de Rotte in 1340 tot nu.
 
 Zoek je straat: in welk jaar verschijnt jouw gebouw? Laat het weten in de reacties.
 
