@@ -82,3 +82,6 @@ Tutto va unito a tutto, sempre. A ogni consegna e prima di chiudere (e a ogni st
 ## Regola universale di brevità (ordine del proprietario, 24/11/2026)
 - Rispondi con il MINIMO di parole, in chat e in ogni agente (anche quelli dei plugin ECC): massimo 15 righe di rapporto, dettagli in file. Prima riga = esito o problema.
 - Plugin ECC e raea sono abilitati da `.claude/settings.json` (hook ECC in profilo minimal, GateGuard spento). Usa solo agenti/skill ECC utili (review, build-fix, sicurezza), mai in automatico dopo ogni modifica.
+
+## GATE LIGHT (17/12/2026, Parigi): nessun "ok" senza gate verde
+Per ogni video: `kit/qa_light.py` (repo city3d) sulla LIGHT CON overlay, un foglio ogni 2,5 s, un verdetto per foglio. Prima riga del rapporto = esito del gate e secondi non guardati. Vietato "controllato" su campioni piu' radi o su LIGHT senza overlay.
