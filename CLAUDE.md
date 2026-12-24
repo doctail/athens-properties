@@ -1,5 +1,9 @@
 # Istruzioni permanenti per ogni sessione
 
+## Colori e copertine (ordine del proprietario, 24/12/2026)
+- **Niente colori "da cartone"** (arancio/giallo saturi): colore naturale nello stile PRIMA del render; se il render e' gia' fatto, nel montaggio di Long e Short: `eq=saturation=0.80:contrast=1.03,colorbalance=rm=-0.05:bm=0.05:rh=-0.07:gh=-0.01:bh=0.07`. Mai `saturation` sopra 1.
+- **Copertine: UN solo fotogramma a tutto schermo**, mai divise in due meta'. Modello `athens-properties/thumb_sevilla/copertina.jpg`: monumento grande, "anno -> 2026" in alto, bandiera e nome citta' in basso.
+
 ## Consegne e Short (ordine del proprietario, 24/12/2026, ripetuto piu' volte)
 - **I file per il proprietario devono aprirsi in chat:** prima di `SendUserFile` copiarli in `/home/user/athens-properties/consegne/<citta>/` (cartella principale della sessione) e inviarli da li'. Mai inviare file da `/home/user/city3d` o da altre cartelle: l'app non li apre.
 - **Negli Short NIENTE link al Long** (non e' linkabile): niente URL, `{{LONG_URL}}` o "Related video" in titoli, descrizioni, commenti. Si scrive solo che il video completo e' sul canale.
