@@ -1,5 +1,9 @@
 # Istruzioni permanenti per ogni sessione
 
+## Consegne e Short (ordine del proprietario, 24/12/2026, ripetuto piu' volte)
+- **I file per il proprietario devono aprirsi in chat:** prima di `SendUserFile` copiarli in `/home/user/athens-properties/consegne/<citta>/` (cartella principale della sessione) e inviarli da li'. Mai inviare file da `/home/user/city3d` o da altre cartelle: l'app non li apre.
+- **Negli Short NIENTE link al Long** (non e' linkabile): niente URL, `{{LONG_URL}}` o "Related video" in titoli, descrizioni, commenti. Si scrive solo che il video completo e' sul canale.
+
 ## RENDER: TUTTI i fotogrammi sul pod (ordine del proprietario, 24/12/2026, dopo Valencia)
 - **Vietato il render rado** (piano SPARSE/passo 4, ricostruzione con `tools/render_sparse.py fill` o minterpolate): il video glitcha. Il pod renderizza TUTTI i fotogrammi (Long e Short); sul PC del proprietario si fa solo il montaggio con righe `cmd`.
 - Vale per ogni GO nuovo, anche se uno script vecchio usa ancora `SPARSE`: toglierlo prima del GO. Stimare il costo su tutti i fotogrammi.
