@@ -1,0 +1,22 @@
+# QA LIGHT rotterdam: un verdetto per foglio (OK oppure difetto con minutaggio)
+
+- 0:00-0:27 `out/qa_light_rotterdam/sheet_00.jpg` => OK; 0:10-0:12 titolo sopra insediamento ancora piccolo (lieve)
+- 0:30-0:57 `out/qa_light_rotterdam/sheet_01.jpg` => DIFETTO lieve: dal 0:42 camera alta, citta' piccola e molto prato, quasi ferma
+- 1:00-1:27 `out/qa_light_rotterdam/sheet_02.jpg` => DIFETTO: 1:00-1:20 campi vuoti, citta' piccola in alto; Waterstad 1:22 ok
+- 1:30-1:57 `out/qa_light_rotterdam/sheet_03.jpg` => OK (Pilgrim Fathers 1:35 coerente)
+- 2:00-2:27 `out/qa_light_rotterdam/sheet_04.jpg` => OK
+- 2:30-2:57 `out/qa_light_rotterdam/sheet_05.jpg` => OK; camera quasi ferma 2:30-2:47 ma citta' ben inquadrata
+- 3:00-3:27 `out/qa_light_rotterdam/sheet_06.jpg` => DIFETTO lieve: 3:00-3:08 prato vuoto con minuscolo insediamento; card Nieuwe Waterweg 3:12
+- 3:30-3:57 `out/qa_light_rotterdam/sheet_07.jpg` => DIFETTO lieve: 3:30-3:33 e 3:52-3:55 molto prato
+- 4:00-4:27 `out/qa_light_rotterdam/sheet_08.jpg` => OK (Witte Huis, Hotel New York coerenti)
+- 4:30-4:57 `out/qa_light_rotterdam/sheet_09.jpg` => OK; City Hall card 4:35, De Hef 4:45, Van Nelle 4:57
+- 5:00-5:27 `out/qa_light_rotterdam/sheet_10.jpg` => OK
+- 5:30-5:57 `out/qa_light_rotterdam/sheet_11.jpg` => OK; 5:37 titolo evento e capitolo III sovrapposti (lieve)
+- 6:00-6:27 `out/qa_light_rotterdam/sheet_12.jpg` => OK; Lijnbaan 6:07
+- 6:30-6:57 `out/qa_light_rotterdam/sheet_13.jpg` => OK; Euromast 6:32; titolo capitolo porto trasparente 6:45-6:52 poco leggibile (lieve)
+- 7:00-7:27 `out/qa_light_rotterdam/sheet_14.jpg` => OK; Cube Houses 7:15
+- 7:30-7:57 `out/qa_light_rotterdam/sheet_15.jpg` => OK; ponte cresce 7:37-7:42; Maastoren 7:55
+- 8:00-8:27 `out/qa_light_rotterdam/sheet_16.jpg` => OK; Markthal 8:05
+- 8:30-8:57 `out/qa_light_rotterdam/sheet_17.jpg` => OK; Zuid 8:50
+- 9:00-9:27 `out/qa_light_rotterdam/sheet_18.jpg` => DIFETTO lieve: tramonto 9:02-9:08, notte molto scura
+- 9:30-9:57 `out/qa_light_rotterdam/sheet_19.jpg` => DIFETTO lieve: notte buia e quasi ferma dal 9:12; Sources 9:52 ok
