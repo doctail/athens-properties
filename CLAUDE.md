@@ -98,3 +98,8 @@ Tutto va unito a tutto, sempre. A ogni consegna e prima di chiudere (e a ogni st
 
 ## GATE LIGHT (17/12/2026, Parigi): nessun "ok" senza gate verde
 Per ogni video: `kit/qa_light.py` (repo city3d) sulla LIGHT CON overlay, un foglio ogni 2,5 s, un verdetto per foglio. Prima riga del rapporto = esito del gate e secondi non guardati. Vietato "controllato" su campioni piu' radi o su LIGHT senza overlay.
+
+## Short "monumento che si costruisce" (ordine del proprietario, 25/12/2026)
+- Quando il proprietario chiede lo Short "monumento che si costruisce" di un monumento, **segui senza chiedere altro** `tools/monument_short/README.md` del repo `doctail/city3d`, ramo `main` (se il repo non e' nella sessione, aggiungilo).
+- Stile approvato: 8 s, verticale, in loop. Prima `--test` e guarda il foglio; poi il video completo.
+- Questo formato si renderizza in locale (niente pod, niente crediti): e' l'eccezione alla regola "tutti i fotogrammi sul pod". Restano validi "tutti i fotogrammi" e consegna da `athens-properties/consegne/<citta>/`.
