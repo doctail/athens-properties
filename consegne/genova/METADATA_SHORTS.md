@@ -9,7 +9,7 @@ Watch Genoa's Lighthouse Rise | 1128 → 1543
 
 **Description**
 The Lanterna of Genoa builds itself in 8 seconds: a first tower on the western headland around 1128, damaged in the fighting of 1514, rebuilt in 1543 as the 77 m lighthouse you know today.
-A simplified 3D reconstruction: the shapes, especially of the medieval tower, are approximate, and the harbor and city around it are illustrative.
+A simplified 3D reconstruction: the shapes, especially of the medieval tower, are approximate. The coast, terrain and city come from the Genoa map and building data used in the full video; the old shoreline and the San Benigno headland (later leveled) are reconstructed.
 Full video on the channel.
 #Genoa #Lanterna #History #Shorts
 
@@ -46,7 +46,7 @@ Guarda nascere la Lanterna di Genova | 1128 → 1543
 **Descrizione**
 ```
 La Lanterna di Genova si costruisce in 8 secondi: una prima torre sul promontorio di ponente intorno al 1128, danneggiata nei combattimenti del 1514, ricostruita nel 1543 come il faro di 77 m che conosci oggi.
-Ricostruzione 3D semplificata: le forme, soprattutto della torre medievale, sono approssimative; porto e città intorno sono illustrativi.
+Ricostruzione 3D semplificata: le forme, soprattutto della torre medievale, sono approssimative; costa, rilievo e città vengono dai dati di Genova usati nel video completo; la vecchia linea di costa e il promontorio di San Benigno (poi sbancato) sono ricostruiti.
 Video completo sul canale.
 #Genova #Lanterna #Storia #Shorts
 ```
@@ -80,7 +80,7 @@ Así se levanta el faro de Génova | 1128 → 1543
 **Descrizione**
 ```
 La Lanterna de Génova se construye en 8 segundos: una primera torre en el cabo occidental hacia 1128, dañada en los combates de 1514 y reconstruida en 1543 como el faro de 77 m que conoces hoy.
-Reconstrucción 3D simplificada: las formas, sobre todo de la torre medieval, son aproximadas; el puerto y la ciudad son ilustrativos.
+Reconstrucción 3D simplificada: las formas, sobre todo de la torre medieval, son aproximadas; la costa, el relieve y la ciudad proceden de los datos de Génova usados en el vídeo completo; la antigua línea de costa y el promontorio de San Benigno (luego desmontado) están reconstruidos.
 Vídeo completo en el canal.
 #Génova #Lanterna #Historia #Shorts
 ```
@@ -114,7 +114,7 @@ Le phare de Gênes se construit | 1128 → 1543
 **Descrizione**
 ```
 La Lanterna de Gênes se construit en 8 secondes : une première tour sur le promontoire ouest vers 1128, endommagée lors des combats de 1514, rebâtie en 1543 en ce phare de 77 m que l’on connaît.
-Reconstitution 3D simplifiée : les formes, surtout de la tour médiévale, sont approximatives ; le port et la ville sont illustratifs.
+Reconstitution 3D simplifiée : les formes, surtout de la tour médiévale, sont approximatives ; la côte, le relief et la ville viennent des données de Gênes utilisées dans la vidéo complète ; l’ancien rivage et le promontoire de San Benigno (rasé depuis) sont reconstitués.
 Vidéo complète sur la chaîne.
 #Gênes #Lanterna #Histoire #Shorts
 ```
@@ -148,7 +148,7 @@ So entsteht Genuas Leuchtturm | 1128 → 1543
 **Descrizione**
 ```
 Die Lanterna von Genua baut sich in 8 Sekunden: ein erster Turm auf der westlichen Landzunge um 1128, bei den Kämpfen von 1514 beschädigt, 1543 als der 77 m hohe Leuchtturm von heute neu errichtet.
-Vereinfachte 3D-Rekonstruktion: Die Formen, vor allem des mittelalterlichen Turms, sind angenähert; Hafen und Stadt dienen der Illustration.
+Vereinfachte 3D-Rekonstruktion: Die Formen, vor allem des mittelalterlichen Turms, sind angenähert; Küste, Gelände und Stadt stammen aus den Genua-Daten des ganzen Videos; die alte Küstenlinie und die später abgetragene Landzunge San Benigno sind rekonstruiert.
 Das ganze Video auf dem Kanal.
 #Genua #Lanterna #Geschichte #Shorts
 ```
@@ -182,7 +182,7 @@ Veja o farol de Gênova se erguer | 1128 → 1543
 **Descrizione**
 ```
 A Lanterna de Gênova se constrói em 8 segundos: uma primeira torre no promontório oeste por volta de 1128, danificada nos combates de 1514 e reconstruída em 1543 como o farol de 77 m de hoje.
-Reconstrução 3D simplificada: as formas, sobretudo da torre medieval, são aproximadas; o porto e a cidade são ilustrativos.
+Reconstrução 3D simplificada: as formas, sobretudo da torre medieval, são aproximadas; a costa, o relevo e a cidade vêm dos dados de Gênova usados no vídeo completo; a antiga linha de costa e o promontório de San Benigno (depois demolido) são reconstruídos.
 Vídeo completo no canal.
 #Gênova #Lanterna #História #Shorts
 ```
