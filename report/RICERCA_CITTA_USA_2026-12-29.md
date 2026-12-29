@@ -12,7 +12,7 @@ Ordine del proprietario: Boston in questa chat; San Francisco e Chicago in altre
 
 - "Edificata" = valore del fabbricato > 0. Centro Boston = CAP 02108-02111, 02113, 02114, 02116, 02118, 02129, 02128, 02210. Centro Chicago = 5 km da 41.8819,-87.6278.
 - Boston e SF contano particelle, Chicago conta sagome.
-- Unione anno-sagoma: SF `ynuv-fyni` (campo `mblr` = block-lot) [Likely]; Boston: fonte sagome con ID particella NON verificata; Chicago: l'anno e' gia' sulla sagoma. Cook County Assessor (per riempire Chicago) NON verificato.
+- Unione anno-sagoma: SF `ynuv-fyni` (campo `mblr` = block-lot) [Likely]; Boston: VERIFICATA, vedi sotto; Chicago: l'anno e' gia' sulla sagoma. Cook County Assessor (per riempire Chicago) NON verificato.
 - Citta' delle origini (prima del 1800-1850; SF prima del 1906): va ricostruita, i dati non bastano [Likely].
 - `data.sfgov.org` reindirizza a `data.sf.gov`. `datastore_search_sql` di Boston risponde 403: scaricare il CSV (80 MB).
 
@@ -33,3 +33,9 @@ Timelapse Cities, 12 iscritti: New York 142 e 181 views, Pittsburgh 20, Copenagh
 - Il lavoro si fa in `doctail/city3d` (`HANDOFF_TIMELAPSE_CITIES_2026-12-15.md`); valgono le regole del CLAUDE.md di athens-properties.
 - Gli host dei portali sono aperti nell'ambiente `athens-properties`, NON verificati nell'ambiente `city3d`.
 - Ogni chat su un ramo suo, file solo in `cities/<citta>/`; le modifiche al `kit/` si uniscono a `main` una alla volta.
+
+## Boston: unione sagome-anno VERIFICATA (29/12) [Certain]
+- Sagome: `data.boston.gov` `boston-buildings-with-roof-breaks` (GeoJSON, 128.608, altezza `BLDG_HGT_2010`, senza ID particella).
+- Particelle: `parcels-2025` (GeoJSON, 98.829, chiave `MAP_PAR_ID` = `GIS_ID` del CSV catastale).
+- Unione spaziale (punto della sagoma dentro la particella): 124.372 sagome con anno su 128.608 (97%); 24.187 prima del 1900.
+- Le altezze sono del 2010: gli edifici piu' recenti vanno controllati a parte [Likely].
