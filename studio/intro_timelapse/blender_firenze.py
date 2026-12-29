@@ -24,13 +24,16 @@ def viewport(win):
         s = ar.spaces.active; s.clip_end = 200000; s.clip_start = 2
         s.region_3d.view_perspective = 'CAMERA'; s.region_3d.view_camera_zoom = 42
         s.shading.type = 'SOLID'; s.shading.light = 'STUDIO'; s.shading.color_type = 'SINGLE'; s.shading.single_color = (.6, .6, .6)
-        s.shading.show_shadows = True; s.shading.show_cavity = True; s.overlay.show_floor = False
+        s.shading.show_shadows = False; s.shading.show_cavity = True; s.overlay.show_floor = False
         s.overlay.show_axis_x = s.overlay.show_axis_y = False
 
 def hook(f, path):
     if MODE == 'fin':
         bpy.ops.render.render(write_still=True); return
     viewport(bpy.context.window_manager.windows[0])
+    for o in bpy.context.scene.objects:      # build_render "nasconde" mandando sotto terra: nella finestra si nascondono davvero
+        if o.type == 'MESH' and not o.name.startswith(('tree', 'wtree', 'vegproto')):
+            o.hide_viewport = o.location.z < -4000
     bpy.ops.wm.redraw_timer(type='DRAW_WIN_SWAP', iterations=2)
     # bpy.ops.screen.screenshot esce nero con OpenGL software: si cattura lo schermo X
     subprocess.run(['import', '-window', 'root', f'{W}/ui/{f:04d}.tmp.png'], check=True)
