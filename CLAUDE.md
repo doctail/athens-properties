@@ -1,5 +1,18 @@
 # Istruzioni permanenti per ogni sessione
 
+## Colori e copertine (ordine del proprietario, 24/12/2026)
+- **Prima di render, copertine o montaggio di una citta'** leggere `00 HQ/RULES` e le LESSONS dell'ultima citta' chiusa (Nodum `CH Ledger of Cities`) e `cities/<ultima>/delivery/CHIUSA.md`. Ultima chiusa: Palermo (28/12/2026).
+- **Niente colori "da cartone"** (arancio/giallo saturi): colore naturale nello stile PRIMA del render; se il render e' gia' fatto, nel montaggio di Long e Short: `eq=saturation=0.80:contrast=1.03,colorbalance=rm=-0.05:bm=0.05:rh=-0.07:gh=-0.01:bh=0.07`. Mai `saturation` sopra 1.
+- **Copertine: UN solo fotogramma a tutto schermo**, mai divise in due meta'. Modello `athens-properties/thumb_sevilla/copertina.jpg`: monumento grande, "anno -> 2026" in alto, bandiera e nome citta' in basso.
+
+## Consegne e Short (ordine del proprietario, 24/12/2026, ripetuto piu' volte)
+- **I file per il proprietario devono aprirsi in chat:** prima di `SendUserFile` copiarli in `/home/user/athens-properties/consegne/<citta>/` (cartella principale della sessione) e inviarli da li'. Mai inviare file da `/home/user/city3d` o da altre cartelle: l'app non li apre.
+- **Negli Short NIENTE link al Long** (non e' linkabile): niente URL, `{{LONG_URL}}` o "Related video" in titoli, descrizioni, commenti. Si scrive solo che il video completo e' sul canale.
+
+## RENDER: TUTTI i fotogrammi sul pod (ordine del proprietario, 24/12/2026, dopo Valencia)
+- **Vietato il render rado** (piano SPARSE/passo 4, ricostruzione con `tools/render_sparse.py fill` o minterpolate): il video glitcha. Il pod renderizza TUTTI i fotogrammi (Long e Short); sul PC del proprietario si fa solo il montaggio con righe `cmd`.
+- Vale per ogni GO nuovo, anche se uno script vecchio usa ancora `SPARSE`: toglierlo prima del GO. Stimare il costo su tutti i fotogrammi.
+
 ## Canale attivo: Timelapse Cities (ordine del proprietario, 11/12/2026)
 - **Timelapse Cities ha sostituito Year Built e Ledger of Cities.** Si lavora nel repo `doctail/city3d`: parti da `HANDOFF_TIMELAPSE_CITIES_2026-12-15.md` (formula camera alta, costi misurati, lezioni, file). Le sezioni qui sotto su Ledger/Dave/Year Built sono storiche.
 
@@ -85,3 +98,8 @@ Tutto va unito a tutto, sempre. A ogni consegna e prima di chiudere (e a ogni st
 
 ## GATE LIGHT (17/12/2026, Parigi): nessun "ok" senza gate verde
 Per ogni video: `kit/qa_light.py` (repo city3d) sulla LIGHT CON overlay, un foglio ogni 2,5 s, un verdetto per foglio. Prima riga del rapporto = esito del gate e secondi non guardati. Vietato "controllato" su campioni piu' radi o su LIGHT senza overlay.
+
+## Short "monumento che si costruisce" (ordine del proprietario, 25/12/2026)
+- Quando il proprietario chiede lo Short "monumento che si costruisce" di un monumento, **segui senza chiedere altro** `tools/monument_short/README.md` del repo `doctail/city3d`, ramo `main` (se il repo non e' nella sessione, aggiungilo).
+- Stile approvato: 8 s, verticale, in loop. Prima `--test` e guarda il foglio; poi il video completo.
+- Questo formato si renderizza in locale (niente pod, niente crediti): e' l'eccezione alla regola "tutti i fotogrammi sul pod". Restano validi "tutti i fotogrammi" e consegna da `athens-properties/consegne/<citta>/`.

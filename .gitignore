@@ -8,3 +8,6 @@ __pycache__/
 studio/focus/*/*.mp4
 studio/treasure/*/*.mp4
 studio/treasure/*/build/
+
+# file di consegna inviati in chat (rigenerabili, non versionati)
+consegne/
