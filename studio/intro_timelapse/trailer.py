@@ -29,13 +29,22 @@ def part(i, src, start, dur, png=None, grade=True, hold=0):
 
 city = lambda n: card(n, [(985, n, 64, WHITE)])
 parts = [
-    part(0, clip('firenze_pezzo'), 9.0, 3.0, card('a', [(520, 'TIMELAPSE CITIES', 130, WHITE), (630, 'Watch history build a city', 48, GOLD)]), hold=1.0),
-    part(1, f'{W}/blender.mp4', 0, 11.5, grade=False),
+    part(0, clip('firenze_pezzo'), 7.6, 4.4, card('a', [(520, 'TIMELAPSE CITIES', 130, WHITE), (630, 'Watch history build a city', 48, GOLD)])),
+    part(1, f'{W}/blender.mp4', 0, 10.8, grade=False),
     part(2, clip('venezia_pezzo2'), 4.0, 4.0, city('VENICE')),
     part(3, clip('copenhagen_pezzo2'), 0.0, 4.0, city('COPENHAGEN')),
     part(4, clip('palermo_pezzo2'), 1.0, 2.0, city('PALERMO')),
     part(5, clip('valencia_arena'), 4.8, 3.0, city('VALENCIA')),
-    part(6, clip('venezia_pezzo2'), 0.0, 3.5, card('z', [(470, 'NEW CITIES ON THIS CHANNEL', 76, WHITE), (590, 'SUBSCRIBE  ·  TIMELAPSE CITIES', 52, GOLD)]), hold=1.0),
+    part(6, clip('venezia_pezzo2'), 0.0, 4.8, card('z', [(470, 'NEW CITIES ON THIS CHANNEL', 76, WHITE), (590, 'SUBSCRIBE  ·  TIMELAPSE CITIES', 52, GOLD)])),
 ]
-open(f'{tmp}/l.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/l.txt', '-c:v', 'libx264', '-b:v', '12M', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], check=True)
+# dissolvenze tra tutti i tratti; scorrimento morbido in entrata e in uscita da Blender
+trans = [('smoothleft', .8), ('smoothleft', .8), ('fade', .5), ('fade', .5), ('fade', .5), ('fade', .6)]
+dur = [float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p])) for p in parts]
+fc = ''.join(f'[{i}:v]settb=AVTB,fps=24[s{i}];' for i in range(len(parts)))
+last, total = 's0', dur[0]
+for i, (kind, d) in enumerate(trans, 1):
+    fc += f'[{last}][s{i}]xfade=transition={kind}:duration={d}:offset={total - d:.3f}[x{i}];'
+    last, total = f'x{i}', total + dur[i] - d
+fc += f'[{last}]fade=t=in:d=0.4,fade=t=out:st={total - .6:.3f}:d=0.6,format=yuv420p[o]'
+subprocess.run(['ffmpeg', '-v', 'error', '-y'] + sum([['-i', p] for p in parts], []) + ['-filter_complex', fc, '-map', '[o]',
+                '-c:v', 'libx264', '-b:v', '12M', '-movflags', '+faststart', out], check=True)
