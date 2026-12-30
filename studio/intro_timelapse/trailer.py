@@ -48,3 +48,6 @@ for i, (kind, d) in enumerate(trans, 1):
 fc += f'[{last}]fade=t=in:d=0.4,fade=t=out:st={total - .6:.3f}:d=0.6,format=yuv420p[o]'
 subprocess.run(['ffmpeg', '-v', 'error', '-y'] + sum([['-i', p] for p in parts], []) + ['-filter_complex', fc, '-map', '[o]',
                 '-c:v', 'libx264', '-b:v', '12M', '-movflags', '+faststart', out], check=True)
+
+# Musica approvata come base (30/12): Monument - TrackTribe dal secondo 20,2 (battiti sulle transizioni), -14 LUFS:
+# ffmpeg -i trailer.mp4 -ss 20.2 -t <durata> -i Monument.mp3 -map 0:v -map 1:a -c:v copy -af "loudnorm=I=-14:TP=-1.5,afade=t=out:st=<durata-1.5>:d=1.5" -c:a aac -shortest uscita.mp4
