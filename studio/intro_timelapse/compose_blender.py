@@ -11,7 +11,7 @@ os.makedirs(f'{W}/out', exist_ok=True)
 def frame(f):
     im = Image.new('RGB', (1920, 1080))
     im.paste(Image.open(f'{W}/ui/{f:04d}.png').convert('RGB'), (0, 0))
-    r = Image.open(f'{W}/fin/{f:04d}.jpg').convert('RGB').resize((960, 1080), Image.LANCZOS)
+    r = Image.open(f'{W}/fin_dn/{f:04d}.jpg').convert('RGB').resize((960, 1080), Image.LANCZOS)
     r = ImageEnhance.Contrast(ImageEnhance.Color(r).enhance(.80)).enhance(1.03)          # colori: regola 24/12
     im.paste(r, (960, 0)); d = ImageDraw.Draw(im)
     d.rectangle((958, 0, 961, 1080), fill=GOLD)
@@ -19,10 +19,8 @@ def frame(f):
     y = int(round(years[str(f)]))
     put(1890, 70, f'{-y} BC' if y < 0 else str(y), 72, a='rm')
     put(990, 70, 'FINAL RENDER', 34, a='lm')
-    if f <= 48:
-        put(1440, 880, 'TIMELAPSE CITIES', 76); put(1440, 955, 'behind the scenes  ·  made in Blender', 34, GOLD)
-    if f >= 204:
-        put(1440, 955, 'TIMELAPSE CITIES', 56)
+    if f <= 60: put(1440, 1010, 'behind the scenes  ·  made in Blender', 40, GOLD)
+    put(1440, 70, 'FLORENCE', 34)
     p = f'{W}/out/{f:04d}.jpg'; im.save(p, quality=95); return p
 
 if out.endswith('.jpg'):
