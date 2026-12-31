@@ -1,7 +1,7 @@
 # Istruzioni permanenti per ogni sessione
 
 ## Colori e copertine (ordine del proprietario, 24/12/2026)
-- **Prima di render, copertine o montaggio di una citta'** leggere `00 HQ/RULES` e le LESSONS dell'ultima citta' chiusa (Nodum `CH Ledger of Cities`) e `cities/<ultima>/delivery/CHIUSA.md`. Valencia e' CHIUSA (24/12/2026), Bordeaux e' CHIUSA (31/12/2026). "Citta' chiusa" = online su YouTube.
+- **Prima di render, copertine o montaggio di una citta'** leggere `00 HQ/RULES` e le LESSONS dell'ultima citta' chiusa (Nodum `CH Ledger of Cities`) e `cities/<ultima>/delivery/CHIUSA.md`. Ultima chiusa: Firenze (30/12/2026, `cities/firenze/delivery/CHIUSA.md` in city3d). Bordeaux e' CHIUSA (31/12/2026). "Citta' chiusa" = online su YouTube.
 - **Niente colori "da cartone"** (arancio/giallo saturi): colore naturale nello stile PRIMA del render; se il render e' gia' fatto, nel montaggio di Long e Short: `eq=saturation=0.80:contrast=1.03,colorbalance=rm=-0.05:bm=0.05:rh=-0.07:gh=-0.01:bh=0.07`. Mai `saturation` sopra 1.
 - **Copertine: UN solo fotogramma a tutto schermo**, mai divise in due meta'. Modello `athens-properties/thumb_sevilla/copertina.jpg`: monumento grande, "anno -> 2026" in alto, bandiera e nome citta' in basso.
 
@@ -15,6 +15,10 @@
 
 ## Canale attivo: Timelapse Cities (ordine del proprietario, 11/12/2026)
 - **Timelapse Cities ha sostituito Year Built e Ledger of Cities.** Si lavora nel repo `doctail/city3d`: parti da `HANDOFF_TIMELAPSE_CITIES_2026-12-15.md` (formula camera alta, costi misurati, lezioni, file). Le sezioni qui sotto su Ledger/Dave/Year Built sono storiche.
+
+## Durata e Short (ordine del proprietario, 30/12/2026, dopo Firenze) — prevale su ogni testo precedente
+- **Durata del Long: nessuna durata fissa.** La decide il contenuto: circa 10-11 s per cartello (Firenze: 60 cartelli, 660 s) + recap 20 s; il video e' piu' corto o piu' lungo secondo quello che c'e' da dire. Niente cartelli riempitivi per allungare, niente tagli per stare in una cifra. `regia.duration` = `"auto"` (o assente) => `round(n_cartelli*10.7+20)`; un numero solo se il proprietario lo chiede. Fotogrammi (durata x 24), costo pod, soglie dello script GO, musica e capitoli si calcolano sulla durata reale.
+- **Short: SEMPRE dentro la scena vera della citta' del Long** (metodo `city3d/tools/monument_short/firenze_scene.py` + `firenze_pod.sh`), MAI su sfondo nero o su plastico (`--context basamento` vietato), MAI con case inventate al posto della citta'. Notte -> costruzione di giorno con impalcature -> tramonto -> notte, in loop, 8 s, 1080x1920, tutti i fotogrammi, **sul pod insieme al Long**; nessun link al Long; poi montaggio audio (`city3d/montaggio/short_audio.py`) e copertine. L'eccezione "Short in locale" e' abolita.
 
 ## Crediti vidIQ — dato del proprietario, NON contestarlo
 - **150 crediti al mese**, si ricaricano il **27** di ogni mese.
@@ -30,7 +34,7 @@
 
 ## REGOLA SUPREMA di comunicazione (ordine del 20/11/2026, vale per ogni chat e ogni agente, per sempre)
 - Scrivi il MINIMO: solo l'informazione necessaria. Niente liste di cosa stanno facendo gli agenti o la gente, niente elenchi di passi, niente riepiloghi dell'HANDOFF al proprietario. Se non c'è niente da decidere o riportare, una riga.
-- **Le durate dei video NON si chiedono e NON si segnalano**: sono già fissate dalle regole e dalle schede (cartelli, capitoli). Mai "il video dura X, ok?".
+- **Le durate dei video NON si chiedono e NON si segnalano**: le decide il contenuto (Long Timelapse Cities: vedi "Durata e Short"; altri canali: regole e schede). Mai "il video dura X, ok?".
 - Agenti: massimo 15 righe di rapporto, dettagli in file nel repo o in Nodum.
 - Il proprietario non risponde a domande che hanno già una regola: decidi tu e vai avanti.
 
@@ -98,3 +102,8 @@ Tutto va unito a tutto, sempre. A ogni consegna e prima di chiudere (e a ogni st
 
 ## GATE LIGHT (17/12/2026, Parigi): nessun "ok" senza gate verde
 Per ogni video: `kit/qa_light.py` (repo city3d) sulla LIGHT CON overlay, un foglio ogni 2,5 s, un verdetto per foglio. Prima riga del rapporto = esito del gate e secondi non guardati. Vietato "controllato" su campioni piu' radi o su LIGHT senza overlay.
+
+## Short "monumento che si costruisce" (ordine del proprietario, 25/12/2026)
+- Quando il proprietario chiede lo Short "monumento che si costruisce" di un monumento, **segui senza chiedere altro** `tools/monument_short/README.md` del repo `doctail/city3d`, ramo `main` (se il repo non e' nella sessione, aggiungilo).
+- Stile approvato: 8 s, verticale, in loop. Dentro la scena del Long: prima `--test` e guarda il foglio; poi il video completo sul pod.
+- Nessuna eccezione: anche gli Short si rendono sul pod, tutti i fotogrammi, insieme al Long, dentro la scena vera della citta'.
