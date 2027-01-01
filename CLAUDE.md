@@ -1,11 +1,11 @@
 # Istruzioni permanenti per ogni sessione
 
-## Ultima citta' chiusa: Chicago (pubblicata 01/01/2027; prima Toulouse)
-- Lezioni: `doctail/city3d` `cities/chicago/delivery/CHIUSA.md` (e `cities/toulouse/delivery/CHIUSA.md`).
+## Ultima citta' chiusa: San Francisco (pubblicata 01/01/2027; prima Chicago)
+- Lezioni: `doctail/city3d` `cities/sanfrancisco/delivery/CHIUSA.md` (poi `cities/chicago/delivery/CHIUSA.md` e `cities/toulouse/delivery/CHIUSA.md`).
 - **Metadata da consegnare in un file `.md` con un blocco di codice per ogni campo da incollare** (titolo, descrizione con capitoli, tag, commento). Mai `.txt`, mai solo in chat.
 
 ## Colori e copertine (ordine del proprietario, 24/12/2026)
-- **Prima di render, copertine o montaggio di una citta'** leggere `00 HQ/RULES` e le LESSONS dell'ultima citta' chiusa (Nodum `CH Ledger of Cities`) e `cities/<ultima>/delivery/CHIUSA.md`. Ultima chiusa: Chicago (01/01/2027, `cities/chicago/delivery/CHIUSA.md` in city3d). Bordeaux e' CHIUSA (31/12/2026). "Citta' chiusa" = online su YouTube.
+- **Prima di render, copertine o montaggio di una citta'** leggere `00 HQ/RULES` e le LESSONS dell'ultima citta' chiusa (Nodum `CH Ledger of Cities`) e `cities/<ultima>/delivery/CHIUSA.md`. Ultima chiusa: San Francisco (01/01/2027, `cities/sanfrancisco/delivery/CHIUSA.md` in city3d). Bordeaux e' CHIUSA (31/12/2026). "Citta' chiusa" = online su YouTube.
 - **Niente colori "da cartone"** (arancio/giallo saturi): colore naturale nello stile PRIMA del render; se il render e' gia' fatto, nel montaggio di Long e Short: `eq=saturation=0.80:contrast=1.03,colorbalance=rm=-0.05:bm=0.05:rh=-0.07:gh=-0.01:bh=0.07`. Mai `saturation` sopra 1.
 - **Copertine: UN solo fotogramma a tutto schermo**, mai divise in due meta'. Modello `athens-properties/thumb_sevilla/copertina.jpg`: monumento grande, "anno -> 2026" in alto, bandiera e nome citta' in basso.
 
