@@ -1,7 +1,7 @@
 # Istruzioni permanenti per ogni sessione
 
 ## Ultima citta' chiusa: Chicago (pubblicata 01/01/2027; prima Toulouse)
-- Lezioni: `doctail/city3d` `cities/toulouse/delivery/CHIUSA.md`.
+- Lezioni: `doctail/city3d` `cities/chicago/delivery/CHIUSA.md` (e `cities/toulouse/delivery/CHIUSA.md`).
 - **Metadata da consegnare in un file `.md` con un blocco di codice per ogni campo da incollare** (titolo, descrizione con capitoli, tag, commento). Mai `.txt`, mai solo in chat.
 
 ## Colori e copertine (ordine del proprietario, 24/12/2026)
